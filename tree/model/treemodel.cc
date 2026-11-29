@@ -69,6 +69,11 @@ void TreeModel::SyncTotalArray(const QJsonArray& total_array)
         Q_ASSERT_X(obj.contains(kFinalTotal), "TreeModel::SyncTotalArray", "Missing kFinalTotal in total object");
 
         const QUuid node_id { QUuid(obj.value(kId).toString()) };
+        // A null UUID means no total update is needed.
+        // Skip it to preserve the client's existing totals.
+        if (node_id.isNull())
+            continue;
+
         const double initial_total { obj.value(kInitialTotal).toString().toDouble() };
         const double final_total { obj.value(kFinalTotal).toString().toDouble() };
 
@@ -511,6 +516,8 @@ QMimeData* TreeModel::mimeData(const QModelIndexList& indexes) const
 
 bool TreeModel::dropMimeData(const QMimeData* data, Qt::DropAction action, int row, int column, const QModelIndex& parent)
 {
+    qDebug() << Q_FUNC_INFO;
+
     if (!canDropMimeData(data, action, row, column, parent))
         return false;
 

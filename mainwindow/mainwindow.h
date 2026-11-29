@@ -58,6 +58,9 @@ QT_END_NAMESPACE
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
+    friend class TestDoubleNode;
+    friend class TestDoubleEntry;
+
 public:
     explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow() override;

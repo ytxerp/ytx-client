@@ -145,7 +145,7 @@ public:
     {
         auto* node { node_hash_.value(node_id, nullptr) };
         if (!node) {
-            qInfo() << "Node not found for section:" << std::to_underlying(section_) << "id:" << node_id;
+            qDebug() << "Node not found for section:" << std::to_underlying(section_) << "id:" << node_id;
         }
         return node;
     }
