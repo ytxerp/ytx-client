@@ -68,7 +68,7 @@ private slots:
     void appendEntries()
     {
         QVERIFY(EnsureActive(w_));
-        auto* widget = CurrentTableWidget(w_);
+        auto* widget = qobject_cast<TableWidget*>(w_->sc_->tab_widget->currentWidget());
         QVERIFY(widget);
         const int rows_before = widget->Model()->rowCount();
 
@@ -118,16 +118,7 @@ private:
         if (!root)
             return false;
 
-        QList<QUuid> candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : parent->children) {
-                if (child->IsValid() && child->kind == NodeKind::kLeaf && child->name.startsWith("test", Qt::CaseInsensitive)) {
-                    candidates.append(child->id);
-                }
-                collect(child);
-            }
-        };
-        collect(root);
+        const QList<QUuid> candidates = CollectTestLeafNodes(root);
 
         if (candidates.isEmpty()) {
             qWarning() << "[open_tab] no leaf candidates";
@@ -156,7 +147,7 @@ private:
         const QString node_name = name_idx.data(Qt::DisplayRole).toString();
 
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(50);
+        QTest::qWait(500);
         QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
         QTest::qWait(500);
 
@@ -170,13 +161,11 @@ private:
         w_->on_actionAppendEntry_triggered();
         qInfo() << "After AppendEntry";
 
-        QTest::qWait(50);
+        QTest::qWait(1000);
 
         qInfo() << "Before JumpEntry";
         w_->on_actionJumpEntry_triggered();
         qInfo() << "After JumpEntry";
-
-        QTest::qWait(50);
 
         QComboBox* combo = nullptr;
         if (!QTest::qWaitFor(

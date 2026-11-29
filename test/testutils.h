@@ -1,13 +1,9 @@
 #pragma once
 
-#include <QtWidgets/qtreeview.h>
-
-#include <QAbstractItemModel>
 #include <QPushButton>
-#include <QRandomGenerator>
 #include <QString>
 
-#include "table/widget/tablewidget.h"
+#include "tree/node.h"
 
 struct InsertArg {
     QString name {};
@@ -38,7 +34,6 @@ void FillLine(QDialog* dlg, const char* object_name, const QString& text);
 void HandleInsertNodeFIT(const InsertArg& arg);
 bool Login();
 bool EnsureActive(QWidget* w);
-
-TableWidget* CurrentTableWidget(QWidget* w);
+QList<QUuid> CollectTestLeafNodes(Node* root);
 
 }

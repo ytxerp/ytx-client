@@ -3,20 +3,12 @@
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qradiobutton.h>
 
-#include <QAction>
-#include <QApplication>
-#include <QDialog>
-#include <QDir>
-#include <QElapsedTimer>
 #include <QLineEdit>
 #include <QMessageBox>
-#include <QPointer>
-#include <QPushButton>
+#include <QQueue>
 #include <QRandomGenerator>
-#include <QResource>
 #include <QTest>
 #include <QTimer>
-#include <QTreeView>
 
 namespace test_utils {
 
@@ -245,16 +237,34 @@ bool EnsureActive(QWidget* w)
     return false;
 }
 
-TableWidget* CurrentTableWidget(QWidget* w)
+QList<QUuid> CollectTestLeafNodes(Node* root)
 {
-    if (!w)
-        return nullptr;
+    QList<QUuid> candidates {};
+    if (!root)
+        return candidates;
 
-    auto* tabs = w->findChild<QTabWidget*>("tabWidgetF");
-    if (!tabs)
-        return nullptr;
+    QQueue<Node*> queue {};
+    queue.enqueue(root);
 
-    return qobject_cast<TableWidget*>(tabs->currentWidget());
+    while (!queue.isEmpty()) {
+        auto* parent = queue.dequeue();
+
+        for (auto* child : std::as_const(parent->children)) {
+            if (!child || !child->IsValid())
+                continue;
+
+            if (child->kind == NodeKind::kBranch) {
+                queue.enqueue(child);
+                continue;
+            }
+
+            if (child->kind == NodeKind::kLeaf && child->name.startsWith("test", Qt::CaseInsensitive)) {
+                candidates.append(child->id);
+            }
+        }
+    }
+
+    return candidates;
 }
 
 }

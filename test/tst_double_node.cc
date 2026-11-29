@@ -428,17 +428,7 @@ private:
         if (!root)
             return false;
 
-        QList<QUuid> candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : parent->children) {
-                if (child->IsValid() && child->kind == NodeKind::kLeaf && child->name.startsWith("test", Qt::CaseInsensitive)) {
-                    candidates.append(child->id);
-                }
-                collect(child);
-            }
-        };
-        collect(root);
-
+        const QList<QUuid> candidates = CollectTestLeafNodes(root);
         if (candidates.isEmpty())
             return false;
 
