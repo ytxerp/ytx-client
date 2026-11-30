@@ -227,7 +227,59 @@ private:
 
         const QString after_color = color_idx.data(Qt::DisplayRole).toString();
 
-        qInfo() << "[change_color]" << node->name << before_color << "->" << after_color;
+        qInfo() << Q_FUNC_INFO << node->name << before_color << "->" << after_color;
+        return true;
+    }
+
+    bool DoUpdateDocument()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto model = w_->sc_->tree_model;
+        if (!model)
+            return false;
+
+        auto* root = model->GetNodeByIndex(QModelIndex());
+        if (!root)
+            return false;
+
+        const QList<QUuid> candidates = CollectTestNodes(root);
+        if (candidates.isEmpty())
+            return false;
+
+        const QUuid target_id = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
+
+        auto* node = model->GetNode(target_id);
+        if (!node)
+            return false;
+
+        const QModelIndex row_idx = model->GetIndex(target_id);
+        if (!row_idx.isValid())
+            return false;
+
+        const int col = DocumentColumn(w_->sc_->section);
+        if (col < 0)
+            return false;
+
+        const QModelIndex document_idx = model->index(row_idx.row(), col, row_idx.parent());
+
+        if (!document_idx.isValid())
+            return false;
+
+        QStringList documents {};
+        const int count = RandomInt(1, 5);
+
+        for (int i = 0; i != count; ++i) {
+            documents.append(QStringLiteral("documents_%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
+        }
+
+        const QStringList before = node->document;
+
+        if (!model->setData(document_idx, documents, Qt::EditRole))
+            return false;
+
+        qInfo() << Q_FUNC_INFO << node->name << before << "->" << documents;
         return true;
     }
 
@@ -498,12 +550,12 @@ private slots:
             { "rename", [this] { return DoRename(); } },
             { "delete", [this] { return DoDelete(); } },
             { "direction_rule", [this] { return DoChangeDirectionRule(); } },
-            { "desc", [this] { return DoUpdateDesc(); } },
+            { "description", [this] { return DoUpdateDesc(); } },
+            { "document", [this] { return DoUpdateDocument(); } },
             { "open_tab", [this] { return DoOpenNodeTab(); } },
             { "color", [this] { return DoChangeColor(); } },
             { "clear_color", [this] { return DoClearColor(); } },
             { "move node", [this] { return DoMoveNode(); } },
-
         };
 
         const int steps = qEnvironmentVariable("YTX_STEPS", "50").toInt();

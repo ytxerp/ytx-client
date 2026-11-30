@@ -3,6 +3,7 @@
 #include <QPushButton>
 #include <QString>
 
+#include "enum/section.h"
 #include "tree/node.h"
 
 struct InsertArg {
@@ -15,6 +16,27 @@ struct InsertArg {
 };
 
 namespace test_utils {
+
+constexpr int DocumentColumn(Section section)
+{
+    switch (section) {
+    case Section::kFinance:
+        return std::to_underlying(NodeEnumF::kDocument);
+    case Section::kTask:
+        return std::to_underlying(NodeEnumT::kDocument);
+    case Section::kPartner:
+        return std::to_underlying(NodeEnumP::kDocument);
+    case Section::kInventory:
+        return std::to_underlying(NodeEnumI::kDocument);
+    case Section::kReimbursement:
+        return std::to_underlying(NodeEnumR::kDocument);
+    case Section::kSale:
+    case Section::kPurchase:
+        return std::to_underlying(NodeEnumO::kDocument);
+    }
+
+    Q_UNREACHABLE();
+}
 
 // 随机
 int RandomInt(int min, int max);
