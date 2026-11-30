@@ -1063,7 +1063,7 @@ void WebSocket::InsertEntry(const QJsonObject& obj)
     if (session_id == session_id_) {
         const QUuid id { entry.value(kId).toString() };
         const int version { entry.value(kVersion).toInt() };
-        entry_hub->UpdateVersion(id, version);
+        entry_hub->CompleteEntry(id, entry, version);
         return;
     }
 

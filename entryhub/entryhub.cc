@@ -46,21 +46,40 @@ void EntryHub::UpdateEntryRate(QUuid entry_id, const QJsonObject& update, InputS
     }
 }
 
+void EntryHub::CompleteEntry(QUuid id, const QJsonObject& row, int version)
+{
+    auto it = entry_cache_.constFind(id);
+    if (it == entry_cache_.constEnd())
+        return;
+
+    auto* entry = it.value();
+
+    entry->rhs_rate = row[kRhsRate].toString().toDouble();
+    entry->rhs_debit = row[kRhsDebit].toString().toDouble();
+    entry->rhs_credit = row[kRhsCredit].toString().toDouble();
+
+    entry->version = version;
+    entry->sync_state = SyncState::kSynced;
+
+    emit SUpdateBalance(entry->lhs_node, id);
+    emit SUpdateBalance(entry->rhs_node, id);
+}
+
 void EntryHub::UpdateEntryNumeric(QUuid entry_id, const QJsonObject& update, int version)
 {
     auto it = entry_cache_.constFind(entry_id);
     if (it != entry_cache_.constEnd()) {
-        auto* d_entry = static_cast<Entry*>(it.value());
+        auto* entry = it.value();
 
-        d_entry->version = version;
+        entry->version = version;
 
-        d_entry->lhs_debit = update[kLhsDebit].toString().toDouble();
-        d_entry->lhs_credit = update[kLhsCredit].toString().toDouble();
-        d_entry->rhs_debit = update[kRhsDebit].toString().toDouble();
-        d_entry->rhs_credit = update[kRhsCredit].toString().toDouble();
+        entry->lhs_debit = update[kLhsDebit].toString().toDouble();
+        entry->lhs_credit = update[kLhsCredit].toString().toDouble();
+        entry->rhs_debit = update[kRhsDebit].toString().toDouble();
+        entry->rhs_credit = update[kRhsCredit].toString().toDouble();
 
-        QUuid rhs_id { d_entry->rhs_node };
-        QUuid lhs_id { d_entry->lhs_node };
+        QUuid rhs_id { entry->rhs_node };
+        QUuid lhs_id { entry->lhs_node };
 
         emit SUpdateBalance(rhs_id, entry_id);
         emit SUpdateBalance(lhs_id, entry_id);
@@ -194,93 +213,6 @@ void EntryHub::RestoreSyncState(QUuid entry_id)
     auto* entry = it.value();
     entry->sync_state = SyncState::kSynced;
 }
-
-/**
- * @brief Returns SQL to remove indirect relationships in a branch (obsolete).
- *
- * This version was used when the closure table stored all distances (full closure).
- * It decreases the distance of affected ancestor-descendant pairs by 1
- * when a node and its descendants are removed.
- *
- * Deprecated: current schema only stores direct relationships (distance = 1).
- */
-// QString EntryHub::QSRemoveBranch() const
-// {
-//     return QString(R"(
-//         WITH related_nodes AS (
-//             SELECT DISTINCT fp1.ancestor, fp2.descendant
-//             FROM %1 AS fp1
-//             INNER JOIN %1 AS fp2 ON fp1.descendant = fp2.ancestor
-//             WHERE fp2.ancestor = :node_id AND fp2.descendant != :node_id AND fp1.ancestor != :node_id
-//         )
-//         UPDATE %1
-//         SET distance = distance - 1
-//         WHERE (ancestor, descendant) IN (
-//             SELECT ancestor, descendant FROM related_nodes)
-//     )")
-//         .arg(info_.path);
-// }
-
-// QString DbHub::QSDragNodeFirst() const
-// {
-//     return QString(R"(
-//             WITH related_nodes AS (
-//                 SELECT DISTINCT fp1.ancestor, fp2.descendant
-//                 FROM %1 AS fp1
-//                 INNER JOIN %1 AS fp2 ON fp1.descendant = fp2.ancestor
-//                 WHERE fp2.ancestor = :node_id AND fp1.ancestor != :node_id
-//             )
-//             DELETE FROM %1
-//             WHERE (ancestor, descendant) IN (
-//             SELECT ancestor, descendant FROM related_nodes)
-//             )")
-//         .arg(info_.path);
-// }
-
-// QString DbHub::QSDragNodeSecond() const
-// {
-//     return QString(R"(
-//             INSERT INTO %1 (ancestor, descendant, distance)
-//             SELECT fp1.ancestor, fp2.descendant, fp1.distance + fp2.distance + 1
-//             FROM %1 AS fp1
-//             INNER JOIN %1 AS fp2
-//             WHERE fp1.descendant = :destination_node_id AND fp2.ancestor = :node_id
-//             )")
-//         .arg(info_.path);
-// }
-
-// bool EntryHub::WriteRelationship(QUuid node_id, QUuid parent_id, QSqlQuery& query, qlonglong version) const
-// {
-//     auto part_old = QString(R"(
-//     INSERT INTO %1 (ancestor, descendant, distance)
-//     SELECT ancestor, :node_id, distance + 1 FROM %1
-//     WHERE descendant = :parent
-//     UNION ALL
-//     SELECT :node_id, :node_id, 0
-//     )")
-//                         .arg(info_.path);
-// }
-
-// QString EntryHub::BuildSelect(const QString& table, QStringList& condition) const
-// {
-//     static const auto kWhere { QStringLiteral(" WHERE ") };
-//     static const auto kAnd { QStringLiteral(" AND ") };
-
-//     const QString sql {QString("SELECT * FROM %1").arg(table)};
-
-//     if (condition.isEmpty()) {
-//         return sql;
-//     }
-
-//     for (QString& cond : condition) {
-//         cond = cond.simplified();
-//         if (!cond.isEmpty()) {
-//             cond = QStringLiteral("(") + cond + QStringLiteral(")");
-//         }
-//     }
-
-//     return sql + kWhere + condition.join(kAnd);
-// }
 
 void EntryHub::FetchTable(QUuid node_id, const QJsonArray& array)
 {

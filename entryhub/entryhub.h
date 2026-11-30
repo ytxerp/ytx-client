@@ -61,6 +61,7 @@ public:
     virtual void UpdateEntry(QUuid id, const QJsonObject& update, int version);
     virtual void UpdateEntryRate(QUuid entry_id, const QJsonObject& update, InputSide input_side, int version);
 
+    void CompleteEntry(QUuid id, const QJsonObject& row, int version);
     void UpdateEntryNumeric(QUuid entry_id, const QJsonObject& update, int version);
     void UpdateVersion(QUuid id, int version);
     void UpdateEntryLinkedNode(QUuid id, const QJsonObject& update, InputSide input_side);
