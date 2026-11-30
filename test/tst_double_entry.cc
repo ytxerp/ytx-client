@@ -50,7 +50,6 @@ private slots:
             { "Change description", [this] { return DoChangeDesc(); } },
             { "Change document", [this] { return DoChangeDocument(); } },
             { "Delete Entry", [this] { return DoDeleteEntry(); } },
-
         };
 
         const int steps = qEnvironmentVariable("YTX_STEPS", "50").toInt();
