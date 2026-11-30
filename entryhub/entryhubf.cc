@@ -42,24 +42,3 @@ void EntryHubF::UpdateEntryRate(QUuid entry_id, const QJsonObject& update, Input
         emit SRefreshField(lhs_id, entry_id, lhs_rate, lhs_rate);
     }
 }
-
-void EntryHubF::UpdateEntryNumeric(QUuid entry_id, const QJsonObject& update, int version)
-{
-    auto it = entry_cache_.constFind(entry_id);
-    if (it != entry_cache_.constEnd()) {
-        auto* d_entry = static_cast<Entry*>(it.value());
-
-        d_entry->version = version;
-
-        d_entry->lhs_debit = update[kLhsDebit].toString().toDouble();
-        d_entry->lhs_credit = update[kLhsCredit].toString().toDouble();
-        d_entry->rhs_debit = update[kRhsDebit].toString().toDouble();
-        d_entry->rhs_credit = update[kRhsCredit].toString().toDouble();
-
-        QUuid rhs_id { d_entry->rhs_node };
-        QUuid lhs_id { d_entry->lhs_node };
-
-        emit SUpdateBalance(rhs_id, entry_id);
-        emit SUpdateBalance(lhs_id, entry_id);
-    }
-}

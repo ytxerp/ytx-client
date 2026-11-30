@@ -60,8 +60,8 @@ public:
     virtual void DeleteEntry(QUuid entry_id);
     virtual void UpdateEntry(QUuid id, const QJsonObject& update, int version);
     virtual void UpdateEntryRate(QUuid entry_id, const QJsonObject& update, InputSide input_side, int version);
-    virtual void UpdateEntryNumeric(QUuid entry_id, const QJsonObject& update, int version);
 
+    void UpdateEntryNumeric(QUuid entry_id, const QJsonObject& update, int version);
     void UpdateVersion(QUuid id, int version);
     void UpdateEntryLinkedNode(QUuid id, const QJsonObject& update, InputSide input_side);
     void UpdateEntryLocked(QUuid entry_id, int version, bool is_locked);
