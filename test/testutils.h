@@ -18,7 +18,7 @@ struct InsertArg {
 
 namespace test_utils {
 
-constexpr int DocumentColumn(Section section)
+constexpr int DocumentColumnNode(Section section)
 {
     switch (section) {
     case Section::kFinance:
@@ -34,6 +34,27 @@ constexpr int DocumentColumn(Section section)
     case Section::kSale:
     case Section::kPurchase:
         return std::to_underlying(NodeEnumO::kDocument);
+    }
+
+    Q_UNREACHABLE();
+}
+
+constexpr int DocumentColumnEntry(Section section)
+{
+    switch (section) {
+    case Section::kFinance:
+        return std::to_underlying(EntryEnumF::kDocument);
+    case Section::kTask:
+        return std::to_underlying(EntryEnum::kDocument);
+    case Section::kPartner:
+        return std::to_underlying(EntryEnumP::kDocument);
+    case Section::kInventory:
+        return std::to_underlying(EntryEnum::kDocument);
+    case Section::kReimbursement:
+        return std::to_underlying(EntryEnumR::kDocument);
+    case Section::kSale:
+    case Section::kPurchase:
+        return std::to_underlying(EntryEnumO::kDocument);
     }
 
     Q_UNREACHABLE();

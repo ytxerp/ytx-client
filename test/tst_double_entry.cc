@@ -47,6 +47,8 @@ private slots:
             { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
             { "Change Numeric", [this] { return DoChangeNumeric(); } },
             { "Change Rate", [this] { return DoChangeRate(); } },
+            { "Change description", [this] { return DoChangeDesc(); } },
+            { "Change document", [this] { return DoChangeDocument(); } },
             { "Delete Entry", [this] { return DoDeleteEntry(); } },
 
         };
@@ -312,14 +314,86 @@ private:
         if (!index.isValid())
             return false;
 
-        const double before = index.data(Qt::EditRole).toDouble();
         const double value = RandomDouble(0.0, 1000.0);
 
-        if (!model->setData(index, value, Qt::EditRole))
+        return model->setData(index, value, Qt::EditRole);
+    }
+
+    bool DoChangeDesc()
+    {
+        if (!EnsureActive(w_))
             return false;
 
-        const double after = model->index(row, col).data(Qt::EditRole).toDouble();
-        return true;
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* model = table_widget->Model();
+        if (!model || model->rowCount() == 0)
+            return false;
+
+        const int col = entry::DescriptionColumn(w_->sc_->section);
+        if (col < 0 || col >= model->columnCount())
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+        const QModelIndex index = model->index(row, col);
+
+        if (!index.isValid())
+            return false;
+
+        const QString next_desc = RandomName("desc", 8);
+
+        return model->setData(index, next_desc, Qt::EditRole);
+    }
+
+    bool DoChangeDocument()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* model = table_widget->Model();
+        if (!model || model->rowCount() == 0)
+            return false;
+
+        const int col = DocumentColumnEntry(w_->sc_->section);
+        if (col < 0 || col >= model->columnCount())
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+        const QModelIndex index = model->index(row, col);
+
+        if (!index.isValid())
+            return false;
+
+        QStringList documents {};
+        const int count = RandomInt(0, 5);
+
+        for (int i = 0; i != count; ++i) {
+            documents.append(QStringLiteral("%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
+        }
+
+        return model->setData(index, documents, Qt::EditRole);
     }
 
     bool DoDeleteEntry()

@@ -258,7 +258,7 @@ private:
         if (!row_idx.isValid())
             return false;
 
-        const int col = DocumentColumn(w_->sc_->section);
+        const int col = DocumentColumnNode(w_->sc_->section);
         if (col < 0)
             return false;
 
@@ -271,16 +271,10 @@ private:
         const int count = RandomInt(0, 5);
 
         for (int i = 0; i != count; ++i) {
-            documents.append(QStringLiteral("documents_%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
+            documents.append(QStringLiteral("%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
         }
 
-        const QStringList before = node->document;
-
-        if (!model->setData(document_idx, documents, Qt::EditRole))
-            return false;
-
-        qInfo() << Q_FUNC_INFO << node->name << before << "->" << documents;
-        return true;
+        return model->setData(document_idx, documents, Qt::EditRole);
     }
 
     bool DoDelete()
