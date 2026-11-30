@@ -22,7 +22,8 @@ private:
 private:
     bool DoInsert()
     {
-        EnsureActive(w_);
+        if (!EnsureActive(w_))
+            return false;
 
         const InsertArg arg { RandomInsertArg() };
         HandleInsertNodeFIT(arg);
@@ -32,30 +33,39 @@ private:
 
     bool DoRename()
     {
-        EnsureActive(w_);
+        if (!EnsureActive(w_))
+            return false;
 
-        auto* act = w_->findChild<QAction*>("actionRename");
         auto tree = w_->sc_->tree_view;
-        if (!act || !tree)
+        if (!tree)
             return false;
 
-        auto* model = tree->model();
-        const QModelIndexList found = model->match(model->index(0, 0), Qt::DisplayRole, "test", -1, Qt::MatchStartsWith | Qt::MatchRecursive);
-        if (found.isEmpty())
+        auto model = w_->sc_->tree_model;
+        if (!model)
             return false;
 
-        tree->setCurrentIndex(found.at(RandomInt(0, static_cast<int>(found.size()) - 1)));
-
-        w_->activateWindow();
-        w_->raise();
-        if (!act->isEnabled())
+        auto* root = model->GetNodeByIndex(QModelIndex());
+        if (!root)
             return false;
 
-        const QString new_name { RandomName("test", 8) };
-        qInfo() << "[rename]" << tree->currentIndex().data().toString() << "->" << new_name;
+        QList<QUuid> candidates = CollectTestNodes(root);
+        if (candidates.isEmpty())
+            return false;
+
+        const QUuid target_id = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
+        const QModelIndex row_idx = model->GetIndex(target_id);
+        if (!row_idx.isValid())
+            return false;
+
+        tree->setCurrentIndex(row_idx);
+        tree->scrollTo(row_idx);
+
+        const QString new_name { RandomName("test_", 8) };
 
         HandleEditNodeName(new_name);
-        act->trigger();
+        w_->on_actionRename_triggered();
+
+        qInfo() << Q_FUNC_INFO << new_name;
         return true;
     }
 
@@ -72,7 +82,7 @@ private:
         if (!model)
             return false;
 
-        const int col = node::DirectionRuleColumn(Section::kFinance);
+        const int col = node::DirectionRuleColumn(w_->sc_->section);
         if (col < 0)
             return false;
 
@@ -80,16 +90,7 @@ private:
         if (!root)
             return false;
 
-        QList<QUuid> candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : std::as_const(parent->children)) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive))
-                    candidates.append(child->id);
-                collect(child);
-            }
-        };
-        collect(root);
-
+        QList<QUuid> candidates = CollectTestNodes(root);
         if (candidates.isEmpty())
             return false;
 
@@ -110,16 +111,17 @@ private:
             return false;
 
         const QPoint pos = rect.center();
-        const QString before_val = target_idx.data(Qt::DisplayRole).toString();
 
         // 点击并双击该列单元格
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(50);
-        QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
         QTest::qWait(100);
+        QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
 
-        const QString after_val = model->index(row_idx.row(), col, row_idx.parent()).data(Qt::DisplayRole).toString();
-        qInfo() << "[direction_rule]" << row_idx.data().toString() << before_val << "->" << after_val;
+        auto* node { model->GetNode(target_id) };
+        if (!node)
+            return false;
+
+        qInfo() << Q_FUNC_INFO << node->name;
         return true;
     }
 
@@ -136,7 +138,7 @@ private:
         if (!model)
             return false;
 
-        const int col = node::DescriptionColumn(Section::kFinance);
+        const int col = node::DescriptionColumn(w_->sc_->section);
         if (col < 0)
             return false;
 
@@ -144,16 +146,7 @@ private:
         if (!root)
             return false;
 
-        QList<QUuid> candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : parent->children) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive))
-                    candidates.append(child->id);
-                collect(child);
-            }
-        };
-        collect(root);
-
+        QList<QUuid> candidates = CollectTestNodes(root);
         if (candidates.isEmpty())
             return false;
 
@@ -166,11 +159,9 @@ private:
         if (!desc_idx.isValid())
             return false;
 
-        // 选中对应节点，让详情面板同步到该节点
-        tree->setCurrentIndex(row_idx);
-        QTest::qWait(50);
+        tree->setCurrentIndex(desc_idx);
+        tree->scrollTo(desc_idx);
 
-        // 按实际控件对象名替换（如 QLineEdit）
         const QRect rect = tree->visualRect(desc_idx);
         if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
             return false;
@@ -181,7 +172,7 @@ private:
 
         // 1. 单击选中后双击打开 QLineEdit 代理
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(50);
+        QTest::qWait(100);
         QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
 
         // 2. 等待代理创建并聚焦 QLineEdit
@@ -201,8 +192,11 @@ private:
         QTest::keyClicks(line, next_desc);
         QTest::keyClick(line, Qt::Key_Return);
 
-        QTest::qWait(50);
-        qInfo() << "[desc]" << row_idx.data().toString() << before_desc << "->" << next_desc;
+        auto* node { model->GetNode(target_id) };
+        if (!node)
+            return false;
+
+        qInfo() << Q_FUNC_INFO << node->name << before_desc << "->" << next_desc;
         return true;
     }
 
@@ -219,7 +213,7 @@ private:
         if (!model)
             return false;
 
-        const int col = node::ColorColumn(Section::kFinance);
+        const int col = node::ColorColumn(w_->sc_->section);
         if (col < 0)
             return false;
 
@@ -227,16 +221,7 @@ private:
         if (!root)
             return false;
 
-        QList<QUuid> candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : std::as_const(parent->children)) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive))
-                    candidates.append(child->id);
-                collect(child);
-            }
-        };
-        collect(root);
-
+        QList<QUuid> candidates = CollectTestNodes(root);
         if (candidates.isEmpty())
             return false;
 
@@ -249,8 +234,8 @@ private:
         if (!color_idx.isValid())
             return false;
 
-        tree->scrollTo(color_idx);
         tree->setCurrentIndex(color_idx);
+        tree->scrollTo(color_idx);
 
         const QRect rect = tree->visualRect(color_idx);
         if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
@@ -260,30 +245,35 @@ private:
         const QString before_color = color_idx.data().toString();
         const QColor target_color(RandomInt(0, 255), RandomInt(0, 255), RandomInt(0, 255), RandomInt(128, 255));
         const bool accept_dialog = (RandomInt(0, 99) < 70);
-        QPointer<TestDoubleNode> guard(this);
-
-        // 双击前提前排好动作：等原生 QColorDialog 弹出后随机决定确认或取消
-        QTimer::singleShot(50, this, [guard, target_color, accept_dialog] {
-            if (!guard)
-                return;
-
-            if (auto* dlg = qobject_cast<QColorDialog*>(QApplication::activeModalWidget())) {
-                if (accept_dialog) {
-                    dlg->setCurrentColor(target_color);
-                    dlg->accept();
-                } else {
-                    dlg->reject();
-                }
-            }
-        });
 
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
         QTest::qWait(50);
         QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(100);
+
+        QColorDialog* dlg = nullptr;
+
+        if (!QTest::qWaitFor(
+                [&] {
+                    dlg = qobject_cast<QColorDialog*>(QApplication::activeModalWidget());
+                    return dlg != nullptr;
+                },
+                3000)) {
+            return false;
+        }
+
+        if (accept_dialog) {
+            dlg->setCurrentColor(target_color);
+            dlg->accept();
+        } else {
+            dlg->reject();
+        }
+
+        auto* node { model->GetNode(target_id) };
+        if (!node)
+            return false;
 
         const QString after_color = model->index(row_idx.row(), col, row_idx.parent()).data().toString();
-        qInfo() << "[color]" << row_idx.data().toString() << before_color << "->" << after_color << (accept_dialog ? "(accepted)" : "(rejected)");
+        qInfo() << Q_FUNC_INFO << node->name << before_color << "->" << after_color << (accept_dialog ? "(accepted)" : "(rejected)");
         return true;
     }
 
@@ -304,41 +294,28 @@ private:
         if (!root)
             return false;
 
-        // 收集所有 test 节点，只保存 id 和 kind，不跨步骤持有 Node*
-        struct Candidate {
-            QUuid id {};
-            bool is_branch {};
-        };
-        QList<Candidate> candidates;
-
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : parent->children) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive))
-                    candidates.append({ child->id, NodeKind(child->kind) == NodeKind::kBranch });
-                collect(child);
-            }
-        };
-        collect(root);
-
+        QList<QUuid> candidates = CollectTestNodes(root);
         if (candidates.isEmpty())
-            return false; // 没有可删的，属于正常情况
+            return false;
 
-        // 随机选一个，而不是永远删第一个
-        const auto pick = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
+        const QUuid pick = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
 
-        const QModelIndex idx { model->GetIndex(pick.id) };
+        const QModelIndex idx { model->GetIndex(pick) };
         if (!idx.isValid())
             return false;
+
         tree->setCurrentIndex(idx);
+        tree->scrollTo(idx);
 
-        qInfo() << "[delete]" << idx.data().toString() << (pick.is_branch ? "branch" : "leaf");
+        const auto* node { model->GetNode(pick) };
 
-        // 分支会弹确认框（非阻塞 show），先安排好处理再触发
-        if (pick.is_branch)
+        if (node->kind == NodeKind::kBranch)
             HandleDeleteBranch();
 
-        QMetaObject::invokeMethod(w_, "on_actionDelete_triggered", Qt::DirectConnection);
-        return true; // 等待时间交给 monkey() 的随机间隔
+        w_->on_actionDelete_triggered();
+
+        qInfo() << Q_FUNC_INFO << node->name << (node->kind == NodeKind::kBranch ? "branch" : "leaf");
+        return true;
     }
 
     bool DoClearColor()
@@ -354,7 +331,7 @@ private:
         if (!model)
             return false;
 
-        const int col = node::ColorColumn(Section::kFinance);
+        const int col = node::ColorColumn(w_->sc_->section);
         if (col < 0)
             return false;
 
@@ -362,52 +339,23 @@ private:
         if (!root)
             return false;
 
-        // 优先挑已有颜色的 test* 节点，便于验证清空效果；无则退化为所有 test* 节点
-        QList<Node*> colored_candidates;
-        QList<Node*> all_candidates;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : std::as_const(parent->children)) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive)) {
-                    all_candidates.append(child);
-                    if (!child->color.isEmpty())
-                        colored_candidates.append(child);
-                }
-                collect(child);
-            }
-        };
-        collect(root);
-
-        const auto& pool = !colored_candidates.isEmpty() ? colored_candidates : all_candidates;
-        if (pool.isEmpty())
+        const QList<QUuid> candidates = CollectColoredTestNodes(root);
+        if (candidates.isEmpty())
             return false;
 
-        Node* target = pool.at(RandomInt(0, static_cast<int>(pool.size()) - 1));
-        const QModelIndex row_idx = model->GetIndex(target->id);
+        const QUuid target_id = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
+        const QModelIndex row_idx = model->GetIndex(target_id);
         if (!row_idx.isValid())
             return false;
 
-        const QModelIndex color_idx = model->index(row_idx.row(), col, row_idx.parent());
-        if (!color_idx.isValid())
-            return false;
+        tree->setCurrentIndex(row_idx);
+        tree->scrollTo(row_idx);
 
-        tree->scrollTo(color_idx);
-        tree->setCurrentIndex(color_idx);
-        tree->setFocus(Qt::OtherFocusReason);
-        QTest::qWait(50);
+        w_->on_actionClearColor_triggered();
 
-        const QString before_color = target->color;
-        const QString node_name = target->name;
+        auto* node { model->GetNode(target_id) };
 
-        if (w_) {
-            if (auto* act = w_->findChild<QAction*>("actionClearColor")) {
-                act->trigger();
-            } else {
-                QMetaObject::invokeMethod(w_, "on_actionClearColor_triggered", Qt::DirectConnection);
-            }
-        }
-        QTest::qWait(100);
-
-        qInfo() << "[clear_color]" << node_name << before_color << "->" << target->color;
+        qInfo() << Q_FUNC_INFO << node->name;
         return true;
     }
 
@@ -454,23 +402,16 @@ private:
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
         QTest::qWait(50);
         QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(100);
 
-        if (w_) {
-            if (auto* tab_widget = w_->findChild<QTabWidget*>("tabWidgetF")) {
-                if (tab_widget->count() > 0) {
-                    tab_widget->setCurrentIndex(0);
-                    if (auto* page = tab_widget->widget(0))
-                        tab_widget->setCurrentWidget(page);
-                }
-            }
+        if (auto tab_widget = w_->sc_->tab_widget; tab_widget && tab_widget->count() > 0) {
+            tab_widget->setCurrentIndex(0);
         }
+
         EnsureActive(w_);
         tree->setFocus(Qt::OtherFocusReason);
         tree->setCurrentIndex(name_idx);
-        QTest::qWait(50);
 
-        qInfo() << "[open_tab]" << node_name << "tree_focus:" << tree->hasFocus();
+        qInfo() << Q_FUNC_INFO << node_name << "tree_focus:" << tree->hasFocus();
         return true;
     }
 
@@ -491,74 +432,76 @@ private:
         if (!root)
             return false;
 
-        QList<Node*> leaves;
-        QList<Node*> branches;
-        std::function<void(Node*)> collect = [&](Node* parent) {
-            for (auto* child : std::as_const(parent->children)) {
-                if (child->IsValid() && child->name.startsWith("test", Qt::CaseInsensitive)) {
-                    if (child->kind == NodeKind::kLeaf)
-                        leaves.append(child);
-                    else if (child->kind == NodeKind::kBranch)
-                        branches.append(child);
-                }
-                collect(child);
-            }
-        };
-        collect(root);
+        QList<QUuid> leaves;
+        QList<QUuid> branches;
+        CollectTestMoveNodes(root, leaves, branches);
 
-        if (leaves.isEmpty() || branches.isEmpty())
+        if (leaves.isEmpty() || branches.isEmpty()) {
+            qInfo() << "[move] No test leaves or branches found, skipped.";
             return false;
-
-        Node* leaf = leaves.at(RandomInt(0, static_cast<int>(leaves.size()) - 1));
-        Node* target_branch = nullptr;
-
-        // 挑一个不是当前父节点的 branch，减少无效拖拽
-        QList<Node*> valid_branches;
-        for (auto* b : std::as_const(branches)) {
-            if (b != leaf->parent)
-                valid_branches.append(b);
         }
-        if (valid_branches.isEmpty())
+
+        const QUuid leaf_id = leaves.at(RandomInt(0, static_cast<int>(leaves.size()) - 1));
+
+        auto* leaf = model->GetNode(leaf_id);
+        if (!leaf)
             return false;
 
-        target_branch = valid_branches.at(RandomInt(0, static_cast<int>(valid_branches.size()) - 1));
+        // 排除当前父节点
+        QList<QUuid> valid_branches;
+        for (const auto& id : std::as_const(branches)) {
+            if (id != leaf->parent->id)
+                valid_branches.append(id);
+        }
 
-        const QModelIndex src_row = model->GetIndex(leaf->id);
-        const QModelIndex dst_row = model->GetIndex(target_branch->id);
-        if (!src_row.isValid() || !dst_row.isValid())
+        if (valid_branches.isEmpty()) {
+            qInfo() << "[move] No valid target branch found, skipped.";
+            return false;
+        }
+
+        const QUuid target_id = valid_branches.at(RandomInt(0, static_cast<int>(valid_branches.size()) - 1));
+
+        auto* target_branch = model->GetNode(target_id);
+        if (!target_branch)
             return false;
 
-        const QModelIndex src_idx = model->index(src_row.row(), 0, src_row.parent());
-        const QModelIndex dst_idx = model->index(dst_row.row(), 0, dst_row.parent());
+        const QUuid old_parent_id = leaf->parent ? leaf->parent->id : QUuid();
+        const QString leaf_name = leaf->name;
+        const QString target_name = target_branch->name;
+
+        const QModelIndex src_idx = model->GetIndex(leaf_id);
+        const QModelIndex dst_idx = model->GetIndex(target_id);
+
         if (!src_idx.isValid() || !dst_idx.isValid())
             return false;
 
-        tree->expand(dst_idx);
-        tree->scrollTo(dst_idx, QAbstractItemView::PositionAtCenter);
+        tree->scrollTo(src_idx);
         tree->setCurrentIndex(src_idx);
-        QApplication::processEvents();
 
-        const QUuid old_parent_id = leaf->parent ? leaf->parent->id : QUuid();
-
-        // ===== 新增:直接走 model 的拖放逻辑 =====
         QMimeData* mime = model->mimeData({ src_idx });
-        if (!mime) {
-            qWarning() << "[move] mimeData returned null";
+        if (!mime)
             return false;
-        }
 
         const bool can_drop = model->canDropMimeData(mime, Qt::MoveAction, -1, 0, dst_idx);
 
-        if (can_drop)
-            model->dropMimeData(mime, Qt::MoveAction, -1, 0, dst_idx);
+        if (!can_drop) {
+            delete mime;
+            qInfo() << "[move] Drop rejected:" << leaf_name << "->" << target_name;
+            return false;
+        }
+
+        const bool dropped = model->dropMimeData(mime, Qt::MoveAction, -1, 0, dst_idx);
+
         delete mime;
 
-        QApplication::processEvents();
-        // ===== 新增结束 =====
+        if (!dropped)
+            return false;
 
         const QUuid new_parent_id = leaf->parent ? leaf->parent->id : QUuid();
-        qInfo() << "[move]" << leaf->name << "-> branch" << target_branch->name << "parent_changed:" << (old_parent_id != new_parent_id);
-        return (old_parent_id != new_parent_id);
+        const bool parent_changed = old_parent_id != new_parent_id;
+
+        qInfo() << Q_FUNC_INFO << leaf_name << "-> branch" << target_name << "parent_changed:" << parent_changed;
+        return parent_changed;
     }
 
 private slots:

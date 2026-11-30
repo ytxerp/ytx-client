@@ -34,6 +34,10 @@ void FillLine(QDialog* dlg, const char* object_name, const QString& text);
 void HandleInsertNodeFIT(const InsertArg& arg);
 bool Login();
 bool EnsureActive(QWidget* w);
+
 QList<QUuid> CollectTestLeafNodes(Node* root);
+QList<QUuid> CollectTestNodes(Node* root);
+QList<QUuid> CollectColoredTestNodes(Node* root);
+void CollectTestMoveNodes(Node* root, QList<QUuid>& leaves, QList<QUuid>& branches);
 
 }

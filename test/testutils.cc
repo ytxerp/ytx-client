@@ -15,7 +15,7 @@ namespace test_utils {
 InsertArg RandomInsertArg()
 {
     return {
-        .name = RandomName("test_"),
+        .name = RandomName("test"),
         .kind = RandomInt(0, 1),
         .unit = RandomInt(0, 3),
         .direction_rule = RandomInt(0, 1) == 1,
@@ -265,6 +265,89 @@ QList<QUuid> CollectTestLeafNodes(Node* root)
     }
 
     return candidates;
+}
+
+QList<QUuid> CollectTestNodes(Node* root)
+{
+    QList<QUuid> candidates {};
+    if (!root)
+        return candidates;
+
+    QQueue<Node*> queue {};
+    queue.enqueue(root);
+
+    while (!queue.isEmpty()) {
+        auto* node = queue.dequeue();
+
+        for (auto* child : std::as_const(node->children)) {
+            if (!child || !child->IsValid())
+                continue;
+
+            if (child->name.startsWith("test", Qt::CaseInsensitive))
+                candidates.append(child->id);
+
+            if (child->kind == NodeKind::kBranch)
+                queue.enqueue(child);
+        }
+    }
+
+    return candidates;
+}
+
+QList<QUuid> CollectColoredTestNodes(Node* root)
+{
+    QList<QUuid> candidates {};
+    if (!root)
+        return candidates;
+
+    QQueue<Node*> queue {};
+    queue.enqueue(root);
+
+    while (!queue.isEmpty()) {
+        auto* node = queue.dequeue();
+
+        for (auto* child : std::as_const(node->children)) {
+            if (!child || !child->IsValid())
+                continue;
+
+            if (child->name.startsWith("test", Qt::CaseInsensitive) && !child->color.isEmpty()) {
+                candidates.append(child->id);
+            }
+
+            if (child->kind == NodeKind::kBranch)
+                queue.enqueue(child);
+        }
+    }
+
+    return candidates;
+}
+
+void CollectTestMoveNodes(Node* root, QList<QUuid>& leaves, QList<QUuid>& branches)
+{
+    if (!root)
+        return;
+
+    QQueue<Node*> queue {};
+    queue.enqueue(root);
+
+    while (!queue.isEmpty()) {
+        auto* node = queue.dequeue();
+
+        for (auto* child : std::as_const(node->children)) {
+            if (!child || !child->IsValid())
+                continue;
+
+            if (child->name.startsWith("test", Qt::CaseInsensitive)) {
+                if (child->kind == NodeKind::kLeaf)
+                    leaves.append(child->id);
+                else if (child->kind == NodeKind::kBranch)
+                    branches.append(child->id);
+            }
+
+            if (child->kind == NodeKind::kBranch)
+                queue.enqueue(child);
+        }
+    }
 }
 
 }
