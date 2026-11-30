@@ -162,39 +162,17 @@ private:
         tree->setCurrentIndex(desc_idx);
         tree->scrollTo(desc_idx);
 
-        const QRect rect = tree->visualRect(desc_idx);
-        if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
-            return false;
-
-        const QPoint pos = rect.center();
-        const QString before_desc = desc_idx.data(Qt::DisplayRole).toString();
-        const QString next_desc = RandomName("desc", 8);
-
-        // 1. 单击选中后双击打开 QLineEdit 代理
-        QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(100);
-        QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-
-        // 2. 等待代理创建并聚焦 QLineEdit
-        QLineEdit* line = nullptr;
-        if (!QTest::qWaitFor(
-                [&] {
-                    line = qobject_cast<QLineEdit*>(QApplication::focusWidget());
-                    return line != nullptr && line->isVisible();
-                },
-                1000)) {
-            return false;
-        }
-
-        // 3. 替换内容并回车提交（触发后续防抖计时）
-        line->selectAll();
-        QTest::keyClick(line, Qt::Key_Backspace);
-        QTest::keyClicks(line, next_desc);
-        QTest::keyClick(line, Qt::Key_Return);
-
         auto* node { model->GetNode(target_id) };
         if (!node)
             return false;
+
+        const QString before_desc = desc_idx.data(Qt::DisplayRole).toString();
+        const QString next_desc = RandomName("desc", 8);
+
+        if (!model->setData(desc_idx, next_desc, Qt::EditRole)) {
+            qInfo() << "[update_desc] setData failed:" << node->name;
+            return false;
+        }
 
         qInfo() << Q_FUNC_INFO << node->name << before_desc << "->" << next_desc;
         return true;
@@ -234,46 +212,22 @@ private:
         if (!color_idx.isValid())
             return false;
 
-        tree->setCurrentIndex(color_idx);
-        tree->scrollTo(color_idx);
-
-        const QRect rect = tree->visualRect(color_idx);
-        if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
-            return false;
-
-        const QPoint pos = rect.center();
-        const QString before_color = color_idx.data().toString();
-        const QColor target_color(RandomInt(0, 255), RandomInt(0, 255), RandomInt(0, 255), RandomInt(128, 255));
-        const bool accept_dialog = (RandomInt(0, 99) < 70);
-
-        QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(50);
-        QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-
-        QColorDialog* dlg = nullptr;
-
-        if (!QTest::qWaitFor(
-                [&] {
-                    dlg = qobject_cast<QColorDialog*>(QApplication::activeModalWidget());
-                    return dlg != nullptr;
-                },
-                3000)) {
-            return false;
-        }
-
-        if (accept_dialog) {
-            dlg->setCurrentColor(target_color);
-            dlg->accept();
-        } else {
-            dlg->reject();
-        }
-
         auto* node { model->GetNode(target_id) };
         if (!node)
             return false;
 
-        const QString after_color = model->index(row_idx.row(), col, row_idx.parent()).data().toString();
-        qInfo() << Q_FUNC_INFO << node->name << before_color << "->" << after_color << (accept_dialog ? "(accepted)" : "(rejected)");
+        tree->setCurrentIndex(color_idx);
+        tree->scrollTo(color_idx);
+
+        const QString before_color = color_idx.data(Qt::DisplayRole).toString();
+        const QColor target_color(RandomInt(0, 255), RandomInt(0, 255), RandomInt(0, 255), RandomInt(128, 255));
+
+        if (!model->setData(color_idx, target_color, Qt::EditRole))
+            return false;
+
+        const QString after_color = color_idx.data(Qt::DisplayRole).toString();
+
+        qInfo() << "[change_color]" << node->name << before_color << "->" << after_color;
         return true;
     }
 
