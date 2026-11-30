@@ -384,4 +384,40 @@ void CollectTestMoveNodes(Node* root, QList<QUuid>& leaves, QList<QUuid>& branch
     }
 }
 
+void HandleLinkedNodeCombo()
+{
+    QComboBox* combo = nullptr;
+
+    const bool appeared = QTest::qWaitFor(
+        [&] {
+            combo = qobject_cast<QComboBox*>(QApplication::focusWidget());
+            return combo && combo->isVisible();
+        },
+        3000);
+
+    if (!appeared) {
+        qWarning() << "[linked_node] ComboBox 未出现";
+        return;
+    }
+
+    QPointer<QComboBox> box { combo };
+
+    if (!box || box->count() <= 1)
+        return;
+
+    const int current = box->currentIndex();
+
+    int target = RandomInt(0, box->count() - 1);
+    if (target == current) {
+        target = (target + 1) % box->count();
+    }
+
+    qInfo() << "[linked_node] index" << current << "->" << target;
+
+    box->setCurrentIndex(target);
+    QTest::keyClick(box.data(), Qt::Key_Enter);
+}
+
+double RandomDouble(double min, double max) { return QRandomGenerator::global()->generateDouble() * (max - min) + min; }
+
 }

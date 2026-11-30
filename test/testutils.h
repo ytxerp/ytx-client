@@ -3,6 +3,7 @@
 #include <QPushButton>
 #include <QString>
 
+#include "enum/entryenum.h"
 #include "enum/section.h"
 #include "tree/node.h"
 
@@ -38,10 +39,31 @@ constexpr int DocumentColumn(Section section)
     Q_UNREACHABLE();
 }
 
+constexpr int RateColumn(Section section)
+{
+    switch (section) {
+    case Section::kFinance:
+        return std::to_underlying(EntryEnumF::kLhsRate);
+    case Section::kTask:
+    case Section::kInventory:
+        return std::to_underlying(EntryEnum::kLhsRate);
+    case Section::kPartner:
+        return std::to_underlying(EntryEnumP::kUnitPrice);
+        return std::to_underlying(EntryEnumF::kDocument);
+    case Section::kReimbursement:
+    case Section::kSale:
+    case Section::kPurchase:
+        return -1;
+    }
+
+    Q_UNREACHABLE();
+}
+
 // 随机
 int RandomInt(int min, int max);
 QString RandomName(const QString& prefix = QStringLiteral("test"), int length = 8);
 InsertArg RandomInsertArg();
+double RandomDouble(double min, double max);
 
 // 查找 / 等待
 QPushButton* FindLoginButton();
@@ -52,9 +74,10 @@ void HandleInsertNodeFIT(const InsertArg& arg);
 void HandleEditNodeName(const QString& new_name);
 void HandleDeleteBranch();
 void HandleDeleteLeaf();
+void HandleLinkedNodeCombo();
+void HandleInsertNodeFIT(const InsertArg& arg);
 
 void FillLine(QDialog* dlg, const char* object_name, const QString& text);
-void HandleInsertNodeFIT(const InsertArg& arg);
 bool Login();
 bool EnsureActive(QWidget* w);
 

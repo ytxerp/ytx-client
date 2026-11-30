@@ -7,6 +7,7 @@
 
 #include "mainwindow/mainwindow.h"
 #include "testutils.h"
+#include "utils/entryutils.h"
 #include "utils/mainutils.h"
 
 using namespace test_utils;
@@ -38,9 +39,14 @@ private slots:
 
     void monkey()
     {
-        QTRY_VERIFY_WITH_TIMEOUT(w_->findChild<QAction*>("actionInsertNode")->isEnabled(), 15000);
+        const std::vector<std::pair<const char*, std::function<bool()>>> actions {
+            { "Append Entry", [this] { return DoAppendEntry(); } },
+            { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
+            { "Change Numeric", [this] { return DoChangeNumeric(); } },
+            { "Change Rate", [this] { return DoChangeRate(); } },
+            { "Delete Entry", [this] { return DoDeleteEntry(); } },
 
-        const std::vector<std::pair<const char*, std::function<bool()>>> actions {};
+        };
 
         const int steps = qEnvironmentVariable("YTX_STEPS", "50").toInt();
         const int min_ms = qEnvironmentVariable("YTX_MIN_MS", "100").toInt();
@@ -49,8 +55,8 @@ private slots:
         for (int i = 0; i != steps; ++i) {
             const auto& [name, fn] = actions[static_cast<size_t>(RandomInt(0, static_cast<int>(actions.size()) - 1))];
             const int delay = RandomInt(min_ms, max_ms);
-            qInfo() << "step" << i << name << "next delay" << delay;
 
+            qInfo() << "step" << i << name << "next delay" << delay;
             fn();
 
             QTest::qWait(delay);
@@ -146,6 +152,7 @@ private:
         QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
         QTest::qWait(500);
         QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
+        QTest::qWait(3000);
 
         qInfo() << "[open_tab]" << node_name;
         return true;
@@ -154,13 +161,10 @@ private:
     bool DoAppendEntry()
     {
         w_->on_actionAppendEntry_triggered();
-        qInfo() << "After AppendEntry";
 
         QTest::qWait(1000);
 
-        qInfo() << "Before JumpEntry";
         w_->on_actionJumpEntry_triggered();
-        qInfo() << "After JumpEntry";
 
         QComboBox* combo = nullptr;
         if (!QTest::qWaitFor(
@@ -182,11 +186,172 @@ private:
 
         const int idx = RandomInt(0, count - 1);
         combo->setCurrentIndex(idx);
-        qInfo() << "[jump] select" << idx << combo->itemText(idx);
 
-        // 提交编辑：回车（若代理在 activated/currentIndexChanged 时已自动提交，回车也无害）
         QTest::keyClick(combo, Qt::Key_Return);
 
+        qInfo() << Q_FUNC_INFO;
+        return true;
+    }
+
+    bool DoChangeLinkedNode()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* view = table_widget->View();
+        auto* model = table_widget->Model();
+
+        if (!view || !model)
+            return false;
+
+        if (model->rowCount() == 0)
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+
+        const int col = entry::LinkedNodeColumn(w_->sc_->section);
+        if (col < 0 || col >= model->columnCount())
+            return false;
+
+        const QModelIndex index = model->index(row, col);
+        if (!index.isValid())
+            return false;
+
+        view->scrollTo(index);
+        view->setCurrentIndex(index);
+        view->edit(index);
+
+        HandleLinkedNodeCombo();
+
+        qInfo() << Q_FUNC_INFO;
+        return true;
+    }
+
+    bool DoChangeNumeric()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* view = table_widget->View();
+        auto* model = table_widget->Model();
+
+        if (!view || !model || model->rowCount() == 0)
+            return false;
+
+        const auto [first_col, last_col] = entry::NumericColumnRange(w_->sc_->section);
+
+        if (first_col < 0 || last_col < first_col || last_col >= model->columnCount())
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+        const int col = RandomInt(first_col, last_col);
+
+        const QModelIndex index = model->index(row, col);
+        if (!index.isValid())
+            return false;
+
+        const double value = RandomDouble(-10000, 10000.0);
+        return model->setData(index, value, Qt::EditRole);
+    }
+
+    bool DoChangeRate()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* model = table_widget->Model();
+        if (!model || model->rowCount() == 0)
+            return false;
+
+        const int col = RateColumn(w_->sc_->section);
+        if (col < 0 || col >= model->columnCount())
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+        const QModelIndex index = model->index(row, col);
+
+        if (!index.isValid())
+            return false;
+
+        const double before = index.data(Qt::EditRole).toDouble();
+        const double value = RandomDouble(0.0, 1000.0);
+
+        if (!model->setData(index, value, Qt::EditRole))
+            return false;
+
+        const double after = model->index(row, col).data(Qt::EditRole).toDouble();
+        return true;
+    }
+
+    bool DoDeleteEntry()
+    {
+        if (!EnsureActive(w_))
+            return false;
+
+        auto tab_widget = w_->sc_->tab_widget;
+        if (!tab_widget)
+            return false;
+
+        auto* current_widget = tab_widget->currentWidget();
+        if (!w_->IsTableWidget(current_widget))
+            return false;
+
+        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        if (!table_widget)
+            return false;
+
+        auto* view = table_widget->View();
+        auto* model = table_widget->Model();
+
+        if (!view || !model || model->rowCount() == 0)
+            return false;
+
+        const int row = RandomInt(0, model->rowCount() - 1);
+        const QModelIndex index = model->index(row, 0);
+
+        if (!index.isValid())
+            return false;
+
+        view->scrollTo(index);
+        view->setCurrentIndex(index);
+
+        w_->on_actionDelete_triggered();
         return true;
     }
 
