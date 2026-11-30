@@ -51,6 +51,7 @@ QPushButton* FindButton(const QString& object_name);
 void HandleInsertNodeFIT(const InsertArg& arg);
 void HandleEditNodeName(const QString& new_name);
 void HandleDeleteBranch();
+void HandleDeleteLeaf();
 
 void FillLine(QDialog* dlg, const char* object_name, const QString& text);
 void HandleInsertNodeFIT(const InsertArg& arg);

@@ -2,13 +2,15 @@
 
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qradiobutton.h>
+#include <qcheckbox.h>
 
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QQueue>
 #include <QRandomGenerator>
 #include <QTest>
-#include <QTimer>
+
+#include "dialog/deletenode/leafdeletedialog.h"
 
 namespace test_utils {
 
@@ -37,86 +39,117 @@ QString RandomText(const QString& prefix, int length = 6) { return RandomName(pr
 
 void HandleEditNodeName(const QString& new_name)
 {
-    auto* timer = new QTimer(qApp);
-    timer->setInterval(100);
-    auto count = std::make_shared<int>(0);
+    QDialog* dlg = nullptr;
 
-    QObject::connect(timer, &QTimer::timeout, qApp, [timer, count, new_name] {
-        if (++*count > 100) {
-            qWarning() << "改名对话框未出现";
-            timer->stop();
-            timer->deleteLater();
-            return;
-        }
+    const bool appeared = QTest::qWaitFor(
+        [&] {
+            dlg = qobject_cast<QDialog*>(QApplication::activeModalWidget());
 
-        auto* dlg = qobject_cast<QDialog*>(QApplication::activeModalWidget());
-        if (!dlg)
-            return;
-        timer->stop();
-        timer->deleteLater();
+            return dlg && dlg->findChild<QLineEdit*>("lineName") && dlg->findChild<QPushButton*>("pBtnOk") && dlg->findChild<QPushButton*>("pBtnCancel");
+        },
+        10000);
 
-        QPointer<QDialog> dialog { dlg };
-        QPointer<QLineEdit> line { dlg->findChild<QLineEdit*>("lineName") };
-        QPointer<QPushButton> ok { dlg->findChild<QPushButton*>("pBtnOk") };
-        QPointer<QPushButton> cancel { dlg->findChild<QPushButton*>("pBtnCancel") };
+    if (!appeared) {
+        qWarning() << "[rename dialog] 改名对话框未出现";
+        return;
+    }
 
-        if (!line || !ok) {
+    QPointer<QDialog> dialog { dlg };
+    QPointer<QLineEdit> line { dlg->findChild<QLineEdit*>("lineName") };
+    QPointer<QPushButton> ok { dlg->findChild<QPushButton*>("pBtnOk") };
+    QPointer<QPushButton> cancel { dlg->findChild<QPushButton*>("pBtnCancel") };
+
+    if (!dialog || !line || !ok || !cancel) {
+        if (dialog)
             dialog->reject();
-            return;
-        }
+        return;
+    }
 
-        line->setFocus();
-        line->selectAll();
-        QTest::keyClicks(line.data(), new_name); // 触发 textEdited，启用 OK
+    line->setFocus();
+    line->selectAll();
+    QTest::keyClicks(line.data(), new_name);
 
-        const bool confirm = RandomInt(0, 1) == 1;
-        qInfo() << "[rename dialog] ->" << (confirm ? "OK" : "Cancel");
+    const bool confirm = RandomInt(0, 1) == 1;
+    qInfo() << "[rename dialog] ->" << (confirm ? "OK" : "Cancel");
 
-        if (confirm && ok->isEnabled())
-            QTest::mouseClick(ok.data(), Qt::LeftButton);
-        else if (cancel)
-            QTest::mouseClick(cancel.data(), Qt::LeftButton);
-        else
-            dialog->reject();
-    });
-    timer->start();
+    if (confirm && ok->isEnabled())
+        QTest::mouseClick(ok.data(), Qt::LeftButton);
+    else
+        QTest::mouseClick(cancel.data(), Qt::LeftButton);
 }
 
 void HandleDeleteBranch()
 {
-    auto* timer = new QTimer(qApp);
-    timer->setInterval(100);
-    auto count = std::make_shared<int>(0);
+    QMessageBox* dlg = nullptr;
 
-    QObject::connect(timer, &QTimer::timeout, qApp, [timer, count] {
-        if (++*count > 100) {
-            qWarning() << "删除确认框未出现";
-            timer->stop();
-            timer->deleteLater();
-            return;
-        }
+    const bool appeared = QTest::qWaitFor(
+        [&] {
+            for (auto* widget : QApplication::topLevelWidgets()) {
+                auto* box = qobject_cast<QMessageBox*>(widget);
+                if (box && box->isVisible() && box->button(QMessageBox::Yes) && box->button(QMessageBox::Cancel)) {
+                    dlg = box;
+                    return true;
+                }
+            }
+            return false;
+        },
+        10000);
 
-        const auto windows = QApplication::topLevelWidgets();
-        for (auto* widget : windows) {
-            auto* dlg = qobject_cast<QMessageBox*>(widget);
-            if (!dlg || !dlg->isVisible())
-                continue;
+    if (!appeared) {
+        qWarning() << "[delete branch] 删除确认框未出现";
+        return;
+    }
 
-            auto* yes = dlg->button(QMessageBox::Yes);
-            auto* cancel = dlg->button(QMessageBox::Cancel);
-            if (!yes || !cancel)
-                continue;
+    auto* yes = dlg->button(QMessageBox::Yes);
+    auto* cancel = dlg->button(QMessageBox::Cancel);
 
-            timer->stop();
-            timer->deleteLater();
+    const bool confirm = RandomInt(0, 1) == 1;
+    qInfo() << "[delete branch] confirm dialog ->" << (confirm ? "Yes" : "Cancel");
 
-            const bool confirm = RandomInt(0, 1) == 1;
-            qInfo() << "[delete branch] confirm dialog ->" << (confirm ? "Yes" : "Cancel");
-            (confirm ? yes : cancel)->click();
-            return;
-        }
-    });
-    timer->start();
+    (confirm ? yes : cancel)->click();
+}
+
+void HandleDeleteLeaf()
+{
+    LeafDeleteDialog* dlg = nullptr;
+
+    const bool appeared = QTest::qWaitFor(
+        [&] {
+            for (auto* widget : QApplication::topLevelWidgets()) {
+                auto* dialog = qobject_cast<LeafDeleteDialog*>(widget);
+                if (dialog && dialog->isVisible()) {
+                    dlg = dialog;
+                    return true;
+                }
+            }
+            return false;
+        },
+        1000);
+
+    if (!appeared) {
+        qWarning() << "[delete leaf] 删除对话框未出现";
+        return;
+    }
+
+    QPointer<LeafDeleteDialog> dialog { dlg };
+    QPointer<QCheckBox> check = dlg->findChild<QCheckBox*>("chkBoxDelete");
+    QPointer<QPushButton> ok = dlg->findChild<QPushButton*>("pBtnOk");
+
+    if (!dialog || !check || !ok) {
+        qWarning() << "[delete leaf] 对话框控件不完整";
+        if (dialog)
+            dialog->reject();
+        return;
+    }
+
+    // 统一选择删除关联内容
+    if (!check->isChecked())
+        check->setChecked(true);
+
+    if (ok->isEnabled())
+        QTest::mouseClick(ok.data(), Qt::LeftButton);
+    else
+        dialog->reject();
 }
 
 void FillLine(QDialog* dlg, const char* object_name, const QString& text)
@@ -133,56 +166,57 @@ void FillLine(QDialog* dlg, const char* object_name, const QString& text)
 
 void HandleInsertNodeFIT(const InsertArg& arg)
 {
-    auto* timer = new QTimer(qApp);
-    timer->setInterval(100);
-    QObject::connect(timer, &QTimer::timeout, qApp, [timer, arg] {
-        auto* dlg = qobject_cast<QDialog*>(QApplication::activeModalWidget());
-        if (!dlg)
-            return;
-        timer->stop();
-        timer->deleteLater();
+    QDialog* dlg = nullptr;
 
-        // 先看清弹出的到底是什么对话框
-        qInfo() << "dialog:" << dlg->metaObject()->className();
-        if (QString(dlg->metaObject()->className()) != "InsertNodeFIT") {
-            dlg->reject();
-            return;
-        }
+    const bool appeared = QTest::qWaitFor(
+        [&] {
+            dlg = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            return dlg != nullptr;
+        },
+        10000);
 
-        if (auto* kind_btn = dlg->findChild<QRadioButton*>(arg.kind == 0 ? "rBtnBranch" : "rBtnLeaf"))
-            kind_btn->click();
+    if (!appeared) {
+        qWarning() << "[insert dialog] 对话框未出现";
+        return;
+    }
 
-        if (auto* rule_btn = dlg->findChild<QRadioButton*>(arg.direction_rule ? "rBtnDICD" : "rBtnDDCI"); rule_btn && rule_btn->isEnabled())
-            rule_btn->click();
+    qInfo() << "dialog:" << dlg->metaObject()->className();
 
-        // FillLine 也要改成：找不到就 return，不要 Q_ASSERT
-        FillLine(dlg, "lineName", arg.name);
-        FillLine(dlg, "lineCode", arg.code);
-        FillLine(dlg, "lineDescription", arg.description);
+    if (QString(dlg->metaObject()->className()) != "InsertNodeFIT") {
+        dlg->reject();
+        return;
+    }
 
-        if (auto* combo = dlg->findChild<QComboBox*>("comboUnit"); combo && combo->isEnabled())
-            combo->setCurrentIndex(qMin(arg.unit, combo->count() - 1));
+    QPointer<QDialog> dialog { dlg };
 
-        QPointer<QDialog> dialog { dlg };
-        QPointer<QPushButton> ok { dlg->findChild<QPushButton*>("pBtnOk") };
-        QPointer<QPushButton> cancel { dlg->findChild<QPushButton*>("pBtnCancel") };
+    if (auto* kind_btn = dlg->findChild<QRadioButton*>(arg.kind == 0 ? "rBtnBranch" : "rBtnLeaf"))
+        kind_btn->click();
 
-        if (!dialog)
-            return;
+    if (auto* rule_btn = dlg->findChild<QRadioButton*>(arg.direction_rule ? "rBtnDICD" : "rBtnDDCI"); rule_btn && rule_btn->isEnabled())
+        rule_btn->click();
 
-        // 随机选择确定或取消
-        const bool confirm = RandomInt(0, 1) == 1;
-        qInfo() << "[dialog]" << dialog->metaObject()->className() << "->" << (confirm ? "OK" : "Cancel");
+    FillLine(dlg, "lineName", arg.name);
+    FillLine(dlg, "lineCode", arg.code);
+    FillLine(dlg, "lineDescription", arg.description);
 
-        if (confirm && ok && ok->isEnabled()) {
-            QTest::mouseClick(ok.data(), Qt::LeftButton);
-        } else if (cancel) {
-            QTest::mouseClick(cancel.data(), Qt::LeftButton);
-        } else {
-            dialog->reject();
-        }
-    });
-    timer->start();
+    if (auto* combo = dlg->findChild<QComboBox*>("comboUnit"); combo && combo->isEnabled() && combo->count() > 0)
+        combo->setCurrentIndex(qMin(arg.unit, combo->count() - 1));
+
+    QPointer<QPushButton> ok { dlg->findChild<QPushButton*>("pBtnOk") };
+    QPointer<QPushButton> cancel { dlg->findChild<QPushButton*>("pBtnCancel") };
+
+    if (!dialog)
+        return;
+
+    const bool confirm = RandomInt(0, 1) == 1;
+    qInfo() << "[dialog]" << dialog->metaObject()->className() << "->" << (confirm ? "OK" : "Cancel");
+
+    if (confirm && ok && ok->isEnabled())
+        QTest::mouseClick(ok.data(), Qt::LeftButton);
+    else if (cancel)
+        QTest::mouseClick(cancel.data(), Qt::LeftButton);
+    else
+        dialog->reject();
 }
 
 QPushButton* FindButton(const QString& object_name)

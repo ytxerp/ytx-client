@@ -26,8 +26,8 @@ private:
             return false;
 
         const InsertArg arg { RandomInsertArg() };
-        HandleInsertNodeFIT(arg);
         w_->on_actionInsertNode_triggered();
+        HandleInsertNodeFIT(arg);
         return true;
     }
 
@@ -62,8 +62,8 @@ private:
 
         const QString new_name { RandomName("test_", 8) };
 
-        HandleEditNodeName(new_name);
         w_->on_actionRename_triggered();
+        HandleEditNodeName(new_name);
 
         qInfo() << Q_FUNC_INFO << new_name;
         return true;
@@ -268,7 +268,7 @@ private:
             return false;
 
         QStringList documents {};
-        const int count = RandomInt(1, 5);
+        const int count = RandomInt(0, 5);
 
         for (int i = 0; i != count; ++i) {
             documents.append(QStringLiteral("documents_%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
@@ -315,10 +315,13 @@ private:
 
         const auto* node { model->GetNode(pick) };
 
+        w_->on_actionDelete_triggered();
+
         if (node->kind == NodeKind::kBranch)
             HandleDeleteBranch();
 
-        w_->on_actionDelete_triggered();
+        if (node->kind == NodeKind::kLeaf)
+            HandleDeleteLeaf();
 
         qInfo() << Q_FUNC_INFO << node->name << (node->kind == NodeKind::kBranch ? "branch" : "leaf");
         return true;
