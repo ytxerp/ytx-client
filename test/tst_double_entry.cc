@@ -44,6 +44,9 @@ private slots:
             { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
             { "Change Numeric", [this] { return DoChangeNumeric(); } },
             { "Change Rate", [this] { return DoChangeRate(); } },
+            { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
+            { "Change Numeric", [this] { return DoChangeNumeric(); } },
+            { "Change Rate", [this] { return DoChangeRate(); } },
             { "Delete Entry", [this] { return DoDeleteEntry(); } },
 
         };
