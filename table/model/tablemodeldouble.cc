@@ -129,7 +129,7 @@ void TableModelDouble::AccumulateBalance(int start)
     EmitDataChanged(start, rowCount() - 1, balance_column, balance_column);
 }
 
-bool TableModelDouble::UpdateNumeric(EntryShadow* shadow, double value, int row, NumericSide side)
+bool TableModelDouble::UpdateNumeric(EntryShadow* shadow, double value, NumericSide side)
 {
     if (*shadow->is_locked) {
         emit SEntryLocked();
@@ -160,71 +160,47 @@ bool TableModelDouble::UpdateNumeric(EntryShadow* shadow, double value, int row,
     *shadow->lhs_debit = debit_side ? diff : 0.0;
     *shadow->lhs_credit = debit_side ? 0.0 : diff;
 
-    // Mirror to RHS (Debit ↔ Credit)
-    *shadow->rhs_debit = *shadow->lhs_credit;
-    *shadow->rhs_credit = *shadow->lhs_debit;
-
-    if (shadow->rhs_node->isNull())
+    if (*shadow->sync_state == SyncState::kCreating)
         return false;
 
     const QUuid entry_id { *shadow->id };
-    const QUuid rhs_id { *shadow->rhs_node };
-
     const auto input_side { ToValueInputSide(shadow->binding_mode) };
 
     QJsonObject update {};
     update.insert(input_side == InputSide::kLhs ? kLhsDebit : kRhsDebit, QString::number(*shadow->lhs_debit, 'f', numeric_const::kDecimalPlaces8));
     update.insert(input_side == InputSide::kLhs ? kLhsCredit : kRhsCredit, QString::number(*shadow->lhs_credit, 'f', numeric_const::kDecimalPlaces8));
-    update.insert(input_side == InputSide::kLhs ? kRhsDebit : kLhsDebit, QString::number(*shadow->rhs_debit, 'f', numeric_const::kDecimalPlaces8));
-    update.insert(input_side == InputSide::kLhs ? kRhsCredit : kLhsCredit, QString::number(*shadow->rhs_credit, 'f', numeric_const::kDecimalPlaces8));
 
     QJsonObject message { JsonGen::EntryValue(section_, entry_id, update, input_side, *shadow->version) };
     WebSocket::Instance()->SendMessage(WsKey::kEntryNumericUpdate, message);
-
-    // Delta calculation follows the DICD rule (Debit - Credit).
-    // After the delta is computed, both the node and the server
-    // will adjust the delta value according to the node's direction rule
-    // (DICD → unchanged, DDCI → inverted).
-    // The right-hand side (RHS) node must always mirror the left-hand side (LHS),
-    // therefore its delta is the opposite of LHS delta.
-    // This ensures overall balance (LHS + RHS = 0).
-    const double lhs_initial_delta { *shadow->lhs_debit - *shadow->lhs_credit - (lhs_old_debit - lhs_old_credit) };
-
-    if (!qFuzzyIsNull(lhs_initial_delta)) {
-        AccumulateBalance(row);
-        const int balance_column { entry::BalanceColumn(section_) };
-        EmitDataChanged(row, row, balance_column, balance_column);
-        emit SUpdateBalance(rhs_id, *shadow->id);
-    }
 
     return true;
 }
 
 bool TableModelDouble::UpdateRate(EntryShadow* shadow, double value)
 {
+    if (value < 0)
+        return false;
+
     if (*shadow->is_locked) {
         emit SEntryLocked();
         return false;
     }
-
-    if (value < 0)
-        return false;
 
     const double old_value { *shadow->lhs_rate };
     if (qFuzzyCompare(old_value, value))
         return false;
 
     *shadow->lhs_rate = value;
-    *shadow->rhs_rate = value;
 
-    if (shadow->rhs_node->isNull())
+    if (*shadow->sync_state == SyncState::kCreating)
         return false;
 
-    QJsonObject update {};
-    update.insert(kLhsRate, QString::number(value, 'f', numeric_const::kDecimalPlaces8));
-    update.insert(kRhsRate, QString::number(value, 'f', numeric_const::kDecimalPlaces8));
+    const auto input_side { ToValueInputSide(shadow->binding_mode) };
 
-    QJsonObject message { JsonGen::EntryValue(section_, *shadow->id, update, ToValueInputSide(shadow->binding_mode), *shadow->version) };
+    QJsonObject update {};
+    update.insert(input_side == InputSide::kLhs ? kLhsRate : kRhsRate, QString::number(value, 'f', numeric_const::kDecimalPlaces8));
+
+    QJsonObject message { JsonGen::EntryValue(section_, *shadow->id, update, input_side, *shadow->version) };
     WebSocket::Instance()->SendMessage(WsKey::kEntryRateUpdate, message);
 
     return true;
@@ -442,10 +418,10 @@ bool TableModelDouble::setData(const QModelIndex& index, const QVariant& value, 
         UpdateLinkedNode(shadow, value.toUuid(), row);
         break;
     case EntryEnum::kDebit:
-        UpdateNumeric(shadow, value.toDouble(), row, NumericSide::kDebit);
+        UpdateNumeric(shadow, value.toDouble(), NumericSide::kDebit);
         break;
     case EntryEnum::kCredit:
-        UpdateNumeric(shadow, value.toDouble(), row, NumericSide::kCredit);
+        UpdateNumeric(shadow, value.toDouble(), NumericSide::kCredit);
         break;
     case EntryEnum::kLhsNode:
     case EntryEnum::kBalance:

@@ -1,10 +1,7 @@
 #include "tablemodelf.h"
 
 #include "component/constant.h"
-#include "component/constantwebsocket.h"
 #include "utils/entryutils.h"
-#include "websocket/jsongen.h"
-#include "websocket/websocket.h"
 
 TableModelF::TableModelF(CTableModelArg& arg, QObject* parent)
     : TableModelDouble { arg, parent }
@@ -101,10 +98,10 @@ bool TableModelF::setData(const QModelIndex& index, const QVariant& value, int r
         UpdateLinkedNode(shadow, value.toUuid(), row);
         break;
     case EntryEnumF::kDebit:
-        UpdateNumeric(shadow, value.toDouble(), row, NumericSide::kDebit);
+        UpdateNumeric(shadow, value.toDouble(), NumericSide::kDebit);
         break;
     case EntryEnumF::kCredit:
-        UpdateNumeric(shadow, value.toDouble(), row, NumericSide::kCredit);
+        UpdateNumeric(shadow, value.toDouble(), NumericSide::kCredit);
         break;
     case EntryEnumF::kCashKind: {
         auto* d_shadow { static_cast<EntryShadowF*>(shadow) };
@@ -209,122 +206,4 @@ Qt::ItemFlags TableModelF::flags(const QModelIndex& index) const
     }
 
     return flags;
-}
-
-bool TableModelF::UpdateNumeric(EntryShadow* shadow, double value, int row, NumericSide side)
-{
-    if (*shadow->is_locked) {
-        emit SEntryLocked();
-        return false;
-    }
-
-    const double lhs_old_debit { *shadow->lhs_debit };
-    const double lhs_old_credit { *shadow->lhs_credit };
-    const double lhs_rate { *shadow->lhs_rate };
-    const double rhs_rate { *shadow->rhs_rate };
-
-    Q_ASSERT(lhs_rate != 0.0);
-    Q_ASSERT(rhs_rate != 0.0);
-
-    // Old value on the side currently being edited (debit or credit).
-    // If it hasn't actually changed, there's nothing to update.
-    const double old_value { side == NumericSide::kDebit ? lhs_old_debit : lhs_old_credit };
-    if (qFuzzyCompare(old_value, value))
-        return false;
-
-    // "base" is the old value on the opposite side (the one not being edited).
-    // Since debit and credit are mutually exclusive at any given time (only one
-    // side holds a non-zero value), base represents the current balance sitting
-    // on the other side, which the new value will be netted against.
-    const double base { side == NumericSide::kDebit ? lhs_old_credit : lhs_old_debit };
-
-    // Remaining amount after offsetting the opposite side.
-    // The sign determines whether the balance belongs to debit or credit;
-    // the magnitude is stored in the corresponding side.
-    const double diff { std::abs(value - base) };
-    const bool debit_side { (side == NumericSide::kDebit && value > base) || (side == NumericSide::kCredit && value <= base) };
-
-    *shadow->lhs_debit = debit_side ? diff : 0.0;
-    *shadow->lhs_credit = debit_side ? 0.0 : diff;
-
-    // Cauculate RHS
-    *shadow->rhs_debit = (*shadow->lhs_credit) * lhs_rate / rhs_rate;
-    *shadow->rhs_credit = (*shadow->lhs_debit) * lhs_rate / rhs_rate;
-
-    if (shadow->rhs_node->isNull())
-        return false;
-
-    const QUuid entry_id { *shadow->id };
-    const QUuid rhs_id { *shadow->rhs_node };
-
-    const auto input_side { ToValueInputSide(shadow->binding_mode) };
-    QJsonObject update {};
-
-    update.insert(input_side == InputSide::kLhs ? kLhsDebit : kRhsDebit, QString::number(*shadow->lhs_debit, 'f', numeric_const::kDecimalPlaces8));
-    update.insert(input_side == InputSide::kLhs ? kLhsCredit : kRhsCredit, QString::number(*shadow->lhs_credit, 'f', numeric_const::kDecimalPlaces8));
-
-    QJsonObject message { JsonGen::EntryValue(section_, entry_id, update, input_side, *shadow->version) };
-    WebSocket::Instance()->SendMessage(WsKey::kEntryNumericUpdate, message);
-
-    // Delta calculation follows the DICD rule (Debit - Credit).
-    // After the delta is computed, both the node and the server
-    // will adjust the delta value according to the node's direction rule
-    // (DICD → unchanged, DDCI → inverted).
-    const double lhs_initial_delta { *shadow->lhs_debit - *shadow->lhs_credit - (lhs_old_debit - lhs_old_credit) };
-
-    if (!qFuzzyIsNull(lhs_initial_delta)) {
-        AccumulateBalance(row);
-        EmitDataChanged(row, row, std::to_underlying(EntryEnumF::kBalance), std::to_underlying(EntryEnumF::kBalance));
-
-        emit SUpdateBalance(rhs_id, *shadow->id);
-    }
-
-    return true;
-}
-
-bool TableModelF::UpdateRate(EntryShadow* shadow, double value)
-{
-    if (*shadow->is_locked) {
-        emit SEntryLocked();
-        return false;
-    }
-
-    if (value <= 0)
-        return false;
-
-    const double old_value { *shadow->lhs_rate };
-    if (qFuzzyCompare(old_value, value))
-        return false;
-
-    const double proportion { value / old_value };
-
-    *shadow->lhs_rate = value;
-
-    const double rhs_old_debit { *shadow->rhs_debit };
-    const double rhs_old_credit { *shadow->rhs_credit };
-
-    *shadow->rhs_debit *= proportion;
-    *shadow->rhs_credit *= proportion;
-
-    if (shadow->rhs_node->isNull())
-        return false;
-
-    const QUuid entry_id { *shadow->id };
-
-    const auto input_side { ToValueInputSide(shadow->binding_mode) };
-
-    QJsonObject update {};
-    update.insert(input_side == InputSide::kLhs ? kLhsRate : kRhsRate, QString::number(*shadow->lhs_rate, 'f', numeric_const::kDecimalPlaces8));
-
-    QJsonObject message { JsonGen::EntryValue(section_, entry_id, update, input_side, *shadow->version) };
-    WebSocket::Instance()->SendMessage(WsKey::kEntryRateUpdate, message);
-
-    const double rhs_initial_delta { *shadow->rhs_debit - *shadow->rhs_credit - (rhs_old_debit - rhs_old_credit) };
-
-    if (!qFuzzyIsNull(rhs_initial_delta)) {
-        const QUuid rhs_id { *shadow->rhs_node };
-        emit SUpdateBalance(rhs_id, *shadow->id);
-    }
-
-    return true;
 }

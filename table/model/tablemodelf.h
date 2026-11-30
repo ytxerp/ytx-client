@@ -32,8 +32,4 @@ public:
     bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) override;
     void sort(int column, Qt::SortOrder order) override;
     Qt::ItemFlags flags(const QModelIndex& index) const override;
-
-protected:
-    bool UpdateNumeric(EntryShadow* shadow, double value, int row, NumericSide side) override;
-    bool UpdateRate(EntryShadow* shadow, double value) override;
 };

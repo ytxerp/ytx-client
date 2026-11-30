@@ -77,8 +77,8 @@ public:
     void LockEntries(bool locked);
 
 protected:
-    virtual bool UpdateNumeric(EntryShadow* shadow, double value, int row, NumericSide side);
-    virtual bool UpdateRate(EntryShadow* shadow, double value);
+    bool UpdateNumeric(EntryShadow* shadow, double value, NumericSide side);
+    bool UpdateRate(EntryShadow* shadow, double value);
 
     bool UpdateLocked(EntryShadow* shadow, bool value);
     bool UpdateLinkedNode(EntryShadow* shadow, QUuid value, int row);

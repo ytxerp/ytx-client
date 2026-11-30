@@ -927,7 +927,6 @@ void WebSocket::UpdateEntryRate(const QJsonObject& obj)
     Q_ASSERT(obj.contains(kRhsTotal));
 
     const Section section { obj.value(kSection).toInt() };
-    const auto session_id { QUuid(obj[kSessionId].toString()) };
 
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
     const QJsonObject update { obj.value(kUpdate).toObject() };
@@ -946,11 +945,6 @@ void WebSocket::UpdateEntryRate(const QJsonObject& obj)
     const QJsonArray total_array { lhs_total, rhs_total };
     tree_model->SyncTotalArray(total_array);
 
-    if (session_id == session_id_) {
-        entry_hub->UpdateVersion(entry_id, version);
-        return;
-    }
-
     entry_hub->UpdateEntryRate(entry_id, update, input_side, version);
 }
 
@@ -960,7 +954,6 @@ void WebSocket::UpdateEntryNumeric(const QJsonObject& obj)
     Q_ASSERT(obj.contains(kRhsTotal));
 
     const Section section { obj.value(kSection).toInt() };
-    const auto session_id { QUuid(obj[kSessionId].toString()) };
 
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
     const QJsonObject update { obj.value(kUpdate).toObject() };
@@ -977,11 +970,6 @@ void WebSocket::UpdateEntryNumeric(const QJsonObject& obj)
 
     const QJsonArray total_array { lhs_total, rhs_total };
     tree_model->SyncTotalArray(total_array);
-
-    if (session_id == session_id_) {
-        entry_hub->UpdateVersion(entry_id, version);
-        return;
-    }
 
     entry_hub->UpdateEntryNumeric(entry_id, update, version);
 }
