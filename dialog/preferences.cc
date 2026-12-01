@@ -48,7 +48,7 @@ void Preferences::InitDialog(UnitModel* unit_model, Section section)
 
     ui->comboDefaultUnit->setModel(unit_model);
 
-    is_enable_status_ = { !IsOrderSection(section) };
+    is_enable_status_ = { IsManagementSection(section) };
     ui->lineStatic->setEnabled(is_enable_status_);
     ui->comboStatic->setEnabled(is_enable_status_);
     ui->lineDynamic->setEnabled(is_enable_status_);

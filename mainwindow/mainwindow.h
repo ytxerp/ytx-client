@@ -42,7 +42,6 @@
 #include "table/model/tablemodel.h"
 #include "table/model/tablemodeldouble.h"
 #include "table/model/tablemodelo.h"
-#include "table/widget/tablewidgetfipt.h"
 #include "table/widget/tablewidgeto.h"
 #include "table/widget/tablewidgetr.h"
 #include "tree/model/treemodel.h"
@@ -412,7 +411,6 @@ private:
     inline bool IsTreeWidgetR(const QWidget* widget) { return widget && widget->inherits(kTreeWidgetR); }
 
     inline bool IsTableWidget(const QWidget* widget) { return widget && widget->inherits(kTableWidget); }
-    inline bool IsTableWidgetFIPT(const QWidget* widget) { return widget && widget->inherits(kTableWidgetFIPT); }
     inline bool IsTableWidgetO(const QWidget* widget) { return widget && widget->inherits(kTableWidgetO); }
     inline bool IsTableWidgetR(const QWidget* widget) { return widget && widget->inherits(kTableWidgetR); }
 

@@ -362,10 +362,6 @@ void MainWindow::TableDelegateP(QTableView* table_view, CSectionConfig& config) 
 
     auto* tag { new TagDelegate(sc_p_.tag_icon_hash, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kTag), tag);
-
-    auto* lock_status { new StatusDelegate(
-        QEvent::MouseButtonDblClick, std::to_underlying(LockStatus::kUnlocked), std::to_underlying(LockStatus::kLocked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kIsLocked), lock_status);
 }
 
 void MainWindow::TableDelegateO(QTableView* table_view, CSectionConfig& config, Section section) const
@@ -802,7 +798,6 @@ void MainWindow::TableDelegateR(QTableView* table_view, CSectionConfig& config) 
 void MainWindow::DelegateCashFlowStatementWrong(QTableView* view) const
 {
     const auto& config { sc_f_.section_config };
-    const auto& info { sc_f_.info };
 
     auto* issued_time { new IssuedTimeR(config.date_format, view) };
     view->setItemDelegateForColumn(std::to_underlying(cash_flow::WrongRowField::kIssuedTime), issued_time);

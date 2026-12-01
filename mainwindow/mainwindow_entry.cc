@@ -6,6 +6,7 @@
 #include "table/model/tablemodeli.h"
 #include "table/model/tablemodelp.h"
 #include "table/model/tablemodelt.h"
+#include "table/widget/tablewidgetfipt.h"
 #include "utils/entryutils.h"
 #include "utils/mainwindowutils.h"
 #include "utils/templateutils.h"
@@ -136,7 +137,7 @@ void MainWindow::CreateLeafFIPT(SectionContext* sc, QUuid node_id)
     const auto& section_config = sc->section_config;
 
     const Section section { sc->section };
-    Q_ASSERT(!IsOrderSection(section));
+    Q_ASSERT(IsManagementSection(section));
 
     // The model is parented to the LeafWidgetFIPT inside its constructor.
     // When the LeafWidget is destroyed, it will automatically delete the model.
@@ -217,6 +218,9 @@ void MainWindow::CreateLeafFIPT(SectionContext* sc, QUuid node_id)
 
 void MainWindow::MarkEntries(MarkOperation operation)
 {
+    if (!IsDoubleEntry(start_))
+        return;
+
     auto* current_widget { sc_->tab_widget->currentWidget() };
 
     Q_ASSERT(qobject_cast<TableWidget*>(current_widget));

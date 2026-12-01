@@ -73,7 +73,6 @@ constexpr int IsLockedColumn(Section section)
     case Section::kInventory:
         return std::to_underlying(EntryEnum::kIsLocked);
     case Section::kPartner:
-        return std::to_underlying(EntryEnumP::kIsLocked);
     case Section::kSale:
     case Section::kPurchase:
     case Section::kReimbursement:

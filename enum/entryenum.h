@@ -73,7 +73,6 @@ enum class EntryEnumP {
     kTag,
     kDocument,
     kStatus,
-    kIsLocked,
     kRhsNode,
     kUnitPrice,
     kExternalSku,

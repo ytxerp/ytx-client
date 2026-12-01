@@ -337,7 +337,6 @@ void MainWindow::InitHeader(SectionInfo& f, SectionInfo& i, SectionInfo& t, Sect
         tr("Tag"),
         tr("Document"),
         tr("Status"),
-        tr("Locked"),
         tr("Internal SKU"),
         tr("Unit Price"),
         tr("External SKU"),

@@ -82,7 +82,7 @@ void MainWindow::ReadSectionConfig(SectionConfig& config, CString& section_name)
     section_settings_->beginGroup(section_name);
     const Section section { kStringSection.value(section_name) };
 
-    if (!IsOrderSection(section)) {
+    if (IsManagementSection(section)) {
         config.static_label = section_settings_->value(kStaticLabel, {}).toString();
         config.static_node = section_settings_->value(kStaticNode, QUuid()).toUuid();
         config.dynamic_label = section_settings_->value(kDynamicLabel, {}).toString();
@@ -117,7 +117,7 @@ void MainWindow::UpdateSectionConfig(CSectionConfig& section_config) const
     const QString text { kSectionString.value(section) };
     section_settings_->beginGroup(text);
 
-    if (!IsOrderSection(section)) {
+    if (IsManagementSection(section)) {
         sc_->tree_widget->RInitStatus();
 
         section_settings_->setValue(kStaticLabel, section_config.static_label);

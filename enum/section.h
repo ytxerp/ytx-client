@@ -87,9 +87,6 @@ inline constexpr std::array<Section, 3> kDoubleSectionArray = {
  * Single-entry modules describe one-sided records only and do not require
  * dual-node synchronization like the double-entry modules.
  *
- * Note:
- *   This is the complement of IsDoubleEntry(), but is explicitly defined
- *   for clarity and readability.
  */
 inline bool IsSingleEntry(Section s) { return s == Section::kPartner || s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
 
@@ -101,9 +98,6 @@ inline bool IsSingleEntry(Section s) { return s == Section::kPartner || s == Sec
  * be kept in sync with each other whenever an entry is created, edited, or
  * removed.
  *
- * Note:
- *   This is the complement of IsSingleEntry(), but is explicitly defined
- *   for clarity and readability.
  */
 inline bool IsDoubleEntry(Section s) { return s == Section::kTask || s == Section::kFinance || s == Section::kInventory; }
 
@@ -113,11 +107,29 @@ inline bool IsDoubleEntry(Section s) { return s == Section::kTask || s == Sectio
  * Order modules include:
  *  - kSale     : Sales order
  *  - kPurchase : Purchase order
- *
- * They share common behaviors such as order flow, document structure,
- * and are often processed together in business logic.
  */
 inline bool IsOrderSection(Section s) { return s == Section::kSale || s == Section::kPurchase; }
+
+/**
+ * @brief Whether the given section belongs to a business module.
+ *
+ * Business modules include:
+ *  - kSale          : Sales
+ *  - kPurchase      : Purchase
+ *  - kReimbursement : Reimbursement
+ */
+inline bool IsBusinessSection(Section s) { return s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
+
+/**
+ * @brief Whether the given section belongs to a management module.
+ *
+ * Management modules include:
+ *  - kFinance   : Finance
+ *  - kTask      : Task
+ *  - kInventory : Inventory
+ *  - kPartner   : Partner
+ */
+inline bool IsManagementSection(Section s) { return s == Section::kFinance || s == Section::kTask || s == Section::kInventory || s == Section::kPartner; }
 
 /**
  * @brief Maps Section → QString (name constants).
