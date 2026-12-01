@@ -134,12 +134,10 @@ constexpr int IssuedTimeColumn(Section section)
     case Section::kPartner:
         return std::to_underlying(EntryEnumP::kIssuedTime);
     case Section::kReimbursement:
-        return std::to_underlying(EntryEnumR::kDescription);
+        return std::to_underlying(EntryEnumR::kIssuedTime);
     case Section::kSale:
     case Section::kPurchase:
-        // Sale/Purchase entries do not display issued_time column;
-        // skip directly to rhs_node on new row insertion.
-        return std::to_underlying(EntryEnumO::kRhsNode);
+        return std::to_underlying(EntryEnumO::kIssuedTime);
     }
 
     Q_UNREACHABLE();
@@ -195,8 +193,9 @@ constexpr int StatusColumn(Section section)
         return std::to_underlying(EntryEnumP::kStatus);
     case Section::kSale:
     case Section::kPurchase:
+        return std::to_underlying(EntryEnumO::kStatus);
     case Section::kReimbursement:
-        return -1;
+        return std::to_underlying(EntryEnumR::kStatus);
     }
 
     Q_UNREACHABLE();
