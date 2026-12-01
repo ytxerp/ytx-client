@@ -17,14 +17,14 @@ namespace test_utils {
 InsertArg RandomInsertArg()
 {
     return {
-        .name = RandomName("test"),
+        .name = RandomString("test"),
         .kind = RandomInt(0, 1),
         .unit = RandomInt(0, 3),
         .direction_rule = RandomInt(0, 1) == 1,
     };
 }
 
-QString RandomName(const QString& prefix, int length)
+QString RandomString(const QString& prefix, int length)
 {
     static const QString chars { QStringLiteral("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") };
     QString result { prefix };
@@ -35,7 +35,7 @@ QString RandomName(const QString& prefix, int length)
 
 int RandomInt(int min, int max) { return QRandomGenerator::global()->bounded(min, max + 1); }
 
-QString RandomText(const QString& prefix, int length = 6) { return RandomName(prefix, length); }
+QString RandomText(const QString& prefix, int length = 6) { return RandomString(prefix, length); }
 
 void HandleEditNodeName(const QString& new_name)
 {
@@ -419,5 +419,17 @@ void HandleLinkedNodeCombo()
 }
 
 double RandomDouble(double min, double max) { return QRandomGenerator::global()->generateDouble() * (max - min) + min; }
+
+QStringList RandomStringList()
+{
+    QStringList list {};
+    const int count { RandomInt(0, 5) };
+
+    for (int i = 0; i != count; ++i) {
+        list.append(QStringLiteral("%1_%2.pdf").arg(RandomString("test", 3), RandomString("file", 5)));
+    }
+
+    return list;
+}
 
 }

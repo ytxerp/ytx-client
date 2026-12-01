@@ -41,14 +41,20 @@ private slots:
     {
         const std::vector<std::pair<const char*, std::function<bool()>>> actions {
             { "Append Entry", [this] { return DoAppendEntry(); } },
+            { "Append Entry", [this] { return DoAppendEntry(); } },
             { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
-            { "Change Numeric", [this] { return DoChangeNumeric(); } },
-            { "Change Rate", [this] { return DoChangeRate(); } },
             { "Change Linked Node", [this] { return DoChangeLinkedNode(); } },
-            { "Change Numeric", [this] { return DoChangeNumeric(); } },
+            { "Change Debit", [this] { return DoChangeDebit(); } },
+            { "Change Debit", [this] { return DoChangeDebit(); } },
             { "Change Rate", [this] { return DoChangeRate(); } },
+            { "Change Rate", [this] { return DoChangeRate(); } },
+            { "Change Credit", [this] { return DoChangeCredit(); } },
+            { "Change Credit", [this] { return DoChangeCredit(); } },
             { "Change description", [this] { return DoChangeDesc(); } },
             { "Change document", [this] { return DoChangeDocument(); } },
+            { "Change Issued Time", [this] { return DoChangeIssuedTime(); } },
+            { "Change Status", [this] { return DoChangeStatus(); } },
+            { "Change Code", [this] { return DoChangeCode(); } },
             { "Delete Entry", [this] { return DoDeleteEntry(); } },
         };
 
@@ -199,43 +205,17 @@ private:
 
     bool DoChangeLinkedNode()
     {
-        if (!EnsureActive(w_))
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
-
-        auto tab_widget = w_->sc_->tab_widget;
-        if (!tab_widget)
-            return false;
-
-        auto* current_widget = tab_widget->currentWidget();
-        if (!w_->IsTableWidget(current_widget))
-            return false;
-
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
-        if (!table_widget)
-            return false;
-
-        auto* view = table_widget->View();
-        auto* model = table_widget->Model();
-
-        if (!view || !model)
-            return false;
-
-        if (model->rowCount() == 0)
-            return false;
-
-        const int row = RandomInt(0, model->rowCount() - 1);
 
         const int col = entry::LinkedNodeColumn(w_->sc_->section);
-        if (col < 0 || col >= model->columnCount())
-            return false;
 
-        const QModelIndex index = model->index(row, col);
+        const QModelIndex index = GetRandomEntryIndex(table, col);
         if (!index.isValid())
             return false;
 
-        view->scrollTo(index);
-        view->setCurrentIndex(index);
-        view->edit(index);
+        table->View()->edit(index);
 
         HandleLinkedNodeCombo();
 
@@ -243,192 +223,187 @@ private:
         return true;
     }
 
-    bool DoChangeNumeric()
+    bool DoChangeDebit()
     {
-        if (!EnsureActive(w_))
-            return false;
-
-        auto tab_widget = w_->sc_->tab_widget;
-        if (!tab_widget)
-            return false;
-
-        auto* current_widget = tab_widget->currentWidget();
-        if (!w_->IsTableWidget(current_widget))
-            return false;
-
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
-        if (!table_widget)
-            return false;
-
-        auto* view = table_widget->View();
-        auto* model = table_widget->Model();
-
-        if (!view || !model || model->rowCount() == 0)
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
 
         const auto [first_col, last_col] = entry::NumericColumnRange(w_->sc_->section);
 
-        if (first_col < 0 || last_col < first_col || last_col >= model->columnCount())
-            return false;
-
-        const int row = RandomInt(0, model->rowCount() - 1);
-        const int col = RandomInt(first_col, last_col);
-
-        const QModelIndex index = model->index(row, col);
+        const QModelIndex index = GetRandomEntryIndex(table, first_col);
         if (!index.isValid())
             return false;
 
-        const double value = RandomDouble(-10000, 10000.0);
-        return model->setData(index, value, Qt::EditRole);
+        return table->Model()->setData(index, RandomDouble(-10000.0, 10000.0), Qt::EditRole);
+    }
+
+    bool DoChangeCredit()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        const auto [first_col, last_col] = entry::NumericColumnRange(w_->sc_->section);
+
+        const QModelIndex index = GetRandomEntryIndex(table, last_col);
+        if (!index.isValid())
+            return false;
+
+        return table->Model()->setData(index, RandomDouble(-10000.0, 10000.0), Qt::EditRole);
     }
 
     bool DoChangeRate()
     {
-        if (!EnsureActive(w_))
-            return false;
-
-        auto tab_widget = w_->sc_->tab_widget;
-        if (!tab_widget)
-            return false;
-
-        auto* current_widget = tab_widget->currentWidget();
-        if (!w_->IsTableWidget(current_widget))
-            return false;
-
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
-        if (!table_widget)
-            return false;
-
-        auto* model = table_widget->Model();
-        if (!model || model->rowCount() == 0)
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
 
         const int col = RateColumn(w_->sc_->section);
-        if (col < 0 || col >= model->columnCount())
-            return false;
 
-        const int row = RandomInt(0, model->rowCount() - 1);
-        const QModelIndex index = model->index(row, col);
-
+        const QModelIndex index = GetRandomEntryIndex(table, col);
         if (!index.isValid())
             return false;
 
-        const double value = RandomDouble(0.0, 1000.0);
-
-        return model->setData(index, value, Qt::EditRole);
+        return table->Model()->setData(index, RandomDouble(0.0, 1000.0), Qt::EditRole);
     }
 
     bool DoChangeDesc()
     {
-        if (!EnsureActive(w_))
-            return false;
-
-        auto tab_widget = w_->sc_->tab_widget;
-        if (!tab_widget)
-            return false;
-
-        auto* current_widget = tab_widget->currentWidget();
-        if (!w_->IsTableWidget(current_widget))
-            return false;
-
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
-        if (!table_widget)
-            return false;
-
-        auto* model = table_widget->Model();
-        if (!model || model->rowCount() == 0)
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
 
         const int col = entry::DescriptionColumn(w_->sc_->section);
-        if (col < 0 || col >= model->columnCount())
-            return false;
 
-        const int row = RandomInt(0, model->rowCount() - 1);
-        const QModelIndex index = model->index(row, col);
-
+        const QModelIndex index = GetRandomEntryIndex(table, col);
         if (!index.isValid())
             return false;
 
-        const QString next_desc = RandomName("desc", 8);
-
-        return model->setData(index, next_desc, Qt::EditRole);
+        return table->Model()->setData(index, RandomString("desc", 8), Qt::EditRole);
     }
 
     bool DoChangeDocument()
     {
-        if (!EnsureActive(w_))
-            return false;
-
-        auto tab_widget = w_->sc_->tab_widget;
-        if (!tab_widget)
-            return false;
-
-        auto* current_widget = tab_widget->currentWidget();
-        if (!w_->IsTableWidget(current_widget))
-            return false;
-
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
-        if (!table_widget)
-            return false;
-
-        auto* model = table_widget->Model();
-        if (!model || model->rowCount() == 0)
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
 
         const int col = DocumentColumnEntry(w_->sc_->section);
-        if (col < 0 || col >= model->columnCount())
-            return false;
 
-        const int row = RandomInt(0, model->rowCount() - 1);
-        const QModelIndex index = model->index(row, col);
-
+        const QModelIndex index = GetRandomEntryIndex(table, col);
         if (!index.isValid())
             return false;
 
-        QStringList documents {};
-        const int count = RandomInt(0, 5);
+        return table->Model()->setData(index, RandomStringList(), Qt::EditRole);
+    }
 
-        for (int i = 0; i != count; ++i) {
-            documents.append(QStringLiteral("%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
-        }
+    bool DoChangeIssuedTime()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
 
-        return model->setData(index, documents, Qt::EditRole);
+        const int col = entry::IssuedTimeColumn(w_->sc_->section);
+
+        const QModelIndex index = GetRandomEntryIndex(table, col);
+        if (!index.isValid())
+            return false;
+
+        const QDateTime issued_time = QDateTime::currentDateTime().addSecs(RandomInt(-30 * 24 * 60 * 60, 30 * 24 * 60 * 60));
+
+        return table->Model()->setData(index, issued_time, Qt::EditRole);
+    }
+
+    bool DoChangeStatus()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        const int col = entry::StatusColumn(w_->sc_->section);
+
+        const QModelIndex index = GetRandomEntryIndex(table, col);
+        if (!index.isValid())
+            return false;
+
+        const int status = table->Model()->data(index, Qt::EditRole).toInt();
+        if (status != 0 && status != 1)
+            return false;
+
+        return table->Model()->setData(index, 1 - status, Qt::EditRole);
+    }
+
+    bool DoChangeCode()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        const int col = CodeColumnEntry(w_->sc_->section);
+
+        const QModelIndex index = GetRandomEntryIndex(table, col);
+        if (!index.isValid())
+            return false;
+
+        return table->Model()->setData(index, RandomString("code", 3), Qt::EditRole);
     }
 
     bool DoDeleteEntry()
     {
-        if (!EnsureActive(w_))
+        auto* table = GetActiveTable();
+        if (!table)
             return false;
+
+        const QModelIndex index = GetRandomEntryIndex(table, 0);
+        if (!index.isValid())
+            return false;
+
+        w_->on_actionDelete_triggered();
+        return true;
+    }
+
+private:
+    TableWidget* GetActiveTable()
+    {
+        if (!EnsureActive(w_))
+            return nullptr;
 
         auto tab_widget = w_->sc_->tab_widget;
         if (!tab_widget)
-            return false;
+            return nullptr;
 
         auto* current_widget = tab_widget->currentWidget();
         if (!w_->IsTableWidget(current_widget))
-            return false;
+            return nullptr;
 
-        auto* table_widget = qobject_cast<TableWidget*>(current_widget);
+        return qobject_cast<TableWidget*>(current_widget);
+    }
+
+    QModelIndex GetRandomEntryIndex(TableWidget* table_widget, int col)
+    {
         if (!table_widget)
-            return false;
+            return {};
 
         auto* view = table_widget->View();
         auto* model = table_widget->Model();
 
         if (!view || !model || model->rowCount() == 0)
-            return false;
+            return {};
+
+        if (col < 0 || col >= model->columnCount())
+            return {};
 
         const int row = RandomInt(0, model->rowCount() - 1);
-        const QModelIndex index = model->index(row, 0);
 
+        const QModelIndex index = model->index(row, col);
         if (!index.isValid())
-            return false;
+            return {};
 
         view->scrollTo(index);
         view->setCurrentIndex(index);
 
-        w_->on_actionDelete_triggered();
-        return true;
+        return index;
     }
 
 private:

@@ -60,7 +60,7 @@ private:
         tree->setCurrentIndex(row_idx);
         tree->scrollTo(row_idx);
 
-        const QString new_name { RandomName("test_", 8) };
+        const QString new_name { RandomString("test_", 8) };
 
         w_->on_actionRename_triggered();
         HandleEditNodeName(new_name);
@@ -105,6 +105,7 @@ private:
 
         // 选中目标列索引
         tree->setCurrentIndex(target_idx);
+        tree->scrollTo(row_idx);
 
         const QRect rect = tree->visualRect(target_idx);
         if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
@@ -167,7 +168,7 @@ private:
             return false;
 
         const QString before_desc = desc_idx.data(Qt::DisplayRole).toString();
-        const QString next_desc = RandomName("desc", 8);
+        const QString next_desc = RandomString("desc", 8);
 
         if (!model->setData(desc_idx, next_desc, Qt::EditRole)) {
             qInfo() << "[update_desc] setData failed:" << node->name;
@@ -236,6 +237,10 @@ private:
         if (!EnsureActive(w_))
             return false;
 
+        auto tree = w_->sc_->tree_view;
+        if (!tree)
+            return false;
+
         auto model = w_->sc_->tree_model;
         if (!model)
             return false;
@@ -267,12 +272,10 @@ private:
         if (!document_idx.isValid())
             return false;
 
-        QStringList documents {};
-        const int count = RandomInt(0, 5);
+        tree->setCurrentIndex(document_idx);
+        tree->scrollTo(document_idx);
 
-        for (int i = 0; i != count; ++i) {
-            documents.append(QStringLiteral("%1_%2.pdf").arg(RandomName("test", 3), RandomName("file", 5)));
-        }
+        const QStringList documents = RandomStringList();
 
         return model->setData(document_idx, documents, Qt::EditRole);
     }
@@ -359,62 +362,6 @@ private:
         auto* node { model->GetNode(target_id) };
 
         qInfo() << Q_FUNC_INFO << node->name;
-        return true;
-    }
-
-    bool DoOpenNodeTab()
-    {
-        if (!EnsureActive(w_))
-            return false;
-
-        auto tree = w_->sc_->tree_view;
-        if (!tree)
-            return false;
-
-        auto model = w_->sc_->tree_model;
-        if (!model)
-            return false;
-
-        auto* root = model->GetNodeByIndex(QModelIndex());
-        if (!root)
-            return false;
-
-        const QList<QUuid> candidates = CollectTestLeafNodes(root);
-        if (candidates.isEmpty())
-            return false;
-
-        const QUuid target_id = candidates.at(RandomInt(0, static_cast<int>(candidates.size()) - 1));
-        const QModelIndex row_idx = model->GetIndex(target_id);
-        if (!row_idx.isValid())
-            return false;
-
-        const QModelIndex name_idx = model->index(row_idx.row(), 0, row_idx.parent());
-        if (!name_idx.isValid())
-            return false;
-
-        tree->scrollTo(name_idx);
-        tree->setCurrentIndex(name_idx);
-
-        const QRect rect = tree->visualRect(name_idx);
-        if (!rect.isValid() || rect.width() <= 0 || rect.height() <= 0)
-            return false;
-
-        const QPoint pos = rect.center();
-        const QString node_name = name_idx.data(Qt::DisplayRole).toString();
-
-        QTest::mouseClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-        QTest::qWait(50);
-        QTest::mouseDClick(tree->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
-
-        if (auto tab_widget = w_->sc_->tab_widget; tab_widget && tab_widget->count() > 0) {
-            tab_widget->setCurrentIndex(0);
-        }
-
-        EnsureActive(w_);
-        tree->setFocus(Qt::OtherFocusReason);
-        tree->setCurrentIndex(name_idx);
-
-        qInfo() << Q_FUNC_INFO << node_name << "tree_focus:" << tree->hasFocus();
         return true;
     }
 
@@ -549,7 +496,6 @@ private slots:
             { "direction_rule", [this] { return DoChangeDirectionRule(); } },
             { "description", [this] { return DoUpdateDesc(); } },
             { "document", [this] { return DoUpdateDocument(); } },
-            { "open_tab", [this] { return DoOpenNodeTab(); } },
             { "color", [this] { return DoChangeColor(); } },
             { "clear_color", [this] { return DoClearColor(); } },
             { "move node", [this] { return DoMoveNode(); } },

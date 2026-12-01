@@ -60,6 +60,26 @@ constexpr int DocumentColumnEntry(Section section)
     Q_UNREACHABLE();
 }
 
+constexpr int CodeColumnEntry(Section section)
+{
+    switch (section) {
+    case Section::kFinance:
+        return std::to_underlying(EntryEnumF::kCode);
+    case Section::kTask:
+        return std::to_underlying(EntryEnum::kCode);
+    case Section::kPartner:
+        return std::to_underlying(EntryEnumP::kCode);
+    case Section::kInventory:
+        return std::to_underlying(EntryEnum::kCode);
+    case Section::kReimbursement:
+    case Section::kSale:
+    case Section::kPurchase:
+        return -1;
+    }
+
+    Q_UNREACHABLE();
+}
+
 constexpr int RateColumn(Section section)
 {
     switch (section) {
@@ -82,9 +102,10 @@ constexpr int RateColumn(Section section)
 
 // 随机
 int RandomInt(int min, int max);
-QString RandomName(const QString& prefix = QStringLiteral("test"), int length = 8);
+QString RandomString(const QString& prefix = QStringLiteral("test"), int length = 8);
 InsertArg RandomInsertArg();
 double RandomDouble(double min, double max);
+QStringList RandomStringList();
 
 // 查找 / 等待
 QPushButton* FindLoginButton();
