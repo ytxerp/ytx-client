@@ -931,7 +931,7 @@
         <location filename="../../mainwindow/mainwindow.ui" line="380"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="55"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="130"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="58"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="57"/>
         <source>Finance</source>
         <translation>财务</translation>
     </message>
@@ -939,7 +939,7 @@
         <location filename="../../mainwindow/mainwindow.ui" line="101"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="56"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="133"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="59"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="58"/>
         <source>Task</source>
         <translation>任务</translation>
     </message>
@@ -949,7 +949,7 @@
         <location filename="../../mainwindow/mainwindow_audit.cc" line="57"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="132"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="27"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="60"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="59"/>
         <source>Inventory</source>
         <translation>存货</translation>
     </message>
@@ -959,7 +959,7 @@
         <location filename="../../mainwindow/mainwindow_audit.cc" line="58"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="131"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="25"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="61"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="60"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="141"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="174"/>
         <source>Partner</source>
@@ -969,7 +969,7 @@
         <location filename="../../mainwindow/mainwindow.ui" line="143"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="59"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="134"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="62"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="61"/>
         <source>Sale</source>
         <translation>销售</translation>
     </message>
@@ -977,7 +977,7 @@
         <location filename="../../mainwindow/mainwindow.ui" line="159"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="60"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="135"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="63"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="62"/>
         <source>Purchase</source>
         <translation>采购</translation>
     </message>
@@ -1406,7 +1406,7 @@
         <translation>您的账户角色已更新，请重新登录以应用新的权限。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="57"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="56"/>
         <source>Workspace Role</source>
         <translation>工区角色</translation>
     </message>
@@ -1421,11 +1421,11 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="306"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="322"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="337"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="356"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="367"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="381"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="399"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="417"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="355"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="366"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="380"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="398"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="416"/>
         <source>Tag</source>
         <translation>标签</translation>
     </message>
@@ -1441,11 +1441,11 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="307"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="323"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="338"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="357"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="368"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="382"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="400"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="418"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="356"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="367"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="381"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="399"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="417"/>
         <source>Document</source>
         <translation>文件</translation>
     </message>
@@ -1602,11 +1602,11 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="305"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="321"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="336"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="355"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="364"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="379"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="398"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="416"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="354"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="363"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="378"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="397"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="415"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
@@ -1626,11 +1626,11 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="302"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="318"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="334"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="348"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="363"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="373"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="392"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="410"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="347"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="362"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="372"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="391"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="409"/>
         <source>Issued Time</source>
         <translation>日期</translation>
     </message>
@@ -1652,9 +1652,9 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="304"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="320"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="335"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="374"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="393"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="411"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="373"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="392"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="410"/>
         <source>Code</source>
         <translation>编号</translation>
     </message>
@@ -1693,7 +1693,7 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="142"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="151"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="163"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="350"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="349"/>
         <source>Count</source>
         <translation>计数</translation>
     </message>
@@ -1702,7 +1702,7 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="143"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="152"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="164"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="351"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="350"/>
         <source>Measure</source>
         <translation>度量</translation>
     </message>
@@ -1714,7 +1714,7 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="166"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="178"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="183"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="353"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="352"/>
         <source>Amount</source>
         <translation>金额</translation>
     </message>
@@ -1733,11 +1733,11 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="308"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="324"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="339"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="354"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="366"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="383"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="401"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="419"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="353"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="365"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="382"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="400"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="418"/>
         <source>Status</source>
         <translation>状态</translation>
     </message>
@@ -1750,8 +1750,8 @@
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="162"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="341"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="349"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="340"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="348"/>
         <source>Internal SKU</source>
         <translation>内部货号</translation>
     </message>
@@ -1759,15 +1759,15 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="34"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="165"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="215"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="342"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="352"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="341"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="351"/>
         <source>Unit Price</source>
         <translation>单价</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="169"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="343"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="358"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="342"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="357"/>
         <source>External SKU</source>
         <translation>外部货号</translation>
     </message>
@@ -1858,39 +1858,39 @@
         <translation>成本</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="376"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="375"/>
         <source>LHS FX Rate</source>
         <translation>左汇率</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="78"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="377"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="396"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="414"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="376"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="395"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="413"/>
         <source>LHS Debit</source>
         <translation>左借方</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="79"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="378"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="397"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="415"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="377"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="396"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="414"/>
         <source>LHS Credit</source>
         <translation>左贷方</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="82"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="385"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="403"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="421"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="384"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="402"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="420"/>
         <source>RHS Credit</source>
         <translation>右贷方</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="83"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="386"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="404"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="422"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="385"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="403"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="421"/>
         <source>RHS Debit</source>
         <translation>右借方</translation>
     </message>
@@ -1910,10 +1910,9 @@
         <location filename="../../mainwindow/mainwindow_header.cc" line="293"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="309"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="325"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="340"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="384"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="402"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="420"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="383"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="401"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="419"/>
         <source>Locked</source>
         <translation>锁定</translation>
     </message>
@@ -1930,29 +1929,29 @@
         <translation>结余</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="362"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="361"/>
         <source>Lhs Node</source>
         <translation>左节点</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="365"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="364"/>
         <source>Initial</source>
         <translation>金额</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="387"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="386"/>
         <source>RHS FX Rate</source>
         <translation>右汇率</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="395"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="413"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="394"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="412"/>
         <source>LHS Unit Cost</source>
         <translation>左成本</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="405"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="423"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="404"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="422"/>
         <source>RHS Unit Cost</source>
         <translation>右成本</translation>
     </message>
@@ -1975,7 +1974,7 @@
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="81"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="289"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="380"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="379"/>
         <source>Cash Kind</source>
         <translation>现金流</translation>
     </message>
@@ -2034,7 +2033,7 @@ Would you like to download it now?</source>
         <translation>您使用的已经是最新版本。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_entry.cc" line="127"/>
+        <location filename="../../mainwindow/mainwindow_entry.cc" line="128"/>
         <location filename="../../mainwindow/mainwindow_order.cc" line="134"/>
         <source>Invalid Operation</source>
         <translation>无效操作</translation>
@@ -2116,16 +2115,6 @@ Would you like to download it now?</source>
         <translation>草稿</translation>
     </message>
     <message>
-        <source>Approved</source>
-        <comment>Filter</comment>
-        <translation type="vanished">审核</translation>
-    </message>
-    <message>
-        <source>Unapproved</source>
-        <comment>Filter</comment>
-        <translation type="vanished">反审</translation>
-    </message>
-    <message>
         <location filename="../../mainwindow/mainwindow_context.cc" line="242"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="283"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="327"/>
@@ -2136,6 +2125,7 @@ Would you like to download it now?</source>
     <message>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="61"/>
         <location filename="../../mainwindow/mainwindow_context.cc" line="136"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="63"/>
         <source>Reimbursement</source>
         <translation>报销</translation>
     </message>
@@ -2211,19 +2201,19 @@ Would you like to download it now?</source>
         <location filename="../../mainwindow/mainwindow_header.cc" line="301"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="317"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="333"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="347"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="375"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="394"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="412"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="346"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="374"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="393"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="411"/>
         <source>LHS Node</source>
         <translation>左节点</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="42"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="84"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="388"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="406"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="424"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="387"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="405"/>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="423"/>
         <source>RHS Node</source>
         <translation>右节点</translation>
     </message>
@@ -2323,18 +2313,18 @@ Would you like to download it now?</source>
         <translation>操作无效</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_entry.cc" line="55"/>
+        <location filename="../../mainwindow/mainwindow_entry.cc" line="56"/>
         <location filename="../../mainwindow/mainwindow_node_remove.cc" line="102"/>
         <source>Confirm Delete</source>
         <translation>删除确认</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_entry.cc" line="56"/>
+        <location filename="../../mainwindow/mainwindow_entry.cc" line="57"/>
         <source>Are you sure you want to delete this entry?&lt;br&gt;&lt;br&gt;&lt;span style=&apos;color:#d32f2f; font-weight:bold;&apos;&gt;⚠️ This action is permanent and cannot be undone.&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;💡 Tip: You can disable this confirmation in Preferences.&lt;/i&gt;</source>
         <translation>确定要删除该记录吗？&lt;br&gt;&lt;br&gt;&lt;span style=&apos;color:#d32f2f; font-weight:bold;&apos;&gt;⚠️ 此操作为永久删除，无法撤销。&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;💡 提示：您可以在“首选项”中关闭此提示。&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_entry.cc" line="127"/>
+        <location filename="../../mainwindow/mainwindow_entry.cc" line="128"/>
         <source>This entry is locked. The operation cannot be performed.</source>
         <translation>记录已锁定，无法执行此操作。</translation>
     </message>
@@ -2549,10 +2539,6 @@ Do you want to save them before closing?</source>
         <location filename="../../dialog/preferences.ui" line="183"/>
         <source>Language</source>
         <translation>语言</translation>
-    </message>
-    <message>
-        <source>Company Name</source>
-        <translation type="vanished">公司名称</translation>
     </message>
     <message>
         <location filename="../../dialog/preferences.ui" line="338"/>
@@ -3407,62 +3393,54 @@ Please recall it first and try again.</source>
         <translation>保存</translation>
     </message>
     <message>
-        <source>Approve</source>
-        <translation type="vanished">审核</translation>
-    </message>
-    <message>
-        <source>Unapprove</source>
-        <translation type="vanished">反审</translation>
-    </message>
-    <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="413"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="416"/>
         <source>Required Information Missing</source>
         <translation>缺少必填信息</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="413"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="416"/>
         <source>Please select a printable template before continuing.</source>
         <translation>请先选择可打印模板后再继续。</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="483"/>
-        <location filename="../../table/widget/tablewidgeto.cc" line="498"/>
-        <location filename="../../table/widget/tablewidgeto.cc" line="509"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="486"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="501"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="512"/>
         <source>Operation Rejected</source>
         <translation>操作已拒绝</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="483"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="486"/>
         <source>This order has already been settled and cannot be recalled.</source>
         <translation>该订单已完成结算，无法撤回。</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="498"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="501"/>
         <source>A partner must be selected before continuing.</source>
         <translation>请先选择合作单位后再继续。</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="509"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="512"/>
         <source>The data is being updated. Please refresh and try again.</source>
         <translation>数据正在更新中，请刷新后再试。</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="523"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="526"/>
         <source>Operation Warning</source>
         <translation>操作警告</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="524"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="527"/>
         <source>Some entries have a unit price of zero. Do you want to continue saving?</source>
         <translation>部分记录的单价为零，是否继续保存？</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="547"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="550"/>
         <source>Failed to load the print template.</source>
         <translation>打印模板加载失败。</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgeto.cc" line="547"/>
+        <location filename="../../table/widget/tablewidgeto.cc" line="550"/>
         <source>Operation Failed</source>
         <translation>操作失败</translation>
     </message>
@@ -3495,14 +3473,24 @@ Please recall it first and try again.</source>
         <translation>反审</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgetr.cc" line="272"/>
+        <location filename="../../table/widget/tablewidgetr.cc" line="274"/>
         <source>Operation Rejected</source>
         <translation>操作已拒绝</translation>
     </message>
     <message>
-        <location filename="../../table/widget/tablewidgetr.cc" line="272"/>
+        <location filename="../../table/widget/tablewidgetr.cc" line="274"/>
         <source>The data is being updated. Please refresh and try again.</source>
         <translation>数据正在更新中，请刷新后再试。</translation>
+    </message>
+    <message>
+        <location filename="../../table/widget/tablewidgetr.cc" line="288"/>
+        <source>Operation Warning</source>
+        <translation>操作警告</translation>
+    </message>
+    <message>
+        <location filename="../../table/widget/tablewidgetr.cc" line="289"/>
+        <source>Some entries have an amount of zero. Do you want to continue saving?</source>
+        <translation>部分记录的金额为零，是否继续保存？</translation>
     </message>
 </context>
 <context>
