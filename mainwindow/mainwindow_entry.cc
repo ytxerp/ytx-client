@@ -235,7 +235,7 @@ void MainWindow::on_actionMarkAll_triggered() { MarkEntries(MarkOperation::kSele
 
 void MainWindow::on_actionMarkNone_triggered() { MarkEntries(MarkOperation::kClear); }
 
-void MainWindow::LockEntries(bool locked)
+void MainWindow::LockEntries(LockOperation operation)
 {
     auto* current_widget { sc_->tab_widget->currentWidget() };
 
@@ -244,7 +244,7 @@ void MainWindow::LockEntries(bool locked)
 
     Q_ASSERT(qobject_cast<TableModelDouble*>(leaf_widget->Model()));
     auto* table_model { static_cast<TableModelDouble*>(leaf_widget->Model()) };
-    table_model->LockEntries(locked);
+    table_model->LockEntries(operation);
 }
 
 void MainWindow::EntryLocateFIT(Section section, QUuid entry_id, QUuid lhs_node_id, QUuid rhs_node_id)
@@ -291,6 +291,6 @@ void MainWindow::EntryLocateP(Section section, QUuid entry_id, QUuid lhs_node_id
     LocateLeafWidget(sc, lhs_node_id, entry_id);
 }
 
-void MainWindow::on_actionLockAll_triggered() { LockEntries(true); }
+void MainWindow::on_actionLockAll_triggered() { LockEntries(LockOperation::kLock); }
 
-void MainWindow::on_actionUnlockAll_triggered() { LockEntries(false); }
+void MainWindow::on_actionUnlockAll_triggered() { LockEntries(LockOperation::kUnlock); }

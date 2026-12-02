@@ -281,20 +281,21 @@ void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
     }
 }
 
-void EntryHub::LockEntries(QUuid node_id, bool is_locked)
+void EntryHub::LockEntries(QUuid node_id, LockOperation operation)
 {
     QSet<QUuid> affected_node {};
 
     for (auto* entry : std::as_const(entry_cache_)) {
-        if (entry->lhs_node == node_id || entry->rhs_node == node_id) {
-            if (entry->is_locked == is_locked)
-                continue;
+        if (entry->lhs_node != node_id && entry->rhs_node != node_id)
+            continue;
 
-            entry->is_locked = is_locked;
+        if (entry->is_locked == std::to_underlying(operation))
+            continue;
 
-            affected_node.insert(entry->lhs_node);
-            affected_node.insert(entry->rhs_node);
-        }
+        LockEntry(entry, operation);
+
+        affected_node.insert(entry->lhs_node);
+        affected_node.insert(entry->rhs_node);
     }
 
     if (!affected_node.isEmpty()) {
@@ -311,6 +312,18 @@ void EntryHub::MarkEntry(Entry* entry, MarkOperation operation)
         break;
     case MarkOperation::kClear:
         entry->status = std::to_underlying(EntryStatus::kUnmarked);
+        break;
+    }
+}
+
+void EntryHub::LockEntry(Entry* entry, LockOperation operation)
+{
+    switch (operation) {
+    case LockOperation::kLock:
+        entry->is_locked = true;
+        break;
+    case LockOperation::kUnlock:
+        entry->is_locked = false;
         break;
     }
 }

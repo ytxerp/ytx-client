@@ -74,7 +74,7 @@ public:
     Entry* GetEntry(const QModelIndex& index) const override { return shadow_list_.at(index.row())->entry; }
 
     void MarkEntries(MarkOperation operation);
-    void LockEntries(bool locked);
+    void LockEntries(LockOperation operation);
 
 protected:
     bool UpdateNumeric(EntryShadow* shadow, double value, NumericSide side);

@@ -44,7 +44,7 @@ QJsonObject LeafDeleteCheck(Section section, QUuid node_id, int version);
 QJsonObject LeafMerge(Section section, QUuid source_id, QUuid target_id, int version);
 
 QJsonObject MarkEntries(Section section, QUuid node_id, int operation);
-QJsonObject LockEntries(Section section, QUuid node_id, bool is_locked);
+QJsonObject LockEntries(Section section, QUuid node_id, int operation);
 QJsonObject EntryUpdate(Section section, QUuid entry_id, CJsonObject& update, int version);
 QJsonObject EntryValue(Section section, QUuid entry_id, CJsonObject& update, InputSide side, int version);
 QJsonObject EntryMessage(Section section, QUuid entry_id);

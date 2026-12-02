@@ -368,7 +368,7 @@ private:
     void WriteConfig();
 
     void MarkEntries(MarkOperation operation);
-    void LockEntries(bool locked);
+    void LockEntries(LockOperation operation);
 
     // Locate an entry in its node tab. If the tab is already open, focus it and
     // select the entry immediately. Otherwise create the tab for the lhs node and

@@ -98,12 +98,12 @@ void TableModelDouble::MarkEntries(MarkOperation operation)
     EmitDataChanged(0, rowCount() - 1, column, column);
 }
 
-void TableModelDouble::LockEntries(bool locked)
+void TableModelDouble::LockEntries(LockOperation operation)
 {
     if (shadow_list_.isEmpty())
         return;
 
-    const QJsonObject message { JsonGen::LockEntries(section_, node_id_, locked) };
+    const QJsonObject message { JsonGen::LockEntries(section_, node_id_, std::to_underlying(operation)) };
     WebSocket::Instance()->SendMessage(WsKey::kEntriesLock, message);
 }
 

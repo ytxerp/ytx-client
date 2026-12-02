@@ -22,6 +22,9 @@
 /** @brief Operation */
 enum class MarkOperation : int { kClear = 0, kSelect };
 
+/** @brief Lock operation */
+enum class LockOperation : int { kUnlock = 0, kLock };
+
 enum class NumericSide { kDebit, kCredit };
 
 // defining entry column

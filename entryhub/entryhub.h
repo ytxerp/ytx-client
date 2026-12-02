@@ -72,13 +72,14 @@ public:
     void PeriodClose(const QJsonArray& array);
 
     void MarkEntries(QUuid node_id, MarkOperation operation);
-    void LockEntries(QUuid node_id, bool is_locked);
+    void LockEntries(QUuid node_id, LockOperation operation);
     void DeleteDoubleLeaf(const QHash<QUuid, QSet<QUuid>>& leaf_entry);
 
 protected:
     virtual EntryList ProcessEntryArray(const QJsonArray& array);
 
     void MarkEntry(Entry* entry, MarkOperation operation);
+    void LockEntry(Entry* entry, LockOperation operation);
 
 protected:
     QHash<QUuid, Entry*> entry_cache_ {};

@@ -1004,10 +1004,10 @@ void WebSocket::OnEntriesLock(const QJsonObject& obj)
     const Section section { obj.value(kSection).toInt() };
     auto entry_hub { entry_hub_hash_.value(section) };
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
-    const bool is_locked { obj.value(kIsLocked).toBool() };
+    const LockOperation operation { obj.value(kOperation).toInt() };
 
     Q_ASSERT(entry_hub);
-    entry_hub->LockEntries(node_id, is_locked);
+    entry_hub->LockEntries(node_id, operation);
 }
 
 void WebSocket::OnPermissionDenyEntries(const QJsonObject& /*obj*/) { emit SPermissionDeny(); }

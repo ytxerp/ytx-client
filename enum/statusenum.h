@@ -41,7 +41,7 @@ enum class SettlementStatus { kRecalled = 0, kReleased };
 /** @brief Entry mark status. */
 enum class EntryStatus { kUnmarked = 0, kMarked };
 
-/** @brief Lock status of an entry. */
+/** @brief Entry lock status. */
 enum class LockStatus {
     kUnlocked = 0,
     kLocked = 1,

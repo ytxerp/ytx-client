@@ -516,12 +516,12 @@ QJsonObject OrderOverview(Section section, QUuid widget_id, const utils::DateTim
     return message;
 }
 
-QJsonObject LockEntries(Section section, QUuid node_id, bool is_locked)
+QJsonObject LockEntries(Section section, QUuid node_id, int operation)
 {
     QJsonObject message {};
     message.insert(kSection, std::to_underlying(section));
     message.insert(kNodeId, node_id.toString(QUuid::WithoutBraces));
-    message.insert(kIsLocked, is_locked);
+    message.insert(kOperation, operation);
     return message;
 }
 
