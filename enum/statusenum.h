@@ -38,7 +38,7 @@ enum class ReimbursementStatus { kDraft, kApproved };
 /** @brief Workflow status of a settlement bill. */
 enum class SettlementStatus { kRecalled = 0, kReleased };
 
-/** @brief EntryStatus of an entry. */
+/** @brief Entry mark status. */
 enum class EntryStatus { kUnmarked = 0, kMarked };
 
 /** @brief Lock status of an entry. */

@@ -186,9 +186,6 @@ void TertiaryModel::MarkEntries(MarkOperation operation)
         case MarkOperation::kClear:
             entry->status = std::to_underlying(EntryStatus::kUnmarked);
             break;
-        case MarkOperation::kToggle:
-            entry->status ^= std::to_underlying(EntryStatus::kMarked);
-            break;
         }
     }
 

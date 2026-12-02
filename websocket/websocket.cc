@@ -1441,7 +1441,7 @@ void WebSocket::MarkEntries(const QJsonObject& obj)
     const auto session_id { QUuid(obj[kSessionId].toString()) };
 
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
-    const MarkOperation operation { obj.value(kMarkOperation).toInt() };
+    const MarkOperation operation { obj.value(kOperation).toInt() };
 
     auto entry_hub { entry_hub_hash_.value(section) };
 

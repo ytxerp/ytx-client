@@ -266,7 +266,7 @@ void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
         if (entry->lhs_node != node_id && entry->rhs_node != node_id)
             continue;
 
-        if (operation != MarkOperation::kToggle && entry->status == std::to_underlying(operation))
+        if (entry->status == std::to_underlying(operation))
             continue;
 
         MarkEntry(entry, operation);
@@ -311,11 +311,6 @@ void EntryHub::MarkEntry(Entry* entry, MarkOperation operation)
         break;
     case MarkOperation::kClear:
         entry->status = std::to_underlying(EntryStatus::kUnmarked);
-        break;
-    case MarkOperation::kToggle:
-        entry->status ^= std::to_underlying(EntryStatus::kMarked);
-        break;
-    default:
         break;
     }
 }

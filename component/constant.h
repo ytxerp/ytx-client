@@ -88,7 +88,6 @@ inline const QString kStaticNode = QStringLiteral("static_node");
 inline const QString kExternalSku = QStringLiteral("external_sku");
 inline const QString kInternalSku = QStringLiteral("internal_sku");
 
-inline const QString kMarkOperation { QStringLiteral("mark_operation") };
 inline const QString kNodeUpdate { QStringLiteral("node_update") };
 inline const QString kDefaultUnit { QStringLiteral("default_unit") };
 inline const QString kDocumentDir { QStringLiteral("document_dir") };

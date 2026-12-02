@@ -101,7 +101,7 @@ QJsonObject MarkEntries(Section section, QUuid node_id, int operation)
     QJsonObject message {};
     message.insert(kSection, std::to_underlying(section));
     message.insert(kNodeId, node_id.toString(QUuid::WithoutBraces));
-    message.insert(kMarkOperation, operation);
+    message.insert(kOperation, operation);
     return message;
 }
 

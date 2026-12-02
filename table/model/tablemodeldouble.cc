@@ -91,9 +91,6 @@ void TableModelDouble::MarkEntries(MarkOperation operation)
         case MarkOperation::kClear:
             *entry_shadow->status = std::to_underlying(EntryStatus::kUnmarked);
             break;
-        case MarkOperation::kToggle:
-            *entry_shadow->status ^= std::to_underlying(EntryStatus::kMarked);
-            break;
         }
     }
 

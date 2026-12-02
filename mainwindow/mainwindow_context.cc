@@ -28,7 +28,6 @@ void MainWindow::DisableActions() const
     ui->actionAppendNode->setEnabled(false);
     ui->actionMarkAll->setEnabled(false);
     ui->actionMarkNone->setEnabled(false);
-    ui->actionMarkToggle->setEnabled(false);
     ui->actionRename->setEnabled(false);
     ui->actionInsertNode->setEnabled(false);
     ui->actionDelete->setEnabled(false);

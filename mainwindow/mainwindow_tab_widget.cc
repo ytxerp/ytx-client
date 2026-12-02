@@ -123,7 +123,6 @@ void MainWindow::tabWidget_currentChanged()
 
     ui->actionMarkAll->setEnabled(is_double_entry || is_statement_tertiary);
     ui->actionMarkNone->setEnabled(is_double_entry || is_statement_tertiary);
-    ui->actionMarkToggle->setEnabled(is_double_entry || is_statement_tertiary);
 
     ui->actionLockAll->setEnabled(is_double_entry);
     ui->actionUnlockAll->setEnabled(is_double_entry);

@@ -321,14 +321,6 @@
    <property name="enabled">
     <bool>true</bool>
    </property>
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1308</width>
-     <height>24</height>
-    </rect>
-   </property>
    <widget class="QMenu" name="menuFile">
     <property name="title">
      <string>File</string>
@@ -445,7 +437,6 @@
    <addaction name="actionDelete"/>
    <addaction name="separator"/>
    <addaction name="actionMarkAll"/>
-   <addaction name="actionMarkToggle"/>
    <addaction name="actionMarkNone"/>
    <addaction name="separator"/>
    <addaction name="actionLockAll"/>
@@ -545,17 +536,6 @@
    </property>
    <property name="toolTip">
     <string>Mark None</string>
-   </property>
-   <property name="menuRole">
-    <enum>QAction::MenuRole::NoRole</enum>
-   </property>
-  </action>
-  <action name="actionMarkToggle">
-   <property name="text">
-    <string>Mark Toggle</string>
-   </property>
-   <property name="toolTip">
-    <string>Mark Toggle</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>

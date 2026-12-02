@@ -108,7 +108,6 @@ private slots:
 
     void on_actionMarkAll_triggered();
     void on_actionMarkNone_triggered();
-    void on_actionMarkToggle_triggered();
     void on_actionLockAll_triggered();
     void on_actionUnlockAll_triggered();
 

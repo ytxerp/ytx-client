@@ -235,8 +235,6 @@ void MainWindow::on_actionMarkAll_triggered() { MarkEntries(MarkOperation::kSele
 
 void MainWindow::on_actionMarkNone_triggered() { MarkEntries(MarkOperation::kClear); }
 
-void MainWindow::on_actionMarkToggle_triggered() { MarkEntries(MarkOperation::kToggle); }
-
 void MainWindow::LockEntries(bool locked)
 {
     auto* current_widget { sc_->tab_widget->currentWidget() };

@@ -483,7 +483,6 @@ void MainWindow::SetIcon() const
     ui->actionSearch->setIcon(QIcon(":/solarized_dark/solarized_dark/search.png"));
     ui->actionMarkAll->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-all.png"));
     ui->actionMarkNone->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-none.png"));
-    ui->actionMarkToggle->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-toggle.png"));
     ui->actionAppendEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/append_trans.png"));
     ui->actionStatement->setIcon(QIcon(":/solarized_dark/solarized_dark/statement.png"));
     ui->actionSettlement->setIcon(QIcon(":/solarized_dark/solarized_dark/settle.png"));
