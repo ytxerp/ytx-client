@@ -29,7 +29,7 @@ QVariant EntryModelR::data(const QModelIndex& index, int role) const
         return d_entry->document;
     case EntryEnumR::kIssuedTime:
         return d_entry->issued_time;
-    case EntryEnumR::kStatus:
+    case EntryEnumR::kMarkStatus:
         return d_entry->mark_status;
     }
 }
@@ -55,7 +55,7 @@ void EntryModelR::sort(int column, Qt::SortOrder order)
             return utils::CompareMember(lhs, rhs, &EntryR::document, order);
         case EntryEnumR::kIssuedTime:
             return utils::CompareMember(lhs, rhs, &EntryR::issued_time, order);
-        case EntryEnumR::kStatus:
+        case EntryEnumR::kMarkStatus:
             return utils::CompareMember(lhs, rhs, &EntryR::mark_status, order);
         }
     };

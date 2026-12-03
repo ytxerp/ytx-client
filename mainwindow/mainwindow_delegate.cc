@@ -232,7 +232,7 @@ void MainWindow::TableDelegateF(QTableView* table_view, TreeModel* tree_model, C
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kMarkStatus), status);
 
     QSortFilterProxyModel* filter_model { tree_model->ExcludeId(node_id, table_view) };
 
@@ -254,7 +254,7 @@ void MainWindow::TableDelegateF(QTableView* table_view, TreeModel* tree_model, C
 
     auto* lock_status { new StatusDelegate(
         QEvent::MouseButtonDblClick, std::to_underlying(LockStatus::kUnlocked), std::to_underlying(LockStatus::kLocked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kIsLocked), lock_status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kLockStatus), lock_status);
 }
 
 void MainWindow::TableDelegateI(QTableView* table_view, TreeModel* tree_model, CSectionConfig& config, QUuid node_id) const
@@ -274,7 +274,7 @@ void MainWindow::TableDelegateI(QTableView* table_view, TreeModel* tree_model, C
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kMarkStatus), status);
 
     QSortFilterProxyModel* filter_model { tree_model->ExcludeId(node_id, table_view) };
 
@@ -293,7 +293,7 @@ void MainWindow::TableDelegateI(QTableView* table_view, TreeModel* tree_model, C
 
     auto* lock_status { new StatusDelegate(
         QEvent::MouseButtonDblClick, std::to_underlying(LockStatus::kUnlocked), std::to_underlying(LockStatus::kLocked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kIsLocked), lock_status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kLockStatus), lock_status);
 }
 
 void MainWindow::TableDelegateT(QTableView* table_view, TreeModel* tree_model, CSectionConfig& config, QUuid node_id) const
@@ -313,7 +313,7 @@ void MainWindow::TableDelegateT(QTableView* table_view, TreeModel* tree_model, C
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kMarkStatus), status);
 
     QSortFilterProxyModel* filter_model { tree_model->ExcludeId(node_id, table_view) };
 
@@ -332,7 +332,7 @@ void MainWindow::TableDelegateT(QTableView* table_view, TreeModel* tree_model, C
 
     auto* lock_status { new StatusDelegate(
         QEvent::MouseButtonDblClick, std::to_underlying(LockStatus::kUnlocked), std::to_underlying(LockStatus::kLocked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kIsLocked), lock_status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kLockStatus), lock_status);
 }
 
 void MainWindow::TableDelegateP(QTableView* table_view, CSectionConfig& config) const
@@ -353,7 +353,7 @@ void MainWindow::TableDelegateP(QTableView* table_view, CSectionConfig& config) 
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kMarkStatus), status);
 
     auto tree_model_i { sc_i_.tree_model };
     auto* itm_filter_model { tree_model_i->IncludeUnit(NodeUnit::IItem) };
@@ -397,7 +397,7 @@ void MainWindow::TableDelegateO(QTableView* table_view, CSectionConfig& config, 
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumO::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumO::kMarkStatus), status);
 }
 
 void MainWindow::DelegateStatementPrimary(QTableView* table_view, CSectionConfig& config) const
@@ -581,7 +581,7 @@ void MainWindow::DelegatePeriodClose(QTableView* table_view) const
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kIssuedTime), issued_time);
 
     auto* status { new StatusR(std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kMarkStatus), status);
 
     auto* cash_kind { new IntStringNoneZeroR(finance_info_.cash_kind_map, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kCashKind), cash_kind);
@@ -792,7 +792,7 @@ void MainWindow::TableDelegateR(QTableView* table_view, CSectionConfig& config) 
 
     auto* status { new StatusDelegate(
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
-    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumR::kStatus), status);
+    table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumR::kMarkStatus), status);
 }
 
 void MainWindow::DelegateCashFlowStatementWrong(QTableView* view) const

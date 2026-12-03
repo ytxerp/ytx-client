@@ -32,7 +32,7 @@ QVariant EntryModelP::data(const QModelIndex& index, int role) const
         return d_entry->external_sku;
     case EntryEnumP::kDocument:
         return d_entry->document;
-    case EntryEnumP::kStatus:
+    case EntryEnumP::kMarkStatus:
         return d_entry->mark_status;
     case EntryEnumP::kUnitPrice:
         return d_entry->unit_price;
@@ -62,7 +62,7 @@ void EntryModelP::sort(int column, Qt::SortOrder order)
             return utils::CompareMember(d_lhs, d_rhs, &EntryP::external_sku, order);
         case EntryEnumP::kDocument:
             return (order == Qt::AscendingOrder) ? (lhs->document.size() < rhs->document.size()) : (lhs->document.size() > rhs->document.size());
-        case EntryEnumP::kStatus:
+        case EntryEnumP::kMarkStatus:
             return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         case EntryEnumP::kTag:
             return utils::CompareMember(lhs, rhs, &Entry::tag, order);

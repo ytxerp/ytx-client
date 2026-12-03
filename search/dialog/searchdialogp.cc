@@ -34,7 +34,7 @@ void SearchDialogP::TableViewDelegate(QTableView* view)
     auto* rhs_node_name { new SearchPathTableR(inventory_->LeafPath(), view) };
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kRhsNode), rhs_node_name);
 
-    view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kStatus), check_);
+    view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kMarkStatus), check_);
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kIssuedTime), issued_time_);
 
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kDocument), document_);

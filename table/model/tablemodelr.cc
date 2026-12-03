@@ -40,7 +40,7 @@ QVariant TableModelR::data(const QModelIndex& index, int role) const
         return entry->tag;
     case EntryEnumR::kIssuedTime:
         return entry->issued_time;
-    case EntryEnumR::kStatus:
+    case EntryEnumR::kMarkStatus:
         return entry->mark_status;
     }
 }
@@ -56,7 +56,7 @@ bool TableModelR::setData(const QModelIndex& index, const QVariant& value, int r
     const EntryEnumR column { index.column() };
     auto* row { static_cast<EntryR*>(index.internalPointer()) };
 
-    if (column == EntryEnumR::kStatus) {
+    if (column == EntryEnumR::kMarkStatus) {
         row->mark_status = value.toInt();
 
         emit dataChanged(index, index, { Qt::DisplayRole, Qt::EditRole });
@@ -83,7 +83,7 @@ bool TableModelR::setData(const QModelIndex& index, const QVariant& value, int r
         break;
     case EntryEnumR::kLhsNode:
     case EntryEnumR::kIssuedTime:
-    case EntryEnumR::kStatus:
+    case EntryEnumR::kMarkStatus:
         break;
     }
 
@@ -131,7 +131,7 @@ void TableModelR::sort(int column, Qt::SortOrder order)
             return utils::CompareMember(lhs, rhs, &Entry::issued_time, order);
         case EntryEnumR::kLhsNode:
             return false;
-        case EntryEnumR::kStatus:
+        case EntryEnumR::kMarkStatus:
             return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         }
     };
@@ -188,7 +188,7 @@ Qt::ItemFlags TableModelR::flags(const QModelIndex& index) const
     case EntryEnumR::kTag:
     case EntryEnumR::kLhsNode:
     case EntryEnumR::kIssuedTime:
-    case EntryEnumR::kStatus:
+    case EntryEnumR::kMarkStatus:
         flags &= ~Qt::ItemIsEditable;
         break;
     }

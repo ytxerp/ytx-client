@@ -32,7 +32,7 @@ QVariant TableModelF::data(const QModelIndex& index, int role) const
         return *d_shadow->description;
     case EntryEnumF::kRhsNode:
         return *d_shadow->rhs_node;
-    case EntryEnumF::kStatus:
+    case EntryEnumF::kMarkStatus:
         return *d_shadow->mark_status;
     case EntryEnumF::kDocument:
         return *d_shadow->document;
@@ -46,7 +46,7 @@ QVariant TableModelF::data(const QModelIndex& index, int role) const
         return d_shadow->balance;
     case EntryEnumF::kCashKind:
         return std::to_underlying(*d_shadow->cash_kind);
-    case EntryEnumF::kIsLocked:
+    case EntryEnumF::kLockStatus:
         return *d_shadow->lock_status;
     }
 }
@@ -76,10 +76,10 @@ bool TableModelF::setData(const QModelIndex& index, const QVariant& value, int r
     case EntryEnumF::kCode:
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
-    case EntryEnumF::kStatus:
+    case EntryEnumF::kMarkStatus:
         entry::UpdateShadowField(changes, shadow, kMarkStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
-    case EntryEnumF::kIsLocked:
+    case EntryEnumF::kLockStatus:
         UpdateLocked(shadow, value.toBool());
         break;
     case EntryEnumF::kDescription:
@@ -144,7 +144,7 @@ void TableModelF::sort(int column, Qt::SortOrder order)
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_rate, order);
         case EntryEnumF::kRhsNode:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::rhs_node, order);
-        case EntryEnumF::kStatus:
+        case EntryEnumF::kMarkStatus:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::mark_status, order);
         case EntryEnumF::kDocument:
             return (order == Qt::AscendingOrder) ? (lhs->document->size() < rhs->document->size()) : (lhs->document->size() > rhs->document->size());
@@ -156,7 +156,7 @@ void TableModelF::sort(int column, Qt::SortOrder order)
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_credit, order);
         case EntryEnumF::kCashKind:
             return utils::CompareShadowMember(d_lhs, d_rhs, &EntryShadowF::cash_kind, order);
-        case EntryEnumF::kIsLocked:
+        case EntryEnumF::kLockStatus:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lock_status, order);
         case EntryEnumF::kLhsNode:
         case EntryEnumF::kBalance:
@@ -188,8 +188,8 @@ Qt::ItemFlags TableModelF::flags(const QModelIndex& index) const
     case EntryEnumF::kBalance:
     case EntryEnumF::kDocument:
     case EntryEnumF::kTag:
-    case EntryEnumF::kStatus:
-    case EntryEnumF::kIsLocked:
+    case EntryEnumF::kMarkStatus:
+    case EntryEnumF::kLockStatus:
     case EntryEnumF::kLhsNode:
         flags &= ~Qt::ItemIsEditable;
         break;

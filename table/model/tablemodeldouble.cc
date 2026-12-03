@@ -94,7 +94,7 @@ void TableModelDouble::MarkEntries(MarkOperation operation)
         }
     }
 
-    const int column { entry::StatusColumn(section_) };
+    const int column { entry::MarkStatusColumn(section_) };
     EmitDataChanged(0, rowCount() - 1, column, column);
 }
 
@@ -351,7 +351,7 @@ QVariant TableModelDouble::data(const QModelIndex& index, int role) const
         return *shadow->description;
     case EntryEnum::kRhsNode:
         return *shadow->rhs_node;
-    case EntryEnum::kStatus:
+    case EntryEnum::kMarkStatus:
         return *shadow->mark_status;
     case EntryEnum::kDocument:
         return *shadow->document;
@@ -363,7 +363,7 @@ QVariant TableModelDouble::data(const QModelIndex& index, int role) const
         return *shadow->lhs_credit;
     case EntryEnum::kBalance:
         return shadow->balance;
-    case EntryEnum::kIsLocked:
+    case EntryEnum::kLockStatus:
         return *shadow->lock_status;
     }
 }
@@ -393,10 +393,10 @@ bool TableModelDouble::setData(const QModelIndex& index, const QVariant& value, 
     case EntryEnum::kCode:
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
-    case EntryEnum::kStatus:
+    case EntryEnum::kMarkStatus:
         entry::UpdateShadowField(changes, shadow, kMarkStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
-    case EntryEnum::kIsLocked:
+    case EntryEnum::kLockStatus:
         UpdateLocked(shadow, value.toBool());
         break;
     case EntryEnum::kDescription:
@@ -447,7 +447,7 @@ void TableModelDouble::sort(int column, Qt::SortOrder order)
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_rate, order);
         case EntryEnum::kRhsNode:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::rhs_node, order);
-        case EntryEnum::kStatus:
+        case EntryEnum::kMarkStatus:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::mark_status, order);
         case EntryEnum::kDocument:
             return (order == Qt::AscendingOrder) ? (lhs->document->size() < rhs->document->size()) : (lhs->document->size() > rhs->document->size());
@@ -457,7 +457,7 @@ void TableModelDouble::sort(int column, Qt::SortOrder order)
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_debit, order);
         case EntryEnum::kCredit:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_credit, order);
-        case EntryEnum::kIsLocked:
+        case EntryEnum::kLockStatus:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lock_status, order);
         case EntryEnum::kLhsNode:
         case EntryEnum::kBalance:
@@ -489,8 +489,8 @@ Qt::ItemFlags TableModelDouble::flags(const QModelIndex& index) const
     case EntryEnum::kBalance:
     case EntryEnum::kDocument:
     case EntryEnum::kTag:
-    case EntryEnum::kStatus:
-    case EntryEnum::kIsLocked:
+    case EntryEnum::kMarkStatus:
+    case EntryEnum::kLockStatus:
     case EntryEnum::kLhsNode:
         flags &= ~Qt::ItemIsEditable;
         break;

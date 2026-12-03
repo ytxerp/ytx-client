@@ -168,7 +168,7 @@ QVariant TableModelP::data(const QModelIndex& index, int role) const
         return d_entry->document;
     case EntryEnumP::kTag:
         return d_entry->tag;
-    case EntryEnumP::kStatus:
+    case EntryEnumP::kMarkStatus:
         return d_entry->mark_status;
     case EntryEnumP::kRhsNode:
         return d_entry->rhs_node;
@@ -222,7 +222,7 @@ bool TableModelP::setData(const QModelIndex& index, const QVariant& value, int r
     case EntryEnumP::kDescription:
         entry::UpdateField(changes, entry, kDescription, value.toString(), &Entry::description, [this, id]() { RestartTimer(id); });
         break;
-    case EntryEnumP::kStatus:
+    case EntryEnumP::kMarkStatus:
         entry::UpdateField(changes, entry, kMarkStatus, value.toInt(), &Entry::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumP::kExternalSku:
@@ -268,7 +268,7 @@ void TableModelP::sort(int column, Qt::SortOrder order)
             return (order == Qt::AscendingOrder) ? (d_lhs->document.size() < d_rhs->document.size()) : (d_lhs->document.size() > d_rhs->document.size());
         case EntryEnumP::kTag:
             return utils::CompareMember(lhs, rhs, &EntryP::tag, order);
-        case EntryEnumP::kStatus:
+        case EntryEnumP::kMarkStatus:
             return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         case EntryEnumP::kExternalSku:
             return utils::CompareMember(d_lhs, d_rhs, &EntryP::external_sku, order);
@@ -300,7 +300,7 @@ Qt::ItemFlags TableModelP::flags(const QModelIndex& index) const
     switch (column) {
     case EntryEnumP::kDocument:
     case EntryEnumP::kTag:
-    case EntryEnumP::kStatus:
+    case EntryEnumP::kMarkStatus:
     case EntryEnumP::kLhsNode:
         flags &= ~Qt::ItemIsEditable;
         break;

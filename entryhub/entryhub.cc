@@ -199,7 +199,7 @@ void EntryHub::UpdateEntryLocked(QUuid entry_id, int version, bool is_locked)
 
     entry->sync_state = SyncState::kSynced;
 
-    const int locked_column { entry::IsLockedColumn(section_) };
+    const int locked_column { entry::LockStatusColumn(section_) };
     emit SRefreshField(entry->lhs_node, entry_id, locked_column, locked_column);
     emit SRefreshField(entry->rhs_node, entry_id, locked_column, locked_column);
 }
@@ -276,7 +276,7 @@ void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
     }
 
     if (!affected_node.isEmpty()) {
-        const int column { entry::StatusColumn(section_) };
+        const int column { entry::MarkStatusColumn(section_) };
         emit SRefreshBatchEntries(affected_node, column);
     }
 }
@@ -299,7 +299,7 @@ void EntryHub::LockEntries(QUuid node_id, LockOperation operation)
     }
 
     if (!affected_node.isEmpty()) {
-        const int column { entry::IsLockedColumn(section_) };
+        const int column { entry::LockStatusColumn(section_) };
         emit SRefreshBatchEntries(affected_node, column);
     }
 }

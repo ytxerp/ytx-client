@@ -64,14 +64,14 @@ constexpr int LinkedNodeColumn(Section section)
     Q_UNREACHABLE();
 }
 
-constexpr int IsLockedColumn(Section section)
+constexpr int LockStatusColumn(Section section)
 {
     switch (section) {
     case Section::kFinance:
-        return std::to_underlying(EntryEnumF::kIsLocked);
+        return std::to_underlying(EntryEnumF::kLockStatus);
     case Section::kTask:
     case Section::kInventory:
-        return std::to_underlying(EntryEnum::kIsLocked);
+        return std::to_underlying(EntryEnum::kLockStatus);
     case Section::kPartner:
     case Section::kSale:
     case Section::kPurchase:
@@ -180,21 +180,21 @@ constexpr int BalanceColumn(Section section)
     Q_UNREACHABLE();
 }
 
-constexpr int StatusColumn(Section section)
+constexpr int MarkStatusColumn(Section section)
 {
     switch (section) {
     case Section::kFinance:
-        return std::to_underlying(EntryEnumF::kStatus);
+        return std::to_underlying(EntryEnumF::kMarkStatus);
     case Section::kTask:
     case Section::kInventory:
-        return std::to_underlying(EntryEnum::kStatus);
+        return std::to_underlying(EntryEnum::kMarkStatus);
     case Section::kPartner:
-        return std::to_underlying(EntryEnumP::kStatus);
+        return std::to_underlying(EntryEnumP::kMarkStatus);
     case Section::kSale:
     case Section::kPurchase:
-        return std::to_underlying(EntryEnumO::kStatus);
+        return std::to_underlying(EntryEnumO::kMarkStatus);
     case Section::kReimbursement:
-        return std::to_underlying(EntryEnumR::kStatus);
+        return std::to_underlying(EntryEnumR::kMarkStatus);
     }
 
     Q_UNREACHABLE();
@@ -204,10 +204,10 @@ constexpr std::pair<int, int> CacheColumnRange(Section section)
 {
     switch (section) {
     case Section::kFinance:
-        return { std::to_underlying(EntryEnumF::kIssuedTime), std::to_underlying(EntryEnumF::kStatus) };
+        return { std::to_underlying(EntryEnumF::kIssuedTime), std::to_underlying(EntryEnumF::kMarkStatus) };
     case Section::kInventory:
     case Section::kTask:
-        return { std::to_underlying(EntryEnum::kIssuedTime), std::to_underlying(EntryEnum::kStatus) };
+        return { std::to_underlying(EntryEnum::kIssuedTime), std::to_underlying(EntryEnum::kMarkStatus) };
     case Section::kPartner:
         return { std::to_underlying(EntryEnumP::kIssuedTime), std::to_underlying(EntryEnumP::kExternalSku) };
     case Section::kSale:

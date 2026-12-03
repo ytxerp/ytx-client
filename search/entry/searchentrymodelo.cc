@@ -35,7 +35,7 @@ QVariant EntryModelO::data(const QModelIndex& index, int role) const
         return d_entry->measure;
     case EntryEnumO::kInitial:
         return d_entry->initial;
-    case EntryEnumO::kStatus:
+    case EntryEnumO::kMarkStatus:
         return d_entry->mark_status;
     case EntryEnumO::kDocument:
         return d_entry->document;
@@ -74,7 +74,7 @@ void EntryModelO::sort(int column, Qt::SortOrder order)
         case EntryEnumO::kIssuedTime:
             return utils::CompareMember(lhs, rhs, &EntryO::issued_time, order);
         case EntryEnumO::kExternalSku:
-        case EntryEnumO::kStatus:
+        case EntryEnumO::kMarkStatus:
             return false;
         }
     };

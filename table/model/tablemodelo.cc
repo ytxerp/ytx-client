@@ -59,7 +59,7 @@ QVariant TableModelO::data(const QModelIndex& index, int role) const
         return PartnerInventoryRegistry::Instance().ExternalSku(d_node_->partner_id, d_entry->rhs_node);
     case EntryEnumO::kTag:
         return d_entry->tag;
-    case EntryEnumO::kStatus:
+    case EntryEnumO::kMarkStatus:
         return d_entry->mark_status;
     case EntryEnumO::kDocument:
         return d_entry->document;
@@ -80,7 +80,7 @@ bool TableModelO::setData(const QModelIndex& index, const QVariant& value, int r
 
     auto* entry { static_cast<Entry*>(index.internalPointer()) };
 
-    if (column == EntryEnumO::kStatus) {
+    if (column == EntryEnumO::kMarkStatus) {
         entry->mark_status = value.toInt();
 
         emit dataChanged(index, index, { Qt::DisplayRole, Qt::EditRole });
@@ -119,7 +119,7 @@ bool TableModelO::setData(const QModelIndex& index, const QVariant& value, int r
         UpdateDocument(d_entry, value.toStringList());
         break;
     case EntryEnumO::kIssuedTime:
-    case EntryEnumO::kStatus:
+    case EntryEnumO::kMarkStatus:
     case EntryEnumO::kLhsNode:
     case EntryEnumO::kExternalSku:
     case EntryEnumO::kInitial:
@@ -166,7 +166,7 @@ void TableModelO::sort(int column, Qt::SortOrder order)
             return utils::CompareMember(lhs, rhs, &EntryO::tag, order);
         case EntryEnumO::kDocument:
             return utils::CompareMember(lhs, rhs, &EntryO::document, order);
-        case EntryEnumO::kStatus:
+        case EntryEnumO::kMarkStatus:
             return utils::CompareMember(lhs, rhs, &EntryO::mark_status, order);
         case EntryEnumO::kIssuedTime:
             return utils::CompareMember(lhs, rhs, &EntryO::issued_time, order);
@@ -195,7 +195,7 @@ Qt::ItemFlags TableModelO::flags(const QModelIndex& index) const
     case EntryEnumO::kTag:
     case EntryEnumO::kDocument:
     case EntryEnumO::kExternalSku:
-    case EntryEnumO::kStatus:
+    case EntryEnumO::kMarkStatus:
     case EntryEnumO::kIssuedTime:
         flags &= ~Qt::ItemIsEditable;
         break;
