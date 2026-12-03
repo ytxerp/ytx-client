@@ -55,6 +55,8 @@ private slots:
             { "Change Issued Time", [this] { return DoChangeIssuedTime(); } },
             { "Change Status", [this] { return DoChangeStatus(); } },
             { "Change Code", [this] { return DoChangeCode(); } },
+            { "Mark All", [this] { return DoMarkAll(); } },
+            { "Mark None", [this] { return DoMarkNone(); } },
             { "Delete Entry", [this] { return DoDeleteEntry(); } },
         };
 
@@ -321,7 +323,7 @@ private:
         if (!table)
             return false;
 
-        const int col = entry::StatusColumn(w_->sc_->section);
+        const int col = entry::MarkStatusColumn(w_->sc_->section);
 
         const QModelIndex index = GetRandomEntryIndex(table, col);
         if (!index.isValid())
@@ -360,6 +362,26 @@ private:
             return false;
 
         w_->on_actionDelete_triggered();
+        return true;
+    }
+
+    bool DoMarkAll()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        w_->on_actionMarkAll_triggered();
+        return true;
+    }
+
+    bool DoMarkNone()
+    {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        w_->on_actionMarkNone_triggered();
         return true;
     }
 

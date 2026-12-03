@@ -522,7 +522,7 @@ private slots:
         }
     }
 
-    void testInsertNodes()
+    void InsertNodes()
     {
         for (int i = 0; i != 20; ++i) {
             qInfo() << "[T] insert round" << (i + 1) << "/ 20";
@@ -546,7 +546,7 @@ private slots:
         QTest::qWait(500); // 让最后一次响应回来
     }
 
-    void testdeleteNodes()
+    void DeleteNodes()
     {
         for (int i = 0; i != 20; ++i) {
             qInfo() << "[T] delete round" << (i + 1) << "/ 20";
