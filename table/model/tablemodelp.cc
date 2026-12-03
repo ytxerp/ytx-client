@@ -223,7 +223,7 @@ bool TableModelP::setData(const QModelIndex& index, const QVariant& value, int r
         entry::UpdateField(changes, entry, kDescription, value.toString(), &Entry::description, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumP::kStatus:
-        entry::UpdateField(changes, entry, kStatus, value.toInt(), &Entry::mark_status, [this, id]() { RestartTimer(id); });
+        entry::UpdateField(changes, entry, kMarkStatus, value.toInt(), &Entry::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumP::kExternalSku:
         update_registry = entry::UpdateField(changes, d_entry, kExternalSku, value.toString(), &EntryP::external_sku, [this, id]() { RestartTimer(id); });

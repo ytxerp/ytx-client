@@ -77,7 +77,7 @@ bool TableModelF::setData(const QModelIndex& index, const QVariant& value, int r
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumF::kStatus:
-        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
+        entry::UpdateShadowField(changes, shadow, kMarkStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumF::kIsLocked:
         UpdateLocked(shadow, value.toBool());

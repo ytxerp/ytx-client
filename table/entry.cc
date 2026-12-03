@@ -103,7 +103,7 @@ QJsonObject EntryP::WriteJson() const
     obj.insert(kLhsNode, lhs_node.toString(QUuid::WithoutBraces));
     obj.insert(kDescription, description);
     obj.insert(kExternalSku, external_sku);
-    obj.insert(kStatus, mark_status);
+    obj.insert(kMarkStatus, mark_status);
     obj.insert(kRhsNode, rhs_node.toString(QUuid::WithoutBraces));
     obj.insert(kTag, QJsonArray::fromStringList(tag));
     obj.insert(kDocument, QJsonArray::fromStringList(document));

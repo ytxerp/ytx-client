@@ -61,7 +61,7 @@ QJsonObject EntryShadow::WriteJson() const
     obj.insert(kCode, *code);
     obj.insert(kLhsNode, lhs_node->toString(QUuid::WithoutBraces));
     obj.insert(kDescription, *description);
-    obj.insert(kStatus, *mark_status);
+    obj.insert(kMarkStatus, *mark_status);
     obj.insert(kRhsNode, rhs_node->toString(QUuid::WithoutBraces));
     obj.insert(kLhsRate, QString::number(*lhs_rate, 'f', numeric_const::kDecimalPlaces8));
     obj.insert(kRhsRate, QString::number(*rhs_rate, 'f', numeric_const::kDecimalPlaces8));

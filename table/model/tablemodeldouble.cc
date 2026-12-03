@@ -394,7 +394,7 @@ bool TableModelDouble::setData(const QModelIndex& index, const QVariant& value, 
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnum::kStatus:
-        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
+        entry::UpdateShadowField(changes, shadow, kMarkStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnum::kIsLocked:
         UpdateLocked(shadow, value.toBool());
