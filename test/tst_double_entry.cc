@@ -83,7 +83,7 @@ private slots:
         QTest::qWait(1000);
     }
 
-    void appendEntries()
+    void AppendEntries()
     {
         QVERIFY(EnsureActive(w_));
         auto* widget = qobject_cast<TableWidget*>(w_->sc_->tab_widget->currentWidget());
@@ -105,7 +105,7 @@ private slots:
         QResource::unregisterResource(resource_file_);
     }
 
-    void manual()
+    void Manual()
     {
         w_->show();
         w_->raise();

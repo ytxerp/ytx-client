@@ -485,7 +485,7 @@ private slots:
         QResource::unregisterResource(resource_file_);
     }
 
-    void monkey()
+    void Monkey()
     {
         QTRY_VERIFY_WITH_TIMEOUT(w_->findChild<QAction*>("actionInsertNode")->isEnabled(), 15000);
 
@@ -570,7 +570,7 @@ private slots:
         QTest::qWait(500); // 让最后一次响应回来
     }
 
-    void manual()
+    void Manual()
     {
         w_->show();
         w_->raise();
