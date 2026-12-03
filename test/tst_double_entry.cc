@@ -172,9 +172,46 @@ private:
 
     bool DoAppendEntry()
     {
+        auto* table = GetActiveTable();
+        if (!table)
+            return false;
+
+        auto* view { table->View() };
         w_->on_actionAppendEntry_triggered();
 
-        QTest::qWait(1000);
+        QTest::qWait(500);
+
+        const QModelIndex current = view->currentIndex();
+        if (!current.isValid())
+            return false;
+
+        const auto [first_col, last_col] = entry::NumericColumnRange(w_->sc_->section);
+
+        const QModelIndex debit_index = current.siblingAtColumn(first_col);
+        const QModelIndex credit_index = current.siblingAtColumn(last_col);
+        const QModelIndex rate_index = current.siblingAtColumn(RateColumn(w_->sc_->section));
+
+        if (!debit_index.isValid() || !credit_index.isValid() || !rate_index.isValid())
+            return false;
+
+        auto* model = table->Model();
+
+        // Debit
+        view->setCurrentIndex(debit_index);
+        model->setData(debit_index, RandomDouble(-10000.0, 10000.0), Qt::EditRole);
+        QTest::qWait(100);
+
+        // Credit
+        view->setCurrentIndex(credit_index);
+        model->setData(credit_index, RandomDouble(-10000.0, 10000.0), Qt::EditRole);
+        QTest::qWait(100);
+
+        // Rate
+        const double min_rate = w_->sc_->section == Section::kFinance ? 0.000001 : 0.0;
+        view->setCurrentIndex(rate_index);
+        model->setData(rate_index, RandomDouble(min_rate, 1000.0), Qt::EditRole);
+
+        QTest::qWait(500);
 
         w_->on_actionJumpEntry_triggered();
 
