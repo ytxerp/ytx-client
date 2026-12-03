@@ -23,14 +23,14 @@ void Entry::ReadJson(const QJsonObject& object)
         lhs_node = QUuid(val.toString());
     if (const auto val = object.value(kDescription); val.isString())
         description = val.toString();
-    if (const auto val = object.value(kStatus); val.isDouble())
-        status = val.toInt();
+    if (const auto val = object.value(kMarkStatus); val.isDouble())
+        mark_status = val.toInt();
     if (const auto val = object.value(kRhsNode); val.isString())
         rhs_node = QUuid(val.toString());
     if (const auto val = object.value(kVersion); val.isDouble())
         version = val.toInt();
-    if (const auto val = object.value(kIsLocked); val.isBool())
-        is_locked = val.toBool();
+    if (const auto val = object.value(kLockStatus); val.isBool())
+        lock_status = val.toBool();
     if (const auto val = object.value(kLhsRate); val.isString())
         lhs_rate = val.toString().toDouble();
     if (const auto val = object.value(kRhsRate); val.isString())
@@ -80,8 +80,8 @@ void EntryP::ReadJson(const QJsonObject& object)
         external_sku = val.toString();
     if (const auto val = object.value(kDescription); val.isString())
         description = val.toString();
-    if (const auto val = object.value(kStatus); val.isDouble())
-        status = val.toInt();
+    if (const auto val = object.value(kMarkStatus); val.isDouble())
+        mark_status = val.toInt();
     if (const auto val = object.value(kVersion); val.isDouble())
         version = val.toInt();
     if (const auto val = object.value(kUnitPrice); val.isString())
@@ -103,7 +103,7 @@ QJsonObject EntryP::WriteJson() const
     obj.insert(kLhsNode, lhs_node.toString(QUuid::WithoutBraces));
     obj.insert(kDescription, description);
     obj.insert(kExternalSku, external_sku);
-    obj.insert(kStatus, status);
+    obj.insert(kStatus, mark_status);
     obj.insert(kRhsNode, rhs_node.toString(QUuid::WithoutBraces));
     obj.insert(kTag, QJsonArray::fromStringList(tag));
     obj.insert(kDocument, QJsonArray::fromStringList(document));

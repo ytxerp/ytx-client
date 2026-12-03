@@ -128,7 +128,7 @@ QVariant EntryModel::data(const QModelIndex& index, int role) const
     case FullEntryEnum::kDocument:
         return entry->document;
     case FullEntryEnum::kStatus:
-        return entry->status;
+        return entry->mark_status;
     case FullEntryEnum::kRhsCredit:
         return entry->rhs_credit;
     case FullEntryEnum::kRhsDebit:
@@ -138,7 +138,7 @@ QVariant EntryModel::data(const QModelIndex& index, int role) const
     case FullEntryEnum::kRhsNode:
         return entry->rhs_node;
     case FullEntryEnum::kIsLocked:
-        return entry->is_locked;
+        return entry->lock_status;
     }
 }
 
@@ -167,7 +167,7 @@ void EntryModel::sort(int column, Qt::SortOrder order)
         case FullEntryEnum::kTag:
             return utils::CompareMember(lhs, rhs, &Entry::tag, order);
         case FullEntryEnum::kStatus:
-            return utils::CompareMember(lhs, rhs, &Entry::status, order);
+            return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         case FullEntryEnum::kRhsCredit:
             return utils::CompareMember(lhs, rhs, &Entry::rhs_credit, order);
         case FullEntryEnum::kRhsDebit:
@@ -177,7 +177,7 @@ void EntryModel::sort(int column, Qt::SortOrder order)
         case FullEntryEnum::kRhsNode:
             return utils::CompareMember(lhs, rhs, &Entry::rhs_node, order);
         case FullEntryEnum::kIsLocked:
-            return utils::CompareMember(lhs, rhs, &Entry::is_locked, order);
+            return utils::CompareMember(lhs, rhs, &Entry::lock_status, order);
         }
     };
 

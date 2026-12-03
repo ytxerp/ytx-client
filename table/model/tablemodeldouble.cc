@@ -85,11 +85,11 @@ void TableModelDouble::MarkEntries(MarkOperation operation)
 
     for (auto* entry_shadow : std::as_const(shadow_list_)) {
         switch (operation) {
-        case MarkOperation::kSelect:
-            *entry_shadow->status = std::to_underlying(EntryStatus::kMarked);
+        case MarkOperation::kMark:
+            *entry_shadow->mark_status = std::to_underlying(MarkStatus::kMarked);
             break;
-        case MarkOperation::kClear:
-            *entry_shadow->status = std::to_underlying(EntryStatus::kUnmarked);
+        case MarkOperation::kUnmark:
+            *entry_shadow->mark_status = std::to_underlying(MarkStatus::kUnmarked);
             break;
         }
     }
@@ -128,7 +128,7 @@ void TableModelDouble::AccumulateBalance(int start)
 
 bool TableModelDouble::UpdateNumeric(EntryShadow* shadow, double value, NumericSide side)
 {
-    if (*shadow->is_locked) {
+    if (*shadow->lock_status) {
         emit SEntryLocked();
         return false;
     }
@@ -178,7 +178,7 @@ bool TableModelDouble::UpdateRate(EntryShadow* shadow, double value)
     if (value < 0)
         return false;
 
-    if (*shadow->is_locked) {
+    if (*shadow->lock_status) {
         emit SEntryLocked();
         return false;
     }
@@ -208,7 +208,7 @@ bool TableModelDouble::UpdateLocked(EntryShadow* shadow, bool value)
     if (*shadow->sync_state == SyncState::kUpdating)
         return false;
 
-    if (*shadow->is_locked == value)
+    if (*shadow->lock_status == value)
         return false;
 
     *shadow->sync_state = SyncState::kUpdating;
@@ -217,7 +217,7 @@ bool TableModelDouble::UpdateLocked(EntryShadow* shadow, bool value)
     message.insert(kSection, std::to_underlying(section_));
     message.insert(kEntryId, shadow->id->toString(QUuid::WithoutBraces));
     message.insert(kVersion, *shadow->version);
-    message.insert(kIsLocked, value);
+    message.insert(kLockStatus, value);
 
     WebSocket::Instance()->SendMessage(WsKey::kEntryLockedUpdate, message);
     return true;
@@ -225,7 +225,7 @@ bool TableModelDouble::UpdateLocked(EntryShadow* shadow, bool value)
 
 bool TableModelDouble::UpdateLinkedNode(EntryShadow* shadow, QUuid value, int row)
 {
-    if (*shadow->is_locked) {
+    if (*shadow->lock_status) {
         emit SEntryLocked();
         return false;
     }
@@ -352,7 +352,7 @@ QVariant TableModelDouble::data(const QModelIndex& index, int role) const
     case EntryEnum::kRhsNode:
         return *shadow->rhs_node;
     case EntryEnum::kStatus:
-        return *shadow->status;
+        return *shadow->mark_status;
     case EntryEnum::kDocument:
         return *shadow->document;
     case EntryEnum::kTag:
@@ -364,7 +364,7 @@ QVariant TableModelDouble::data(const QModelIndex& index, int role) const
     case EntryEnum::kBalance:
         return shadow->balance;
     case EntryEnum::kIsLocked:
-        return *shadow->is_locked;
+        return *shadow->lock_status;
     }
 }
 
@@ -394,7 +394,7 @@ bool TableModelDouble::setData(const QModelIndex& index, const QVariant& value, 
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnum::kStatus:
-        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::status, [this, id]() { RestartTimer(id); });
+        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnum::kIsLocked:
         UpdateLocked(shadow, value.toBool());
@@ -448,7 +448,7 @@ void TableModelDouble::sort(int column, Qt::SortOrder order)
         case EntryEnum::kRhsNode:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::rhs_node, order);
         case EntryEnum::kStatus:
-            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::status, order);
+            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::mark_status, order);
         case EntryEnum::kDocument:
             return (order == Qt::AscendingOrder) ? (lhs->document->size() < rhs->document->size()) : (lhs->document->size() > rhs->document->size());
         case EntryEnum::kTag:
@@ -458,7 +458,7 @@ void TableModelDouble::sort(int column, Qt::SortOrder order)
         case EntryEnum::kCredit:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lhs_credit, order);
         case EntryEnum::kIsLocked:
-            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::is_locked, order);
+            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lock_status, order);
         case EntryEnum::kLhsNode:
         case EntryEnum::kBalance:
             return false;
@@ -517,7 +517,7 @@ bool TableModelDouble::removeRows(int row, int /*count*/, const QModelIndex& par
     if (*shadow->sync_state == SyncState::kDeleting)
         return true;
 
-    if (*shadow->is_locked) {
+    if (*shadow->lock_status) {
         emit SEntryLocked();
         return false;
     }

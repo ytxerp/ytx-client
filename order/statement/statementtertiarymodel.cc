@@ -180,11 +180,11 @@ void TertiaryModel::MarkEntries(MarkOperation operation)
 
     for (auto* entry : std::as_const(list_)) {
         switch (operation) {
-        case MarkOperation::kSelect:
-            entry->status = std::to_underlying(EntryStatus::kMarked);
+        case MarkOperation::kMark:
+            entry->status = std::to_underlying(MarkStatus::kMarked);
             break;
-        case MarkOperation::kClear:
-            entry->status = std::to_underlying(EntryStatus::kUnmarked);
+        case MarkOperation::kUnmark:
+            entry->status = std::to_underlying(MarkStatus::kUnmarked);
             break;
         }
     }

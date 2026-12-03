@@ -39,7 +39,7 @@ enum class ReimbursementStatus { kDraft, kApproved };
 enum class SettlementStatus { kRecalled = 0, kReleased };
 
 /** @brief Entry mark status. */
-enum class EntryStatus { kUnmarked = 0, kMarked };
+enum class MarkStatus { kUnmarked = 0, kMarked };
 
 /** @brief Entry lock status. */
 enum class LockStatus {

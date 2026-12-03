@@ -33,7 +33,7 @@ QVariant TableModelF::data(const QModelIndex& index, int role) const
     case EntryEnumF::kRhsNode:
         return *d_shadow->rhs_node;
     case EntryEnumF::kStatus:
-        return *d_shadow->status;
+        return *d_shadow->mark_status;
     case EntryEnumF::kDocument:
         return *d_shadow->document;
     case EntryEnumF::kTag:
@@ -47,7 +47,7 @@ QVariant TableModelF::data(const QModelIndex& index, int role) const
     case EntryEnumF::kCashKind:
         return std::to_underlying(*d_shadow->cash_kind);
     case EntryEnumF::kIsLocked:
-        return *d_shadow->is_locked;
+        return *d_shadow->lock_status;
     }
 }
 
@@ -77,7 +77,7 @@ bool TableModelF::setData(const QModelIndex& index, const QVariant& value, int r
         entry::UpdateShadowField(changes, shadow, kCode, value.toString(), &EntryShadow::code, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumF::kStatus:
-        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::status, [this, id]() { RestartTimer(id); });
+        entry::UpdateShadowField(changes, shadow, kStatus, value.toInt(), &EntryShadow::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumF::kIsLocked:
         UpdateLocked(shadow, value.toBool());
@@ -145,7 +145,7 @@ void TableModelF::sort(int column, Qt::SortOrder order)
         case EntryEnumF::kRhsNode:
             return utils::CompareShadowMember(lhs, rhs, &EntryShadow::rhs_node, order);
         case EntryEnumF::kStatus:
-            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::status, order);
+            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::mark_status, order);
         case EntryEnumF::kDocument:
             return (order == Qt::AscendingOrder) ? (lhs->document->size() < rhs->document->size()) : (lhs->document->size() > rhs->document->size());
         case EntryEnumF::kTag:
@@ -157,7 +157,7 @@ void TableModelF::sort(int column, Qt::SortOrder order)
         case EntryEnumF::kCashKind:
             return utils::CompareShadowMember(d_lhs, d_rhs, &EntryShadowF::cash_kind, order);
         case EntryEnumF::kIsLocked:
-            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::is_locked, order);
+            return utils::CompareShadowMember(lhs, rhs, &EntryShadow::lock_status, order);
         case EntryEnumF::kLhsNode:
         case EntryEnumF::kBalance:
             return false;

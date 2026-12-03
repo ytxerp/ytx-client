@@ -101,7 +101,7 @@ QVariant Model::data(const QModelIndex& index, int role) const
     case FullEntryEnumF::kDocument:
         return entry->document;
     case FullEntryEnumF::kStatus:
-        return entry->status;
+        return entry->mark_status;
     case FullEntryEnumF::kRhsCredit:
         return entry->rhs_credit;
     case FullEntryEnumF::kRhsDebit:
@@ -113,7 +113,7 @@ QVariant Model::data(const QModelIndex& index, int role) const
     case FullEntryEnumF::kCashKind:
         return std::to_underlying(entry->cash_kind);
     case FullEntryEnumF::kIsLocked:
-        return entry->is_locked;
+        return entry->lock_status;
     }
 }
 

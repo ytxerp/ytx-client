@@ -194,7 +194,7 @@ void EntryHub::UpdateEntryLocked(QUuid entry_id, int version, bool is_locked)
 
     auto* entry = it.value();
 
-    entry->is_locked = is_locked;
+    entry->lock_status = is_locked;
     entry->version = version;
 
     entry->sync_state = SyncState::kSynced;
@@ -266,7 +266,7 @@ void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
         if (entry->lhs_node != node_id && entry->rhs_node != node_id)
             continue;
 
-        if (entry->status == std::to_underlying(operation))
+        if (entry->mark_status == std::to_underlying(operation))
             continue;
 
         MarkEntry(entry, operation);
@@ -289,7 +289,7 @@ void EntryHub::LockEntries(QUuid node_id, LockOperation operation)
         if (entry->lhs_node != node_id && entry->rhs_node != node_id)
             continue;
 
-        if (entry->is_locked == std::to_underlying(operation))
+        if (entry->lock_status == std::to_underlying(operation))
             continue;
 
         LockEntry(entry, operation);
@@ -307,11 +307,11 @@ void EntryHub::LockEntries(QUuid node_id, LockOperation operation)
 void EntryHub::MarkEntry(Entry* entry, MarkOperation operation)
 {
     switch (operation) {
-    case MarkOperation::kSelect:
-        entry->status = std::to_underlying(EntryStatus::kMarked);
+    case MarkOperation::kMark:
+        entry->mark_status = std::to_underlying(MarkStatus::kMarked);
         break;
-    case MarkOperation::kClear:
-        entry->status = std::to_underlying(EntryStatus::kUnmarked);
+    case MarkOperation::kUnmark:
+        entry->mark_status = std::to_underlying(MarkStatus::kUnmarked);
         break;
     }
 }
@@ -320,10 +320,10 @@ void EntryHub::LockEntry(Entry* entry, LockOperation operation)
 {
     switch (operation) {
     case LockOperation::kLock:
-        entry->is_locked = true;
+        entry->lock_status = true;
         break;
     case LockOperation::kUnlock:
-        entry->is_locked = false;
+        entry->lock_status = false;
         break;
     }
 }

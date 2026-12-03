@@ -60,7 +60,7 @@ QVariant TableModelO::data(const QModelIndex& index, int role) const
     case EntryEnumO::kTag:
         return d_entry->tag;
     case EntryEnumO::kStatus:
-        return d_entry->status;
+        return d_entry->mark_status;
     case EntryEnumO::kDocument:
         return d_entry->document;
     case EntryEnumO::kIssuedTime:
@@ -81,7 +81,7 @@ bool TableModelO::setData(const QModelIndex& index, const QVariant& value, int r
     auto* entry { static_cast<Entry*>(index.internalPointer()) };
 
     if (column == EntryEnumO::kStatus) {
-        entry->status = value.toInt();
+        entry->mark_status = value.toInt();
 
         emit dataChanged(index, index, { Qt::DisplayRole, Qt::EditRole });
         return true;
@@ -167,7 +167,7 @@ void TableModelO::sort(int column, Qt::SortOrder order)
         case EntryEnumO::kDocument:
             return utils::CompareMember(lhs, rhs, &EntryO::document, order);
         case EntryEnumO::kStatus:
-            return utils::CompareMember(lhs, rhs, &EntryO::status, order);
+            return utils::CompareMember(lhs, rhs, &EntryO::mark_status, order);
         case EntryEnumO::kIssuedTime:
             return utils::CompareMember(lhs, rhs, &EntryO::issued_time, order);
         case EntryEnumO::kLhsNode:

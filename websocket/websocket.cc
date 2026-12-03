@@ -980,7 +980,7 @@ void WebSocket::UpdateEntryLocked(const QJsonObject& obj)
     auto entry_hub { entry_hub_hash_.value(section) };
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
     const int version { obj.value(kVersion).toInt() };
-    const bool is_locked { obj.value(kIsLocked).toBool() };
+    const bool is_locked { obj.value(kLockStatus).toBool() };
 
     Q_ASSERT(entry_hub);
 

@@ -32,12 +32,12 @@ struct EntryShadow {
     QString* description {};
     QStringList* document {};
     QStringList* tag {};
-    int* status {};
+    int* mark_status {};
     QUuid* rhs_node {};
     double* lhs_rate {};
     double* rhs_rate {};
     SyncState* sync_state {};
-    bool* is_locked {};
+    bool* lock_status {};
 
     double* lhs_debit {};
     double* lhs_credit {};

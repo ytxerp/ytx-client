@@ -20,7 +20,7 @@
 #pragma once
 
 /** @brief Operation */
-enum class MarkOperation : int { kClear = 0, kSelect };
+enum class MarkOperation : int { kUnmark = 0, kMark };
 
 /** @brief Lock operation */
 enum class LockOperation : int { kUnlock = 0, kLock };

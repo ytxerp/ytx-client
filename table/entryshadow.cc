@@ -17,10 +17,10 @@ void EntryShadow::BindEntry(Entry* base, BindingMode mode)
     description = &base->description;
     document = &base->document;
     tag = &base->tag;
-    status = &base->status;
+    mark_status = &base->mark_status;
     sync_state = &base->sync_state;
     version = &base->version;
-    is_locked = &base->is_locked;
+    lock_status = &base->lock_status;
 
     binding_mode = mode;
 
@@ -61,7 +61,7 @@ QJsonObject EntryShadow::WriteJson() const
     obj.insert(kCode, *code);
     obj.insert(kLhsNode, lhs_node->toString(QUuid::WithoutBraces));
     obj.insert(kDescription, *description);
-    obj.insert(kStatus, *status);
+    obj.insert(kStatus, *mark_status);
     obj.insert(kRhsNode, rhs_node->toString(QUuid::WithoutBraces));
     obj.insert(kLhsRate, QString::number(*lhs_rate, 'f', numeric_const::kDecimalPlaces8));
     obj.insert(kRhsRate, QString::number(*rhs_rate, 'f', numeric_const::kDecimalPlaces8));

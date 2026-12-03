@@ -78,7 +78,7 @@ bool TableModelP::removeRows(int row, int /*count*/, const QModelIndex& /*parent
     if (entry->sync_state == SyncState::kDeleting)
         return true;
 
-    if (entry->is_locked) {
+    if (entry->lock_status) {
         emit SEntryLocked();
         return false;
     }
@@ -169,7 +169,7 @@ QVariant TableModelP::data(const QModelIndex& index, int role) const
     case EntryEnumP::kTag:
         return d_entry->tag;
     case EntryEnumP::kStatus:
-        return d_entry->status;
+        return d_entry->mark_status;
     case EntryEnumP::kRhsNode:
         return d_entry->rhs_node;
     case EntryEnumP::kExternalSku:
@@ -223,7 +223,7 @@ bool TableModelP::setData(const QModelIndex& index, const QVariant& value, int r
         entry::UpdateField(changes, entry, kDescription, value.toString(), &Entry::description, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumP::kStatus:
-        entry::UpdateField(changes, entry, kStatus, value.toInt(), &Entry::status, [this, id]() { RestartTimer(id); });
+        entry::UpdateField(changes, entry, kStatus, value.toInt(), &Entry::mark_status, [this, id]() { RestartTimer(id); });
         break;
     case EntryEnumP::kExternalSku:
         update_registry = entry::UpdateField(changes, d_entry, kExternalSku, value.toString(), &EntryP::external_sku, [this, id]() { RestartTimer(id); });
@@ -269,7 +269,7 @@ void TableModelP::sort(int column, Qt::SortOrder order)
         case EntryEnumP::kTag:
             return utils::CompareMember(lhs, rhs, &EntryP::tag, order);
         case EntryEnumP::kStatus:
-            return utils::CompareMember(lhs, rhs, &Entry::status, order);
+            return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         case EntryEnumP::kExternalSku:
             return utils::CompareMember(d_lhs, d_rhs, &EntryP::external_sku, order);
         case EntryEnumP::kRhsNode:

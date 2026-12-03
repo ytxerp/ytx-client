@@ -30,7 +30,7 @@ QVariant EntryModelR::data(const QModelIndex& index, int role) const
     case EntryEnumR::kIssuedTime:
         return d_entry->issued_time;
     case EntryEnumR::kStatus:
-        return d_entry->status;
+        return d_entry->mark_status;
     }
 }
 
@@ -56,7 +56,7 @@ void EntryModelR::sort(int column, Qt::SortOrder order)
         case EntryEnumR::kIssuedTime:
             return utils::CompareMember(lhs, rhs, &EntryR::issued_time, order);
         case EntryEnumR::kStatus:
-            return utils::CompareMember(lhs, rhs, &EntryR::status, order);
+            return utils::CompareMember(lhs, rhs, &EntryR::mark_status, order);
         }
     };
 

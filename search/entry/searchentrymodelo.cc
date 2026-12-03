@@ -36,7 +36,7 @@ QVariant EntryModelO::data(const QModelIndex& index, int role) const
     case EntryEnumO::kInitial:
         return d_entry->initial;
     case EntryEnumO::kStatus:
-        return d_entry->status;
+        return d_entry->mark_status;
     case EntryEnumO::kDocument:
         return d_entry->document;
     case EntryEnumO::kIssuedTime:

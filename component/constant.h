@@ -225,6 +225,8 @@ inline const QString kPasswordRemembered = QStringLiteral("password_remembered")
 
 inline const QString kIssuedTime = QStringLiteral("issued_time");
 inline const QString kStatus = QStringLiteral("status");
+inline const QString kMarkStatus = QStringLiteral("mark_status");
+inline const QString kLockStatus = QStringLiteral("lock_status");
 inline const QString kKind = QStringLiteral("kind");
 inline const QString kNote = QStringLiteral("note");
 inline const QString kRhsNode = QStringLiteral("rhs_node");
@@ -235,7 +237,6 @@ inline const QString kState = QStringLiteral("state");
 inline const QString kUnit = QStringLiteral("unit");
 inline const QString kUnitCost = QStringLiteral("unit_cost");
 inline const QString kUnitPrice = QStringLiteral("unit_price");
-inline const QString kIsLocked = QStringLiteral("is_locked");
 
 inline const QString kCreatedTime = QStringLiteral("created_time");
 inline const QString kVersion = QStringLiteral("version");

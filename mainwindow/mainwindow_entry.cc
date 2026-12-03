@@ -231,9 +231,9 @@ void MainWindow::MarkEntries(MarkOperation operation)
     table_model->MarkEntries(operation);
 }
 
-void MainWindow::on_actionMarkAll_triggered() { MarkEntries(MarkOperation::kSelect); }
+void MainWindow::on_actionMarkAll_triggered() { MarkEntries(MarkOperation::kMark); }
 
-void MainWindow::on_actionMarkNone_triggered() { MarkEntries(MarkOperation::kClear); }
+void MainWindow::on_actionMarkNone_triggered() { MarkEntries(MarkOperation::kUnmark); }
 
 void MainWindow::LockEntries(LockOperation operation)
 {

@@ -36,7 +36,7 @@ QVariant EntryModelF::data(const QModelIndex& index, int role) const
     case FullEntryEnumF::kDocument:
         return d_entry->document;
     case FullEntryEnumF::kStatus:
-        return d_entry->status;
+        return d_entry->mark_status;
     case FullEntryEnumF::kRhsCredit:
         return d_entry->rhs_credit;
     case FullEntryEnumF::kRhsDebit:
@@ -48,7 +48,7 @@ QVariant EntryModelF::data(const QModelIndex& index, int role) const
     case FullEntryEnumF::kCashKind:
         return std::to_underlying(d_entry->cash_kind);
     case FullEntryEnumF::kIsLocked:
-        return d_entry->is_locked;
+        return d_entry->lock_status;
     }
 }
 
@@ -80,7 +80,7 @@ void EntryModelF::sort(int column, Qt::SortOrder order)
         case FullEntryEnumF::kTag:
             return utils::CompareMember(lhs, rhs, &Entry::tag, order);
         case FullEntryEnumF::kStatus:
-            return utils::CompareMember(lhs, rhs, &Entry::status, order);
+            return utils::CompareMember(lhs, rhs, &Entry::mark_status, order);
         case FullEntryEnumF::kRhsCredit:
             return utils::CompareMember(lhs, rhs, &Entry::rhs_credit, order);
         case FullEntryEnumF::kRhsDebit:
@@ -92,7 +92,7 @@ void EntryModelF::sort(int column, Qt::SortOrder order)
         case FullEntryEnumF::kCashKind:
             return utils::CompareMember(d_lhs, d_rhs, &EntryF::cash_kind, order);
         case FullEntryEnumF::kIsLocked:
-            return utils::CompareMember(lhs, rhs, &Entry::is_locked, order);
+            return utils::CompareMember(lhs, rhs, &Entry::lock_status, order);
         }
     };
 

@@ -35,9 +35,9 @@ struct Entry {
     QString description {};
     QStringList document {};
     QStringList tag {};
-    int status {};
+    int mark_status {};
     QUuid rhs_node {};
-    bool is_locked {};
+    bool lock_status {};
 
     // New local object starts as pending creation
     SyncState sync_state { SyncState::kCreating };
