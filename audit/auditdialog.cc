@@ -79,6 +79,8 @@ void AuditDialog::InitModel(const QStringList& header)
     connect(filter_model_, &FilterInputModel::SFilterChanged, filter_proxy_, &FilterProxyModel::RFilterChanged);
     connect(filter_model_, &FilterInputModel::SFiltersCleared, filter_proxy_, &FilterProxyModel::RFiltersCleared);
     connect(filter_model_, &FilterInputModel::SSortRequested, filter_proxy_, &FilterProxyModel::RSortRequested);
+    connect(data_model_, &QAbstractItemModel::modelReset, this,
+        [this] { filter_proxy_->sort(std::to_underlying(audit::RowField::kCreatedTime), Qt::DescendingOrder); });
 
     ui->tableViewFilter->setSortingEnabled(true);
 }
