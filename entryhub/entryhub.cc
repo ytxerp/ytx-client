@@ -260,13 +260,17 @@ EntryList EntryHub::ProcessEntryArray(const QJsonArray& array)
 
 void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
 {
+    static_assert(std::to_underlying(MarkOperation::kMark) == std::to_underlying(MarkStatus::kMarked));
+    static_assert(std::to_underlying(MarkOperation::kUnmark) == std::to_underlying(MarkStatus::kUnmarked));
+
     QSet<QUuid> affected_node {};
+    const int target { std::to_underlying(operation) };
 
     for (auto* entry : std::as_const(entry_cache_)) {
         if (entry->lhs_node != node_id && entry->rhs_node != node_id)
             continue;
 
-        if (entry->mark_status == std::to_underlying(operation))
+        if (entry->mark_status == target)
             continue;
 
         MarkEntry(entry, operation);
@@ -283,13 +287,17 @@ void EntryHub::MarkEntries(QUuid node_id, MarkOperation operation)
 
 void EntryHub::LockEntries(QUuid node_id, LockOperation operation)
 {
+    static_assert(!static_cast<bool>(std::to_underlying(LockOperation::kUnlock)));
+    static_assert(static_cast<bool>(std::to_underlying(LockOperation::kLock)));
+
     QSet<QUuid> affected_node {};
+    const bool target { static_cast<bool>(std::to_underlying(operation)) };
 
     for (auto* entry : std::as_const(entry_cache_)) {
         if (entry->lhs_node != node_id && entry->rhs_node != node_id)
             continue;
 
-        if (entry->lock_status == std::to_underlying(operation))
+        if (entry->lock_status == target)
             continue;
 
         LockEntry(entry, operation);
