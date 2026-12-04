@@ -172,7 +172,6 @@ void MainWindow::RRecallSettlement(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
     const auto widget_id { QUuid(obj.value(kWidgetId).toString()) };
-    const QJsonObject update { obj.value(kUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
     auto* sc { GetSectionContext(section) };
@@ -192,9 +191,7 @@ void MainWindow::RRecallSettlement(const QJsonObject& obj)
 void MainWindow::RUpdateSettlement(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
-    const QJsonObject settlement { obj.value(kSettlement).toObject() };
     const auto widget_id { QUuid(obj.value(kWidgetId).toString()) };
-    const QJsonObject update { obj.value(kUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
     auto* sc { GetSectionContext(section) };

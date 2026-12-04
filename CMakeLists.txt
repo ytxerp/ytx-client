@@ -687,11 +687,21 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
             -Wunused-function
             -Wunused-parameter
             -Wunused-variable
+            -Wunused-const-variable
             -Wunreachable-code
             -Wno-shorten-64-to-32
             -Wswitch
             -Wswitch-enum
     )
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        target_compile_options(
+            ${PROJECT_NAME}
+            PRIVATE
+                -Wunused-member-function
+                -Wunneeded-internal-declaration
+        )
+    endif()
 endif()
 
 # MSVC specific warning options (optional, to elevate warning level on Windows)
@@ -759,5 +769,3 @@ if(ENABLE_ASAN AND (CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang|GNU"))
             >
     )
 endif()
-
-
