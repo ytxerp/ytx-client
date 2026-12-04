@@ -72,12 +72,16 @@ void MainWindow::InitFilterView(QTableView* filter_view, QTableView* data_view) 
         filter_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
         filter_view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
+        data_view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
         filter_view->setSelectionMode(QAbstractItemView::NoSelection);
         filter_view->setEditTriggers(QAbstractItemView::AllEditTriggers);
 
         filter_header->setSectionsMovable(true);
         filter_header->setStretchLastSection(false);
         filter_header->setSectionResizeMode(QHeaderView::Fixed);
+
+        filter_view->setFixedHeight(filter_header->sizeHint().height() + ui_const::kRowHeight + filter_view->frameWidth());
     }
 
     {
@@ -93,10 +97,4 @@ void MainWindow::InitFilterView(QTableView* filter_view, QTableView* data_view) 
                 data_header->moveSection(current_visual_index, new_visual_index);
         });
     }
-
-    QTimer::singleShot(0, filter_view, [filter_view] {
-        auto* header { filter_view->horizontalHeader() };
-        const int extra { filter_view->height() - header->height() - filter_view->viewport()->height() };
-        filter_view->setFixedHeight(header->height() + filter_view->rowHeight(0) + extra);
-    });
 }
