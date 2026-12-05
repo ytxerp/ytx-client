@@ -37,7 +37,7 @@ private slots:
         QTest::qWait(3000);
     }
 
-    void monkey()
+    void Monkey()
     {
         const std::vector<std::pair<const char*, std::function<bool()>>> actions {
             { "Append Entry", [this] { return DoAppendEntry(); } },
@@ -76,7 +76,7 @@ private slots:
         }
     }
 
-    void openTab()
+    void OpenTab()
     {
         QVERIFY(EnsureActive(w_));
         QVERIFY2(DoOpenNodeTab(), "DoOpenNodeTab 返回 false，见上方 [open_tab] 日志");
