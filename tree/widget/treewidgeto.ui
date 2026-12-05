@@ -77,13 +77,6 @@
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pBtnFetch">
-        <property name="text">
-         <string>Fetch</string>
-        </property>
-       </widget>
-      </item>
-      <item>
        <spacer name="horizontalSpacer_3">
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
@@ -95,6 +88,13 @@
          </size>
         </property>
        </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pBtnFetch">
+        <property name="text">
+         <string>Fetch</string>
+        </property>
+       </widget>
       </item>
      </layout>
     </widget>
@@ -116,7 +116,6 @@
  <tabstops>
   <tabstop>start</tabstop>
   <tabstop>end</tabstop>
-  <tabstop>pBtnFetch</tabstop>
   <tabstop>treeViewO</tabstop>
  </tabstops>
  <resources/>
