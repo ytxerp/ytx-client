@@ -46,6 +46,13 @@ QVariant Model::data(const QModelIndex& index, int role) const
             return row->after;
     }
 
+    if (role == Qt::ToolTipRole) {
+        if (column == RowField::kUsername && !row->name.isEmpty())
+            return row->name;
+
+        return QVariant();
+    }
+
     if (role != Qt::DisplayRole)
         return QVariant();
 

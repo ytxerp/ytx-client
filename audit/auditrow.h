@@ -64,6 +64,7 @@ enum class RowField {
 struct Row {
     QString target_id {};
     QString username {};
+    QString name {};
     QString lhs_node_name {};
     QString rhs_node_name {};
 

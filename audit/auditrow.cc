@@ -11,6 +11,8 @@ void audit::Row::ReadJson(const QJsonObject& object)
         target_id = val.toString();
     if (const auto val = object.value(kUsername); val.isString())
         username = val.toString();
+    if (const auto val = object.value(kName); val.isString())
+        name = val.toString();
     if (const auto val = object.value(kLhsNodeName); val.isString())
         lhs_node_name = val.toString();
     if (const auto val = object.value(kRhsNodeName); val.isString())
