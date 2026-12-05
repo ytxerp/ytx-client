@@ -23,17 +23,3 @@ QModelIndex TableModelSingle::GetIndex(QUuid entry_id) const
 
     return QModelIndex();
 }
-
-void TableModelSingle::RAppendEntries(const EntryList& entry_list)
-{
-    if (entry_list.isEmpty())
-        return;
-
-    const auto row { entry_list_.size() };
-
-    beginInsertRows(QModelIndex(), row, row + entry_list.size() - 1);
-    entry_list_.append(entry_list);
-    endInsertRows();
-
-    sort(std::to_underlying(EntryEnum::kIssuedTime), Qt::AscendingOrder);
-}

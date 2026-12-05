@@ -1,8 +1,25 @@
 #include "tablemodelsingledeferred.h"
 
+#include "enum/entryenum.h"
 #include "global/entrypool.h"
 
 TableModelSingleDeferred::~TableModelSingleDeferred() { EntryPool::Instance().Recycle(entry_list_, section_); }
+
+void TableModelSingleDeferred::RAppendEntries(const EntryList& entry_list)
+{
+    if (entry_list.isEmpty())
+        return;
+
+    const auto row { entry_list_.size() };
+
+    beginInsertRows(QModelIndex(), row, row + entry_list.size() - 1);
+    entry_list_.append(entry_list);
+    endInsertRows();
+
+    emit SDataChanged();
+
+    sort(std::to_underlying(EntryEnum::kIssuedTime), Qt::AscendingOrder);
+}
 
 void TableModelSingleDeferred::Finalize(QJsonObject& message)
 {

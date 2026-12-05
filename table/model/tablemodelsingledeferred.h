@@ -42,6 +42,9 @@ public:
 protected:
     using TableModelSingle::TableModelSingle;
 
+public slots:
+    void RAppendEntries(const EntryList& entry_list) override;
+
 signals:
     // Notify the owning widget that table data has changed.
     void SDataChanged();

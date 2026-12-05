@@ -38,9 +38,6 @@ public:
 protected:
     using TableModel::TableModel;
 
-public slots:
-    void RAppendEntries(const EntryList& entry_list) override;
-
 public:
     // implemented functions
     int rowCount(const QModelIndex& parent = QModelIndex()) const override { return parent.isValid() ? 0 : entry_list_.size(); }
