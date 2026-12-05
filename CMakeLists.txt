@@ -11,7 +11,7 @@ if(POLICY CMP0175)
     cmake_policy(SET CMP0175 NEW)
 endif()
 
-project(YTX VERSION 26.4.1 LANGUAGES CXX)
+project(YTX VERSION 26.4.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,7 +29,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     LinguistTools
 )
 
-qt_standard_project_setup(REQUIRES 6.9)
+qt_standard_project_setup(REQUIRES 6.12)
 
 if(CLANG_TIDY_EXE)
     # Will automatically use .clang-tidy config
@@ -666,7 +666,7 @@ target_compile_definitions(
     PRIVATE
         QT_USE_QSTRINGBUILDER
         QT_USE_FAST_OPERATOR_PLUS
-        QT_DISABLE_DEPRECATED_BEFORE=0x060900
+        QT_DISABLE_DEPRECATED_BEFORE=0x061200
         PROJECT_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
         APP_VERSION="${PROJECT_VERSION}"
 )
