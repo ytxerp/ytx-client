@@ -585,6 +585,9 @@ void MainWindow::DelegatePeriodClose(QTableView* table_view) const
 
     auto* cash_kind { new IntStringNoneZeroR(finance_info_.cash_kind_map, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kCashKind), cash_kind);
+
+    auto* lock_status { new StatusR(std::to_underlying(LockStatus::kLocked), table_view) };
+    table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kLockStatus), lock_status);
 }
 
 void MainWindow::DelegateInventoryHeat(QTableView* table_view) const

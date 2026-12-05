@@ -41,7 +41,7 @@ struct Row final {
     qint64 inventory_diversity {};
     qint64 active_months {};
     qint64 active_days {};
-    double total_quantity {};
+    double total_amount {};
     double heat_score {};
 
     void ReadJson(const QJsonObject& obj);
@@ -65,8 +65,8 @@ inline void Row::ReadJson(const QJsonObject& obj)
     if (const auto val = obj.value(QStringLiteral("active_days")); val.isDouble())
         active_days = val.toInteger();
 
-    if (const auto val = obj.value(QStringLiteral("total_quantity")); val.isDouble())
-        total_quantity = val.toDouble();
+    if (const auto val = obj.value(QStringLiteral("total_amount")); val.isDouble())
+        total_amount = val.toDouble();
 
     if (const auto val = obj.value(QStringLiteral("heat_score")); val.isDouble())
         heat_score = val.toDouble();

@@ -52,7 +52,7 @@ private:
     static utils::DateRange DefaultRange()
     {
         const auto today { QDate::currentDate() };
-        return { today.addYears(-2), today };
+        return { today.addYears(-1), today };
     }
 
 private:

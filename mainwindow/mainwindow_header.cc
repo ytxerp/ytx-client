@@ -113,7 +113,7 @@ void MainWindow::InitHeader()
         tr("Name"),
         QString(),
         tr("Order Count"),
-        tr("Partner Count"),
+        tr("Partner Reach"),
         tr("Active Months"),
         tr("Active Days"),
         tr("Total Quantity"),
@@ -127,7 +127,7 @@ void MainWindow::InitHeader()
         tr("Inventory Diversity"),
         tr("Active Months"),
         tr("Active Days"),
-        tr("Total Quantity"),
+        tr("Total Amount"),
         tr("Heat Score"),
     };
 

@@ -49,7 +49,7 @@ namespace section_heat {
 inline const QString kMinOrderCount = QStringLiteral("min_order_count");
 inline const QString kMinInventoryDiversity = QStringLiteral("min_inventory_diversity");
 inline const QString kMinActiveMonths = QStringLiteral("min_active_months");
-inline const QString kMinPartnerCount = QStringLiteral("min_partner_count");
+inline const QString kMinPartnerReach = QStringLiteral("min_partner_reach");
 }
 
 namespace audit {

@@ -122,7 +122,7 @@ QJsonObject InventoryHeat(Section section, QUuid widget_id, const utils::DateTim
     message.insert(kStart, range.start.toString(Qt::ISODate));
     message.insert(kEnd, range.end.toString(Qt::ISODate));
     message.insert(section_heat::kMinOrderCount, moc);
-    message.insert(section_heat::kMinPartnerCount, mpc);
+    message.insert(section_heat::kMinPartnerReach, mpc);
     message.insert(section_heat::kMinActiveMonths, mam);
     return message;
 }

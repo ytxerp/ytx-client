@@ -61,7 +61,7 @@ QVariant Model::data(const QModelIndex& index, int role) const
     case RowField::kActiveDays:
         return entry->active_days;
     case RowField::kTotalQuantity:
-        return entry->total_quantity;
+        return entry->total_amount;
     case RowField::kHeatScore:
         return entry->heat_score;
     case RowField::kPlaceholder:
@@ -90,7 +90,7 @@ void Model::sort(int column, Qt::SortOrder order)
         case RowField::kActiveDays:
             return utils::CompareMember(lhs, rhs, &Row::active_days, order);
         case RowField::kTotalQuantity:
-            return utils::CompareMember(lhs, rhs, &Row::total_quantity, order);
+            return utils::CompareMember(lhs, rhs, &Row::total_amount, order);
         case RowField::kHeatScore:
             return utils::CompareMember(lhs, rhs, &Row::heat_score, order);
         case RowField::kPlaceholder:
