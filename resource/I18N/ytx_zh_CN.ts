@@ -735,9 +735,8 @@
 <context>
     <name>InventoryHeatDialog</name>
     <message>
-        <location filename="../../dashboard/inventory_heat/inventoryheatdialog.ui" line="54"/>
         <source>Min Partner Count</source>
-        <translation>最少合作数量</translation>
+        <translation type="vanished">最少合作数量</translation>
     </message>
     <message>
         <location filename="../../dashboard/inventory_heat/inventoryheatdialog.ui" line="77"/>
@@ -753,6 +752,11 @@
         <location filename="../../dashboard/inventory_heat/inventoryheatdialog.ui" line="14"/>
         <source>Inventory Heat</source>
         <translation>存货热度</translation>
+    </message>
+    <message>
+        <location filename="../../dashboard/inventory_heat/inventoryheatdialog.ui" line="54"/>
+        <source>Min Partner Reach</source>
+        <translation>最少合作覆盖数</translation>
     </message>
     <message>
         <location filename="../../dashboard/inventory_heat/inventoryheatdialog.ui" line="160"/>
@@ -928,9 +932,9 @@
     <name>MainWindow</name>
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="82"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="380"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="372"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="55"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="130"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="129"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="57"/>
         <source>Finance</source>
         <translation>财务</translation>
@@ -938,16 +942,16 @@
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="101"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="56"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="133"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="132"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="58"/>
         <source>Task</source>
         <translation>任务</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="114"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="390"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="382"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="57"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="132"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="131"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="27"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="59"/>
         <source>Inventory</source>
@@ -955,9 +959,9 @@
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="127"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="397"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="389"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="58"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="131"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="130"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="25"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="60"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="141"/>
@@ -968,7 +972,7 @@
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="143"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="59"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="134"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="133"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="61"/>
         <source>Sale</source>
         <translation>销售</translation>
@@ -976,53 +980,53 @@
     <message>
         <location filename="../../mainwindow/mainwindow.ui" line="159"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="60"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="135"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="134"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="62"/>
         <source>Purchase</source>
         <translation>采购</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="334"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="326"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="344"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="336"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="363"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="355"/>
         <source>Account</source>
         <translation>帐户</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="424"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="416"/>
         <source>toolBar</source>
         <translation>工具栏</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="463"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="454"/>
         <source>Alt+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="482"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="473"/>
         <source>Alt+P</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="493"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="484"/>
         <source>Ctrl+J</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="504"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="495"/>
         <source>Alt+E</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="457"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="448"/>
         <source>Insert Node...</source>
         <translation>插入节点...</translation>
     </message>
@@ -1032,240 +1036,238 @@
         <translation>报销</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="403"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="395"/>
         <source>Order</source>
         <translation>订单</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="460"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="451"/>
         <source>Insert a new node at the end of the current level</source>
         <translation>在当前层级的末尾插入一个新节点</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="468"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="459"/>
         <source>Delete...</source>
         <translation>删除...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="471"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="462"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="73"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="476"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="467"/>
         <source>Append Node...</source>
         <translation>追加节点...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="479"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="470"/>
         <source>Append a new node under the selected branch</source>
         <translation>在所选分支下追加一个新节点</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="487"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="478"/>
         <source>Jump Entry</source>
         <translation>跳转</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="490"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="481"/>
         <source>Jump to the linked entry in the other node tab</source>
         <translation>跳转到关联节点标签页中的条目</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="498"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="489"/>
         <source>Rename...</source>
         <translation>重命名...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="501"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="492"/>
         <source>Rename</source>
         <translation>重命名</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="509"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="500"/>
         <source>Search...</source>
         <translation>搜索...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="512"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="503"/>
         <source>Ctrl+F</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="517"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="508"/>
         <source>Preferences...</source>
         <translation>首选项...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="520"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="511"/>
         <source>Ctrl+,</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="525"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="528"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="516"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="519"/>
         <source>About YTX</source>
         <translation>关于 YTX</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="533"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="536"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="524"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="527"/>
         <source>Mark All</source>
         <translation>全选</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="544"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="547"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="535"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="538"/>
         <source>Mark None</source>
         <translation>空选</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="555"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="558"/>
         <source>Mark Toggle</source>
-        <translation>反选</translation>
+        <translation type="vanished">反选</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="599"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="579"/>
         <source>Sign In...</source>
         <translation>登录...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="602"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="582"/>
         <source>Sign In</source>
         <translation>登录</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="613"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="616"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="593"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="596"/>
         <source>Sign Out</source>
         <translation>登出</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="640"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="643"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="620"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="623"/>
         <source>Clear Color</source>
         <translation>清空颜色</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="673"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="653"/>
         <source>New Branch...</source>
         <translation>新建分枝...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="676"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="656"/>
         <source>Create a new branch node to organize other nodes</source>
         <translation>创建一个新的分支节点以管理其他节点</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="703"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="683"/>
         <source>Ctrl+T</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="708"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="688"/>
         <source>Profile</source>
         <translation>个人资料</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="713"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="716"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="693"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="696"/>
         <source>Workspace Manager</source>
         <translation>工区管理</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="721"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="701"/>
         <source>Audit Log</source>
         <translation>审计日志</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="726"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="706"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="78"/>
         <source>Period Close</source>
         <translation>结转</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="731"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="736"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="711"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="716"/>
         <source>Heat</source>
         <translation>热度</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="741"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="721"/>
         <source>Balance Sheet</source>
         <translation>资产负债表</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="746"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="726"/>
         <source>Income Statement</source>
         <translation>利润表</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="751"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="731"/>
         <source>Cash Flow Statement</source>
         <translation>现金流量表</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="756"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="736"/>
         <location filename="../../mainwindow/mainwindow_settlement_view.cc" line="18"/>
         <source>Settlement View</source>
         <translation>结算图</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="764"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="744"/>
         <location filename="../../mainwindow/mainwindow_order_overview.cc" line="19"/>
         <source>Overview</source>
         <translation>一览图</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="772"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="752"/>
         <source>Lock All</source>
         <translation>加锁</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="780"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="760"/>
         <source>Unlock All</source>
         <translation>解锁</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="788"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="768"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="75"/>
         <source>Merge</source>
         <translation>合并</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="692"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="695"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="672"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="675"/>
         <source>Check Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="700"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="680"/>
         <source>Tags...</source>
         <translation>标签...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="566"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="569"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="546"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="549"/>
         <source>Append Entry</source>
         <translation>追加记录</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="572"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="552"/>
         <source>Ctrl+N</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="577"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="557"/>
         <location filename="../../mainwindow/mainwindow_statement.cc" line="20"/>
         <location filename="../../mainwindow/mainwindow_statement.cc" line="96"/>
         <source>Statement</source>
         <translation>帐单</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="585"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="588"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="565"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="568"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="67"/>
         <location filename="../../mainwindow/mainwindow_settlement.cc" line="19"/>
         <location filename="../../mainwindow/mainwindow_settlement.cc" line="55"/>
@@ -1280,40 +1282,40 @@
         <translation>邮箱</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="632"/>
-        <location filename="../../mainwindow/mainwindow.ui" line="635"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="612"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="615"/>
         <location filename="../../mainwindow/mainwindow.cc" line="202"/>
         <source>Workspace</source>
         <translation>工区</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="646"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="626"/>
         <source>Alt+R</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="654"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="634"/>
         <source>Reconnect</source>
         <translation>重连</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="662"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="642"/>
         <location filename="../../mainwindow/mainwindow.cc" line="376"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="665"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="645"/>
         <source>Ctrl+Q</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="679"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="659"/>
         <source>Alt+G</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="687"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="667"/>
         <location filename="../../mainwindow/mainwindow.cc" line="203"/>
         <source>Expire Date</source>
         <translation>期限</translation>
@@ -1349,7 +1351,7 @@
         <translation>服务器已关闭连接，请重新尝试连接。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="627"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="607"/>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="88"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="68"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="88"/>
@@ -1536,9 +1538,8 @@
         <translation>订单数量</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="116"/>
         <source>Partner Count</source>
-        <translation>合作数量</translation>
+        <translation type="vanished">合作数量</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="117"/>
@@ -1554,7 +1555,6 @@
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="119"/>
-        <location filename="../../mainwindow/mainwindow_header.cc" line="130"/>
         <source>Total Quantity</source>
         <translation>数量</translation>
     </message>
@@ -1895,6 +1895,16 @@
         <translation>右借方</translation>
     </message>
     <message>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="116"/>
+        <source>Partner Reach</source>
+        <translation>合作覆盖数</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/mainwindow_header.cc" line="130"/>
+        <source>Total Amount</source>
+        <translation>金额</translation>
+    </message>
+    <message>
         <location filename="../../mainwindow/mainwindow_header.cc" line="220"/>
         <source>Quantity Total</source>
         <comment>Inventory</comment>
@@ -1984,7 +1994,7 @@
         <translation>权限变更</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.ui" line="624"/>
+        <location filename="../../mainwindow/mainwindow.ui" line="604"/>
         <location filename="../../mainwindow/mainwindow.cc" line="201"/>
         <location filename="../../mainwindow/mainwindow_account.cc" line="24"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="55"/>
@@ -1993,28 +2003,28 @@
         <translation>姓名</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="657"/>
-        <location filename="../../mainwindow/mainwindow.cc" line="664"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="656"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="663"/>
         <source>Update Check</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="657"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="656"/>
         <source>Failed to check updates.</source>
         <translation>检查更新失败。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="664"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="663"/>
         <source>Invalid update information received.</source>
         <translation>无效的更新信息。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="676"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="675"/>
         <source>Update Available</source>
         <translation>有可用更新</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="677"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="676"/>
         <source>A new version %1 is available.
 
 Would you like to download it now?</source>
@@ -2023,12 +2033,12 @@ Would you like to download it now?</source>
 是否立即下载？</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="689"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="688"/>
         <source>No Update</source>
         <translation>无需更新</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow.cc" line="689"/>
+        <location filename="../../mainwindow/mainwindow.cc" line="688"/>
         <source>You are using the latest version.</source>
         <translation>您使用的已经是最新版本。</translation>
     </message>
@@ -2066,126 +2076,126 @@ Would you like to download it now?</source>
         <translation>管理...</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="275"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="274"/>
         <source>POS</source>
         <comment>Position</comment>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="274"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="273"/>
         <source>ITM</source>
         <comment>Item</comment>
         <translation>存货</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="317"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="316"/>
         <source>TGT</source>
         <comment>Target</comment>
         <translation>目标</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="318"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="317"/>
         <source>ACT</source>
         <comment>Action</comment>
         <translation>行为</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="359"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="358"/>
         <source>CUS</source>
         <comment>Customer</comment>
         <translation>客户</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="360"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="359"/>
         <source>EMP</source>
         <comment>Employee</comment>
         <translation>员工</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="361"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="360"/>
         <source>VEN</source>
         <comment>Vendor</comment>
         <translation>供方</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="409"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="448"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="408"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="447"/>
         <source>Draft</source>
         <comment>Filter</comment>
         <translation>草稿</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="242"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="283"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="327"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="366"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="241"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="282"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="326"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="365"/>
         <source>Inactive</source>
         <translation>停用</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_audit.cc" line="61"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="136"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="135"/>
         <location filename="../../mainwindow/mainwindow_header.cc" line="63"/>
         <source>Reimbursement</source>
         <translation>报销</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="319"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="318"/>
         <source>ORG</source>
         <comment>Origin</comment>
         <translation>起源</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="399"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="438"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="398"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="437"/>
         <source>RO</source>
         <comment>Return Order</comment>
         <translation>红</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="400"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="439"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="399"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="438"/>
         <source>FO</source>
         <comment>Forward Order</comment>
         <translation>正</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="402"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="441"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="401"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="440"/>
         <source>IMM</source>
         <comment>Immediate</comment>
         <translation>现结</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="403"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="442"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="402"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="441"/>
         <source>MON</source>
         <comment>Monthly</comment>
         <translation>月结</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="404"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="443"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="403"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="442"/>
         <source>PEND</source>
         <comment>Pending</comment>
         <translation>挂帐</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="410"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="449"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="409"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="448"/>
         <source>Released</source>
         <comment>Filter</comment>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="411"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="450"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="410"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="449"/>
         <source>Recalled</source>
         <comment>Filter</comment>
         <translation>撤回</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="484"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="483"/>
         <source>Approved</source>
         <translation>审核</translation>
     </message>
@@ -2356,14 +2366,14 @@ Please recall it before deleting.</source>
         <translation>分支“%1”将被永久删除，其直系子节点将提升到同一级别。</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="186"/>
-        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="218"/>
+        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="181"/>
+        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="211"/>
         <source>Unsaved Changes</source>
         <translation>未保存的更改</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="187"/>
-        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="219"/>
+        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="182"/>
+        <location filename="../../mainwindow/mainwindow_tab_widget.cc" line="212"/>
         <source>This page contains unsaved changes.
 
 Do you want to save them before closing?</source>
@@ -2836,169 +2846,169 @@ Do you want to save them before closing?</source>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="66"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="201"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="200"/>
         <source>Sales Receipt</source>
         <translation>销售收款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="68"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="202"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="201"/>
         <source>Tax Refund</source>
         <translation>税费返还</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="70"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="203"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="202"/>
         <source>Other Operating Receipt</source>
         <translation>其他经营收款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="76"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="206"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="205"/>
         <source>Purchase Payment</source>
         <translation>采购付款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="78"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="207"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="206"/>
         <source>Salary Payment</source>
         <translation>职工薪酬</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="80"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="208"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="207"/>
         <source>Tax Payment</source>
         <translation>税费付款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="82"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="209"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="208"/>
         <source>Other Operating Payment</source>
         <translation>其他经营付款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="88"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="212"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="211"/>
         <source>Investment Receipt</source>
         <translation>收回投资</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="90"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="213"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="212"/>
         <source>Investment Income Receipt</source>
         <translation>投资收益</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="92"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="214"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="213"/>
         <source>Asset Disposal Receipt</source>
         <translation>处置资产</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="94"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="215"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="214"/>
         <source>Subsidiary Disposal Receipt</source>
         <translation>处置子公司</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="96"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="216"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="215"/>
         <source>Loan Repayment Receipt</source>
         <translation>收回贷款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="98"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="217"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="216"/>
         <source>Other Investing Receipt</source>
         <translation>其他投资收款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="104"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="220"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="219"/>
         <source>Asset Purchase Payment</source>
         <translation>购建资产</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="106"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="221"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="220"/>
         <source>Investment Payment</source>
         <translation>对外投资</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="108"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="222"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="221"/>
         <source>Subsidiary Acquisition Payment</source>
         <translation>取得子公司</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="110"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="223"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="222"/>
         <source>Loan Payment</source>
         <translation>发放贷款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="112"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="224"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="223"/>
         <source>Other Investing Payment</source>
         <translation>其他投资付款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="118"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="227"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="226"/>
         <source>Capital Contribution Receipt</source>
         <translation>吸收投资</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="120"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="228"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="227"/>
         <source>Borrowing Receipt</source>
         <translation>取得借款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="122"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="229"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="228"/>
         <source>Other Financing Receipt</source>
         <translation>其他筹资收款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="128"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="232"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="231"/>
         <source>Debt Repayment Payment</source>
         <translation>偿还债务</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="130"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="233"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="232"/>
         <source>Dividend Payment</source>
         <translation>分配股利</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="132"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="234"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="233"/>
         <source>Interest Payment</source>
         <translation>偿付利息</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="134"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="235"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="234"/>
         <source>Other Financing Payment</source>
         <translation>其他筹资付款</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="140"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="238"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="237"/>
         <source>Exchange Rate Effect</source>
         <translation>汇率影响</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="142"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="239"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="238"/>
         <source>Adjustment</source>
         <translation>调账冲销</translation>
     </message>
     <message>
         <location filename="../../finance/finance_role.cc" line="144"/>
-        <location filename="../../mainwindow/mainwindow_context.cc" line="240"/>
+        <location filename="../../mainwindow/mainwindow_context.cc" line="239"/>
         <source>Unclassified</source>
         <translation>未分类</translation>
     </message>
