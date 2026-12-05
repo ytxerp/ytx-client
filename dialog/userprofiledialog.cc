@@ -59,9 +59,7 @@ void UserProfileDialog::EditUsernameFinished()
         return;
     }
 
-    UserProfile::Instance().SetUsername(username);
-
-    const auto message { JsonGen::AccountUsername(LoginInfo::Instance().Email(), username) };
+    const auto message { JsonGen::AccountUsername(username) };
     WebSocket::Instance()->SendMessage(WsKey::kAccountUsernameUpdate, message);
 }
 
@@ -72,9 +70,7 @@ void UserProfileDialog::EditNameFinished()
         return;
     }
 
-    UserProfile::Instance().SetName(name);
-
-    const auto message { JsonGen::AccountName(LoginInfo::Instance().Email(), name) };
+    const auto message { JsonGen::AccountName(name) };
     WebSocket::Instance()->SendMessage(WsKey::kAccountNameUpdate, message);
 }
 

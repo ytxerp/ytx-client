@@ -396,18 +396,16 @@ QJsonObject TagDelete(Section section, QUuid tag_id, int version)
     return message;
 }
 
-QJsonObject AccountName(CString& email, CString& name)
+QJsonObject AccountName(CString& name)
 {
     QJsonObject message {};
-    message.insert(kEmail, email);
     message.insert(kName, name);
     return message;
 }
 
-QJsonObject AccountUsername(CString& email, CString& username)
+QJsonObject AccountUsername(CString& username)
 {
     QJsonObject message {};
-    message.insert(kEmail, email);
     message.insert(kUsername, username);
     return message;
 }

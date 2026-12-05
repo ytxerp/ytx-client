@@ -2,6 +2,7 @@
 #include "dialog/userprofiledialog.h"
 #include "enum/authenum.h"
 #include "global/logininfo.h"
+#include "global/userprofile.h"
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "utils/mainwindowutils.h"
@@ -21,7 +22,13 @@ void MainWindow::on_actionProfile_triggered()
     dialog->show();
 }
 
-void MainWindow::RAccountName(const QString& name) { ui->actionName->setText(tr("Name", "Person") + ": " + name); }
+void MainWindow::RAccountName(const QString& name)
+{
+    ui->actionName->setText(name);
+
+    UserProfile& profile { UserProfile::Instance() };
+    profile.SetName(name);
+}
 
 void MainWindow::RAccountUsername(const QJsonObject& obj)
 {
@@ -31,8 +38,12 @@ void MainWindow::RAccountUsername(const QJsonObject& obj)
     QString message {};
 
     switch (code) {
-    case AccountUsernameOutcome::kSuccess:
+    case AccountUsernameOutcome::kSuccess: {
+        const auto username { obj[kUsername].toString() };
+        UserProfile& profile { UserProfile::Instance() };
+        profile.SetUsername(username);
         return;
+    }
 
     case AccountUsernameOutcome::kInvalidFormat:
         title = tr("Invalid Input");

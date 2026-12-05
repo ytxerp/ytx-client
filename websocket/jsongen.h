@@ -81,8 +81,8 @@ QJsonObject EntryTagSearch(Section section, QUuid widget_id, const QSet<QString>
 QJsonObject NodeNameSearch(Section section, QUuid widget_id, CString& keyword);
 QJsonObject NodeTagSearch(Section section, QUuid widget_id, const QSet<QString>& tags);
 
-QJsonObject AccountName(CString& email, CString& name);
-QJsonObject AccountUsername(CString& email, CString& username);
+QJsonObject AccountName(CString& name);
+QJsonObject AccountUsername(CString& username);
 
 QJsonObject InventoryHeat(Section section, QUuid widget_id, const utils::DateTimeRange& range, int moc, int mpc, int mam);
 QJsonObject PartnerHead(Section section, QUuid widget_id, const utils::DateTimeRange& range, int moc, int mid, int mam);
