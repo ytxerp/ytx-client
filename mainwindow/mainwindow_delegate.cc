@@ -726,7 +726,7 @@ void MainWindow::DelegateAuditFilterView(QTableView* view) const
 {
     auto* text { new FilterLineEditDelegate(view) };
     view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kTargetId), text);
-    view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kUsername), text);
+    view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kUserId), text);
     view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kLhsNodeName), text);
     view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kRhsNodeName), text);
     view->setItemDelegateForColumn(std::to_underlying(audit::RowField::kCreatedTime), text);

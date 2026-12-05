@@ -49,7 +49,8 @@ constexpr int kRawJsonRole = Qt::UserRole + 1;
 
 enum class RowField {
     kTargetId,
-    kUsername,
+    kUserId,
+    kName,
     kLhsNodeName,
     kRhsNodeName,
     kCreatedTime,
@@ -63,7 +64,7 @@ enum class RowField {
 
 struct Row {
     QString target_id {};
-    QString username {};
+    QString user_id {};
     QString name {};
     QString lhs_node_name {};
     QString rhs_node_name {};

@@ -46,21 +46,14 @@ QVariant Model::data(const QModelIndex& index, int role) const
             return row->after;
     }
 
-    if (role == Qt::ToolTipRole) {
-        if (column == RowField::kUsername && !row->name.isEmpty())
-            return row->name;
-
-        return QVariant();
-    }
-
     if (role != Qt::DisplayRole)
         return QVariant();
 
     switch (column) {
     case RowField::kTargetId:
         return row->target_id;
-    case RowField::kUsername:
-        return row->username;
+    case RowField::kUserId:
+        return row->user_id;
     case RowField::kCreatedTime:
         return row->created_time;
     case RowField::kTargetCode:
@@ -79,6 +72,8 @@ QVariant Model::data(const QModelIndex& index, int role) const
         return row->rhs_node_name;
     case RowField::kTargetField:
         return row->target_field;
+    case RowField::kName:
+        return row->name;
     }
 }
 

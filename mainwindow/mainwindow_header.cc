@@ -38,6 +38,7 @@ void MainWindow::InitHeader()
     header_info_.audit = {
         tr("ID"),
         tr("User"),
+        tr("Name"),
         tr("LHS Node"),
         tr("RHS Node"),
         tr("Issued Time"),
