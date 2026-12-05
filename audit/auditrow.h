@@ -89,12 +89,15 @@ struct Row {
 };
 
 enum class TargetType {
-    kNode = 0,
-    kEntry = 1,
-    kSettlement = 2,
+    kNone = 0,
+    kNode = 10,
+    kEntry = 20,
+    kSettlement = 30,
 };
 
 enum class TargetOperation {
+    kNone = 0,
+
     // Data: 100–199
     kInsert = 100,
     kUpdate = 101,

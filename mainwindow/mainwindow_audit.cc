@@ -62,12 +62,14 @@ void MainWindow::InitAuditInfo()
     };
 
     audit_info_.target_type_map = {
+        { std::to_underlying(TargetType::kNone), "-" },
         { std::to_underlying(TargetType::kNode), tr("Node") },
         { std::to_underlying(TargetType::kEntry), tr("Entry") },
         { std::to_underlying(TargetType::kSettlement), tr("Settlement") },
     };
 
     audit_info_.target_operation_map = {
+        { std::to_underlying(TargetOperation::kNone), "-" },
         { std::to_underlying(TargetOperation::kInsert), tr("Insert") },
         { std::to_underlying(TargetOperation::kUpdate), tr("Update") },
         { std::to_underlying(TargetOperation::kDelete), tr("Delete") },
