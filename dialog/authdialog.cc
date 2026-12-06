@@ -43,44 +43,32 @@ void AuthDialog::RDenyLogin(int code)
 {
     QString message {};
     QString title { tr("Login Failed") };
+    QMessageBox::Icon icon { QMessageBox::Critical };
 
     switch (LoginOutcome(code)) {
-    case LoginOutcome::EmptyEmail:
-        message = tr("Please enter your email.");
+    case LoginOutcome::kInvalidCredentials:
+        message = tr("Incorrect email or password.");
         break;
-    case LoginOutcome::EmptyPassword:
-        message = tr("Please enter your password.");
-        break;
-    case LoginOutcome::EmailNotFound:
-        message = tr("No account found for this email.");
-        break;
-    case LoginOutcome::PasswordIncorrect:
-        message = tr("Incorrect password. Please try again.");
-        break;
-    case LoginOutcome::WorkspaceNotFound:
+    case LoginOutcome::kWorkspaceNotFound:
         message = tr("Workspace not found. Please check the name and try again.");
         break;
-    case LoginOutcome::WorkspaceExpired:
+    case LoginOutcome::kWorkspaceExpired:
         message = tr("This workspace's subscription has expired.");
         break;
-    case LoginOutcome::WorkspaceAccessPending:
+    case LoginOutcome::kWorkspaceAccessPending:
         title = tr("Access Pending");
+        icon = QMessageBox::Information;
         message = tr("Your request to join workspace %1 is awaiting approval.").arg(LoginInfo::Instance().Workspace());
         break;
-    case LoginOutcome::AlreadyLoggedIn:
-        message = tr("You're already logged in.");
-        break;
-    case LoginOutcome::ServerError:
-        message = tr("Something went wrong on our end. Please try again later.");
-        break;
-    case LoginOutcome::Success:
+    case LoginOutcome::kSuccess:
         return;
-    default:
-        message = tr("Unable to sign in. Please contact support for help.");
-        break;
     }
 
-    utils::ShowMessage(QMessageBox::Critical, title, message, time_const::kAutoCloseMs);
+    if (message.isEmpty()) {
+        message = tr("Login failed. Please try again later.");
+    }
+
+    utils::ShowMessage(icon, title, message, time_const::kAutoCloseMs);
 }
 
 void AuthDialog::RRegisterResult(bool result, int code)
