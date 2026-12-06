@@ -23,6 +23,8 @@
 #include <QLineEdit>
 #include <QSettings>
 
+#include "enum/authenum.h"
+
 namespace Ui {
 class AuthDialog;
 }
@@ -35,10 +37,10 @@ public:
     ~AuthDialog() override;
 
 public slots:
-    void RRegisterResult(bool result, int code);
+    void RRegisterResult(RegisterOutcome code);
 
-    void RAllowLogin();
-    void RDenyLogin(int code);
+    void RLoginAllow();
+    void RLoginDeny(LoginOutcome code);
 
 private slots:
     void on_pushButtonLogin_clicked();

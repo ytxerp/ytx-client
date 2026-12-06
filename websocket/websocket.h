@@ -27,6 +27,7 @@
 #include "component/constantint.h"
 #include "component/constantwebsocket.h"
 #include "entryhub/entryhub.h"
+#include "enum/authenum.h"
 #include "tree/model/treemodel.h"
 
 class WebSocket final : public QObject {
@@ -54,10 +55,10 @@ signals:
     void SRemoteHostClosed();
 
     void SLoginAllow(const QString& name, const QString& expire_date);
-    void SLoginDeny(int code);
+    void SLoginDeny(LoginOutcome code);
     void STreeSyncFinish();
 
-    void SRegisterResult(bool result, int code);
+    void SRegisterResult(RegisterOutcome code);
     void SMergeResult(bool result);
 
     void SSharedConfig(const QJsonArray& arr);

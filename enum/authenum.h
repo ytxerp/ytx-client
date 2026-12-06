@@ -20,13 +20,9 @@
 #pragma once
 
 enum class RegisterOutcome {
-    Success = 0,
-    EmptyEmail = 1,
-    EmptyPassword = 2,
-    InvalidEmail = 3,
-    EmailAlreadyExists = 4,
-    ServerError = 5,
-    UsernameGenerationFailed = 6,
+    kSuccess = 0,
+    kEmailAlreadyExists = 1,
+    kServerError = 2,
 };
 
 enum class LoginOutcome {
@@ -35,6 +31,7 @@ enum class LoginOutcome {
     kWorkspaceNotFound = 2,
     kWorkspaceExpired = 3,
     kWorkspaceAccessPending = 4,
+    kServerError = 5,
 };
 
 enum class AccountUsernameOutcome {

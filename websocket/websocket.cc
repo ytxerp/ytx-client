@@ -376,13 +376,11 @@ void WebSocket::RBinaryMessageReceived(const QByteArray& data)
 
 void WebSocket::OnLoginOutcome(const QJsonObject& obj)
 {
-    Q_ASSERT(obj.contains(kResult));
     Q_ASSERT(obj.contains(kCode));
 
-    const bool result { obj[kResult].toBool() };
-    const int code { obj[kCode].toInt() };
+    const LoginOutcome code { obj[kCode].toInt() };
 
-    if (result) {
+    if (code == LoginOutcome::kSuccess) {
         session_id_ = QUuid(obj[kSessionId].toString());
 
         const auto expire_time { QDateTime::fromString(obj[kExpireTime].toString(), Qt::ISODate) };
@@ -409,9 +407,11 @@ void WebSocket::OnLoginOutcome(const QJsonObject& obj)
         profile.SetSectionPermissions(permissions);
 
         emit SLoginAllow(name, expire_date);
-    } else {
-        emit SLoginDeny(code);
+
+        return;
     }
+
+    emit SLoginDeny(code);
 }
 
 void WebSocket::DenyOperation() { emit SOperationDeny(); }
@@ -449,12 +449,10 @@ void WebSocket::OnPermissionDenyNode(const QJsonObject& obj)
 
 void WebSocket::OnRegisterOutcome(const QJsonObject& obj)
 {
-    Q_ASSERT(obj.contains(kResult));
     Q_ASSERT(obj.contains(kCode));
 
-    const bool result { obj[kResult].toBool() };
-    const int code { obj[kCode].toInt() };
-    emit SRegisterResult(result, code);
+    const RegisterOutcome code { obj[kCode].toInt() };
+    emit SRegisterResult(code);
 }
 
 void WebSocket::InsertNode(const QJsonObject& obj)

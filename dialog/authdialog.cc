@@ -3,7 +3,6 @@
 #include "about.h"
 #include "component/constantwebsocket.h"
 #include "component/signalblocker.h"
-#include "enum/authenum.h"
 #include "global/logininfo.h"
 #include "ui_authdialog.h"
 #include "utils/mainwindowutils.h"
@@ -33,19 +32,19 @@ AuthDialog::AuthDialog(const QSharedPointer<QSettings>& local_settings, QWidget*
 
 AuthDialog::~AuthDialog() { delete ui; }
 
-void AuthDialog::RAllowLogin()
+void AuthDialog::RLoginAllow()
 {
-    qInfo() << "[Auth]" << "Login succeeded";
+    qDebug() << "[Auth]" << "Login succeeded";
     close();
 }
 
-void AuthDialog::RDenyLogin(int code)
+void AuthDialog::RLoginDeny(LoginOutcome code)
 {
     QString message {};
     QString title { tr("Login Failed") };
     QMessageBox::Icon icon { QMessageBox::Critical };
 
-    switch (LoginOutcome(code)) {
+    switch (code) {
     case LoginOutcome::kInvalidCredentials:
         message = tr("Incorrect email or password.");
         break;
@@ -62,59 +61,38 @@ void AuthDialog::RDenyLogin(int code)
         break;
     case LoginOutcome::kSuccess:
         return;
-    }
-
-    if (message.isEmpty()) {
-        message = tr("Login failed. Please try again later.");
+    case LoginOutcome::kServerError:
+        message = tr("Server error. Please try again later.");
+        break;
     }
 
     utils::ShowMessage(icon, title, message, time_const::kAutoCloseMs);
 }
 
-void AuthDialog::RRegisterResult(bool result, int code)
+void AuthDialog::RRegisterResult(RegisterOutcome code)
 {
-    if (result) {
+    QString message {};
+    QString title { tr("Registration Failed") };
+    QMessageBox::Icon icon { QMessageBox::Critical };
+
+    switch (code) {
+    case RegisterOutcome::kEmailAlreadyExists:
+        message = tr("This email is already registered. Try signing in instead.");
+        break;
+    case RegisterOutcome::kServerError:
+        message = tr("Server error. Please try again later.");
+        break;
+    case RegisterOutcome::kSuccess:
         SyncLoginInfo();
         LoginInfo::Instance().WriteConfig(local_settings_);
         RLoginDialog();
-        qInfo() << "[Auth] Registration successful"
-                << "| email:" << ui->lineEditEmail->text().trimmed();
-        utils::ShowMessage(
-            QMessageBox::Information, tr("Registration Successful"), tr("Your account has been created. Welcome aboard!"), time_const::kAutoCloseMs);
-        return;
-    }
-
-    QString message {};
-    switch (RegisterOutcome(code)) {
-    case RegisterOutcome::EmptyEmail:
-        message = tr("Please enter your email.");
-        break;
-    case RegisterOutcome::EmptyPassword:
-        message = tr("Please enter your password.");
-        break;
-    case RegisterOutcome::InvalidEmail:
-        message = tr("Please enter a valid email address.");
-        break;
-    case RegisterOutcome::EmailAlreadyExists:
-        message = tr("This email is already registered. Try signing in instead.");
-        break;
-    case RegisterOutcome::ServerError:
-        message = tr("Something went wrong on our end. Please try again later.");
-        break;
-    case RegisterOutcome::Success:
-        return;
-    case RegisterOutcome::UsernameGenerationFailed:
-        message = tr("Failed to generate a username. Please try again.");
-        break;
-    default:
-        message = tr("Unable to register. Please contact support for help.");
+        title = tr("Registration Successful");
+        message = tr("Your account has been created. Welcome aboard!");
+        icon = QMessageBox::Information;
         break;
     }
 
-    qWarning() << "[Auth] Registration failed"
-               << "| email:" << ui->lineEditEmail->text().trimmed() << "| reason:" << message;
-
-    utils::ShowMessage(QMessageBox::Critical, tr("Registration Failed"), message, time_const::kAutoCloseMs);
+    utils::ShowMessage(icon, title, message, time_const::kAutoCloseMs);
 }
 
 void AuthDialog::on_pushButtonLogin_clicked()
@@ -211,8 +189,8 @@ void AuthDialog::RLoginDialog()
 
 void AuthDialog::InitConnect()
 {
-    connect(WebSocket::Instance(), &WebSocket::SLoginAllow, this, &AuthDialog::RAllowLogin);
-    connect(WebSocket::Instance(), &WebSocket::SLoginDeny, this, &AuthDialog::RDenyLogin);
+    connect(WebSocket::Instance(), &WebSocket::SLoginAllow, this, &AuthDialog::RLoginAllow);
+    connect(WebSocket::Instance(), &WebSocket::SLoginDeny, this, &AuthDialog::RLoginDeny);
     connect(WebSocket::Instance(), &WebSocket::SRegisterResult, this, &AuthDialog::RRegisterResult);
 
     connect(ui->labelSignUp, &QLabel::linkActivated, this, &AuthDialog::RRegisterDialog);
