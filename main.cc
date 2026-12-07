@@ -70,17 +70,14 @@ int main(int argc, char* argv[])
     palette.setColor(QPalette::Link, QColor(43, 179, 235));
     qApp->setPalette(palette);
 
-    // Create the main window of the application
-    MainWindow mainwindow {};
+    int result {};
 
-    // Show the main window
-    mainwindow.show();
+    {
+        MainWindow mainwindow {};
+        mainwindow.show();
+        result = application.exec();
+    }
 
-    // Start the Qt event loop
-    const int result { application.exec() };
-
-    // Cleanup: unregister resource file
     QResource::unregisterResource(resource_file);
-
     return result;
 }
