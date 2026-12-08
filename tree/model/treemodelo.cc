@@ -181,12 +181,11 @@ void TreeModelO::InitAncestorTotal(Node* node, const node::Delta& delta) const
     }
 }
 
-void TreeModelO::InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& /*leaf_path*/, QHash<QUuid, QString>& branch_path)
+void TreeModelO::InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& /*leaf_path*/, QHash<QUuid, QString>& /*branch_path*/)
 {
     for (auto* node : node_hash) {
         switch (node->kind) {
         case NodeKind::kBranch:
-            branch_path.insert(node->id, path::Build(node, separator_));
             break;
         case NodeKind::kLeaf: {
             auto* d_node { DerivedPtr<NodeO>(node) };
@@ -462,7 +461,6 @@ void TreeModelO::SyncTree(const QJsonObject& data)
     ClearTree();
 
     node_hash_ = std::move(new_hash);
-    branch_path_ = std::move(new_branch_path);
 
     path::AttachRootNodes(node_hash_, root_);
     node::SortSubtree(root_, [](const Node* lhs, const Node* rhs) { return utils::CompareString(lhs->name, rhs->name, Qt::AscendingOrder); });
