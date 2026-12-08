@@ -44,8 +44,7 @@
 #include "table/widget/tablewidgeto.h"
 #include "table/widget/tablewidgetr.h"
 #include "tree/model/treemodel.h"
-#include "tree/widget/treewidgeto.h"
-#include "tree/widget/treewidgetr.h"
+#include "tree/widget/treewidgetor.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -401,8 +400,7 @@ private:
     void UpdateMultiTabs(const QSet<QUuid>& nodes);
 
     inline bool IsTreeWidget(const QWidget* widget) { return widget && widget->inherits(kTreeWidget); }
-    inline bool IsTreeWidgetO(const QWidget* widget) { return widget && widget->inherits(kTreeWidgetO); }
-    inline bool IsTreeWidgetR(const QWidget* widget) { return widget && widget->inherits(kTreeWidgetR); }
+    inline bool IsTreeWidgetOR(const QWidget* widget) { return widget && widget->inherits(kTreeWidgetOR); }
 
     inline bool IsTableWidget(const QWidget* widget) { return widget && widget->inherits(kTableWidget); }
     inline bool IsTableWidgetO(const QWidget* widget) { return widget && widget->inherits(kTableWidgetO); }

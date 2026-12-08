@@ -290,11 +290,8 @@ set(HEADERS
     tree/model/treemodelt.h
     tree/node.h
     tree/widget/treewidget.h
-    tree/widget/treewidgetf.h
-    tree/widget/treewidgetit.h
-    tree/widget/treewidgeto.h
-    tree/widget/treewidgetp.h
-    tree/widget/treewidgetr.h
+    tree/widget/treewidgetfipt.h
+    tree/widget/treewidgetor.h
     utils/daterange.h
     utils/delta.h
     utils/entryutils.h
@@ -508,11 +505,8 @@ set(SOURCES
     tree/model/treemodelr.cc
     tree/model/treemodelt.cc
     tree/node.cc
-    tree/widget/treewidgetf.cc
-    tree/widget/treewidgetit.cc
-    tree/widget/treewidgeto.cc
-    tree/widget/treewidgetp.cc
-    tree/widget/treewidgetr.cc
+    tree/widget/treewidgetfipt.cc
+    tree/widget/treewidgetor.cc
     utils/mainwindowutils.cc
     utils/nodeutils.cc
     utils/pathutils.cc
@@ -563,11 +557,8 @@ set(UIS
     table/widget/tablewidgeto.ui
     table/widget/tablewidgetr.ui
     tag/tagdialog.ui
-    tree/widget/treewidgetf.ui
-    tree/widget/treewidgetit.ui
-    tree/widget/treewidgeto.ui
-    tree/widget/treewidgetp.ui
-    tree/widget/treewidgetr.ui
+    tree/widget/treewidgetfipt.ui
+    tree/widget/treewidgetor.ui
     workspace/workspacedialog.ui
 )
 

@@ -24,15 +24,15 @@
 #include "utils/daterange.h"
 
 namespace Ui {
-class TreeWidgetR;
+class TreeWidgetOR;
 }
 
-class TreeWidgetR final : public TreeWidget {
+class TreeWidgetOR final : public TreeWidget {
     Q_OBJECT
 
 public:
-    explicit TreeWidgetR(Section section, TreeModel* model, QWidget* parent = nullptr);
-    ~TreeWidgetR() override;
+    explicit TreeWidgetOR(Section section, TreeModel* model, QWidget* parent = nullptr);
+    ~TreeWidgetOR() override;
 
     QTreeView* View() const override;
     void Reset() override;
@@ -53,7 +53,7 @@ private:
     }
 
 private:
-    Ui::TreeWidgetR* ui;
+    Ui::TreeWidgetOR* ui;
     Section section_ {};
     TreeModel* model_ {};
 
@@ -61,4 +61,4 @@ private:
     QTimer* cooldown_timer_ { nullptr };
 };
 
-inline const char* kTreeWidgetR = "TreeWidgetR";
+inline const char* kTreeWidgetOR = "TreeWidgetOR";

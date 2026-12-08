@@ -103,7 +103,7 @@ void MainWindow::tabWidget_currentChanged()
     const Section section { sc_->section };
 
     const bool is_tree { IsTreeWidget(widget) };
-    const bool is_tree_or { IsTreeWidgetO(widget) || IsTreeWidgetR(widget) };
+    const bool is_tree_or { IsTreeWidgetOR(widget) };
 
     const bool is_table { IsTableWidget(widget) };
     const bool is_table_or { IsTableWidgetO(widget) || IsTableWidgetR(widget) };

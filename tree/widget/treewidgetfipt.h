@@ -23,18 +23,18 @@
 #include "treewidget.h"
 
 namespace Ui {
-class TreeWidgetIT;
+class TreeWidgetFIPT;
 }
 
-class TreeWidgetIT final : public TreeWidget {
+class TreeWidgetFIPT final : public TreeWidget {
     Q_OBJECT
 
 public:
-    TreeWidgetIT(TreeModel* model, QWidget* parent = nullptr);
-    ~TreeWidgetIT() override;
+    TreeWidgetFIPT(TreeModel* model, QWidget* parent = nullptr);
+    ~TreeWidgetFIPT() override;
 
     QTreeView* View() const override;
 
 private:
-    Ui::TreeWidgetIT* ui;
+    Ui::TreeWidgetFIPT* ui;
 };

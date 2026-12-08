@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>TreeWidgetR</class>
- <widget class="QWidget" name="TreeWidgetR">
+ <class>TreeWidgetOR</class>
+ <widget class="QWidget" name="TreeWidgetOR">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -106,14 +106,14 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>DateEdit</class>
-   <extends>QDateEdit</extends>
-   <header location="global">widget/dateedit.h</header>
-  </customwidget>
-  <customwidget>
    <class>TreeView</class>
    <extends>QTreeView</extends>
    <header location="global">widget/treeview.h</header>
+  </customwidget>
+  <customwidget>
+   <class>DateEdit</class>
+   <extends>QDateEdit</extends>
+   <header location="global">widget/dateedit.h</header>
   </customwidget>
  </customwidgets>
  <tabstops>

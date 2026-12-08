@@ -19,9 +19,7 @@
 
 #pragma once
 
-#include <QDoubleSpinBox>
 #include <QTreeView>
-#include <QUuid>
 #include <QWidget>
 
 class TreeWidget : public QWidget {

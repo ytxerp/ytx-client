@@ -15,11 +15,8 @@
 #include "tree/model/treemodelp.h"
 #include "tree/model/treemodelr.h"
 #include "tree/model/treemodelt.h"
-#include "tree/widget/treewidgetf.h"
-#include "tree/widget/treewidgetit.h"
-#include "tree/widget/treewidgeto.h"
-#include "tree/widget/treewidgetp.h"
-#include "tree/widget/treewidgetr.h"
+#include "tree/widget/treewidgetfipt.h"
+#include "tree/widget/treewidgetor.h"
 #include "ui_mainwindow.h"
 #include "websocket/websocket.h"
 
@@ -248,7 +245,7 @@ void MainWindow::InitContextFinance()
     WebSocket::Instance()->RegisterTreeModel(Section::kFinance, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kFinance, entry_hub);
 
-    tree_widget = new TreeWidgetF(tree_model, this);
+    tree_widget = new TreeWidgetFIPT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_f_.tab_widget = ui->tabWidgetF;
@@ -287,7 +284,7 @@ void MainWindow::InitContextInventory()
 
     MasterDataRegistry::Instance().RegisterTreeModel(Section::kInventory, tree_model);
 
-    tree_widget = new TreeWidgetIT(tree_model, this);
+    tree_widget = new TreeWidgetFIPT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_i_.tab_widget = ui->tabWidgetI;
@@ -325,7 +322,7 @@ void MainWindow::InitContextTask()
     WebSocket::Instance()->RegisterTreeModel(Section::kTask, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kTask, entry_hub);
 
-    tree_widget = new TreeWidgetIT(tree_model, this);
+    tree_widget = new TreeWidgetFIPT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_t_.tab_widget = ui->tabWidgetT;
@@ -362,7 +359,7 @@ void MainWindow::InitContextPartner()
 
     MasterDataRegistry::Instance().RegisterTreeModel(Section::kPartner, tree_model);
 
-    tree_widget = new TreeWidgetP(tree_model, this);
+    tree_widget = new TreeWidgetFIPT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_p_.tab_widget = ui->tabWidgetP;
@@ -401,7 +398,7 @@ void MainWindow::InitContextSale()
     WebSocket::Instance()->RegisterTreeModel(Section::kSale, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kSale, entry_hub);
 
-    tree_widget = new TreeWidgetO(Section::kSale, tree_model, this);
+    tree_widget = new TreeWidgetOR(Section::kSale, tree_model, this);
     tree_view = tree_widget->View();
 
     sc_sale_.tab_widget = ui->tabWidgetSale;
@@ -440,7 +437,7 @@ void MainWindow::InitContextPurchase()
     WebSocket::Instance()->RegisterTreeModel(Section::kPurchase, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kPurchase, entry_hub);
 
-    tree_widget = new TreeWidgetO(Section::kPurchase, tree_model, this);
+    tree_widget = new TreeWidgetOR(Section::kPurchase, tree_model, this);
     tree_view = tree_widget->View();
 
     sc_purchase_.tab_widget = ui->tabWidgetPurchase;
@@ -471,7 +468,7 @@ void MainWindow::InitContextReimbursement()
     WebSocket::Instance()->RegisterTreeModel(Section::kReimbursement, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kReimbursement, entry_hub);
 
-    tree_widget = new TreeWidgetR(Section::kReimbursement, tree_model, this);
+    tree_widget = new TreeWidgetOR(Section::kReimbursement, tree_model, this);
     tree_view = tree_widget->View();
 
     sc_r_.tab_widget = ui->tabWidgetR;
