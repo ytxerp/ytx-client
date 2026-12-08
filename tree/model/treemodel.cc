@@ -777,30 +777,7 @@ void TreeModel::AckNode(QUuid node_id) const
     WebSocket::Instance()->SendMessage(WsKey::kNodeFetch, message);
 }
 
-void TreeModel::InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& leaf_path, QHash<QUuid, QString>& branch_path)
-{
-    for (auto* node : node_hash) {
-        const QString path { path::Build(node, separator_) };
 
-        switch (node->kind) {
-        case NodeKind::kBranch:
-            branch_path.insert(node->id, path);
-            break;
-
-        case NodeKind::kLeaf:
-            if (node->status == NodeStatus::kActive)
-                leaf_path.insert(node->id, path);
-
-            const node::Delta delta {
-                .initial = node->initial_total,
-                .final = node->final_total,
-            };
-
-            InitAncestorTotal(node, delta);
-            break;
-        }
-    }
-}
 
 Node* TreeModel::GetNodeByIndex(const QModelIndex& index) const
 {
@@ -1029,10 +1006,54 @@ void TreeModel::BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node
     const auto paths { path::Parse(path_array) };
     path::BuildHierarchy(node_hash, paths);
 
-    InitTreeData(node_hash, leaf_path, branch_path);
+    for (auto* node : std::as_const(node_hash)) {
+        const QString path { path::Build(node, separator_) };
+
+        switch (node->kind) {
+        case NodeKind::kBranch:
+            branch_path.insert(node->id, path);
+            break;
+
+        case NodeKind::kLeaf:
+            if (node->status == NodeStatus::kActive)
+                leaf_path.insert(node->id, path);
+
+            const node::Delta delta {
+                .initial = node->initial_total,
+                .final = node->final_total,
+            };
+
+            InitAncestorTotal(node, delta);
+            break;
+        }
+    }
 
     qDebug() << kSectionString.value(section_) << "nodes:" << node_hash.size() << "," << "leaf paths:" << leaf_path.size() << ","
              << "branch paths:" << branch_path.size();
+}
+
+void TreeModel::BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash)
+{
+    const QJsonArray node_array = data.value(kNodeArray).toArray();
+    const QJsonArray path_array = data.value(kPathArray).toArray();
+
+    node_hash.reserve(node_array.size());
+
+    for (const auto& value : node_array) {
+        Q_ASSERT(value.isObject());
+
+        auto* node { NodePool::Instance().Allocate(section_) };
+        node->ReadJson(value.toObject());
+
+        node_hash.insert(node->id, node);
+    }
+
+    const auto paths { path::Parse(path_array) };
+    path::BuildHierarchy(node_hash, paths);
+
+    InitTreeData(node_hash);
+
+    qDebug() << kSectionString.value(section_) << "nodes:" << node_hash.size();
 }
 
 // Initialize the root node.

@@ -171,14 +171,16 @@ protected:
 
     void RequestDirectionRule(Node* node, bool value);
     void RequestStatus(Node* node, int value);
+
     void BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& leaf_path, QHash<QUuid, QString>& branch_path);
+    void BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash);
 
     virtual void ClearTree();
     virtual void RegisterNode(Node* node);
     virtual void UnregisterNode(Node* node, Node* parent_node);
     virtual void UpdateSubtreePath(const Node* node);
 
-    virtual void InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& leaf_path, QHash<QUuid, QString>& branch_path);
+    virtual void InitTreeData(const QHash<QUuid, Node*>& node_hash) { Q_UNUSED(node_hash) }
 
     virtual QSet<QUuid> UpdateAncestorTotal(Node* node, const node::Delta& delta) const;
     virtual void InitAncestorTotal(Node* node, const node::Delta& delta) const;

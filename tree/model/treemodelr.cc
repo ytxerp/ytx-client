@@ -214,10 +214,8 @@ bool TreeModelR::moveRows(const QModelIndex& sourceParent, int sourceRow, int co
 void TreeModelR::SyncTree(const QJsonObject& data)
 {
     QHash<QUuid, Node*> new_hash {};
-    QHash<QUuid, QString> new_leaf_path {};
-    QHash<QUuid, QString> new_branch_path {};
 
-    BuildTreeData(data, new_hash, new_leaf_path, new_branch_path);
+    BuildTreeData(data, new_hash);
 
     beginResetModel();
 
@@ -309,7 +307,7 @@ void TreeModelR::UnregisterNode(Node* node, Node* parent_node)
     }
 }
 
-void TreeModelR::InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& /*leaf_path*/, QHash<QUuid, QString>& /*branch_path*/)
+void TreeModelR::InitTreeData(const QHash<QUuid, Node*>& node_hash)
 {
     for (auto* node : node_hash) {
         switch (node->kind) {

@@ -181,7 +181,7 @@ void TreeModelO::InitAncestorTotal(Node* node, const node::Delta& delta) const
     }
 }
 
-void TreeModelO::InitTreeData(const QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& /*leaf_path*/, QHash<QUuid, QString>& /*branch_path*/)
+void TreeModelO::InitTreeData(const QHash<QUuid, Node*>& node_hash)
 {
     for (auto* node : node_hash) {
         switch (node->kind) {
@@ -451,10 +451,8 @@ bool TreeModelO::moveRows(const QModelIndex& sourceParent, int sourceRow, int co
 void TreeModelO::SyncTree(const QJsonObject& data)
 {
     QHash<QUuid, Node*> new_hash {};
-    QHash<QUuid, QString> new_leaf_path {};
-    QHash<QUuid, QString> new_branch_path {};
 
-    BuildTreeData(data, new_hash, new_leaf_path, new_branch_path);
+    BuildTreeData(data, new_hash);
 
     beginResetModel();
 
