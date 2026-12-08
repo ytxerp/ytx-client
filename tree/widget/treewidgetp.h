@@ -19,7 +19,6 @@
 
 #pragma once
 
-#include "component/config.h"
 #include "tree/model/treemodel.h"
 #include "treewidget.h"
 
@@ -30,27 +29,12 @@ class TreeWidgetP;
 class TreeWidgetP final : public TreeWidget {
     Q_OBJECT
 
-public slots:
-    void RSyncValue() override;
-    void RInitStatus() override;
-
 public:
-    explicit TreeWidgetP(TreeModel* model, CSectionConfig& config, QWidget* parent = nullptr);
+    explicit TreeWidgetP(TreeModel* model, QWidget* parent = nullptr);
     ~TreeWidgetP() override;
 
     QTreeView* View() const override;
-    void Reset() override;
-
-private:
-    void InitStaticStatus() override;
-    void InitDynamicStatus() override;
-
-    void SyncDynamicValue(QUuid lhs_node_id, QUuid rhs_node_id) override;
-    void SyncStaticValue(QUuid node_id) override;
 
 private:
     Ui::TreeWidgetP* ui;
-    TreeModel* model_ {};
-
-    CSectionConfig& config_ {};
 };

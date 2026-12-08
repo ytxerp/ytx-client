@@ -27,10 +27,6 @@
 class TreeWidget : public QWidget {
     Q_OBJECT
 
-public slots:
-    virtual void RSyncValue() { };
-    virtual void RInitStatus() { };
-
 public:
     ~TreeWidget() override { };
 
@@ -41,36 +37,6 @@ protected:
     TreeWidget(QWidget* parent = nullptr)
         : QWidget { parent }
     {
-    }
-
-    virtual void InitStaticStatus() { }
-    virtual void InitDynamicStatus() { }
-    virtual void SyncDynamicValue(QUuid lhs_node_id, QUuid rhs_node_id)
-    {
-        Q_UNUSED(lhs_node_id)
-        Q_UNUSED(rhs_node_id)
-    }
-    virtual void SyncStaticValue(QUuid node_id) { Q_UNUSED(node_id) }
-
-    inline double Operate(double lhs, double rhs, const QString& operation)
-    {
-        switch (operation.at(0).toLatin1()) {
-        case '+':
-            return lhs + rhs;
-        case '-':
-            return lhs - rhs;
-        default:
-            return 0.0;
-        }
-    }
-
-    inline void InitDoubleSpinBox(QDoubleSpinBox* box) const
-    {
-        Q_ASSERT(box);
-
-        box->setRange(std::numeric_limits<double>::lowest(), std::numeric_limits<double>::max());
-        box->setSpecialValueText(QStringLiteral("--"));
-        box->setValue(std::numeric_limits<double>::lowest());
     }
 };
 

@@ -51,10 +51,6 @@ signals:
     void SUpdateName(QUuid node_id, const QString& name, bool branch);
     void SFreeWidget(Section section, QUuid node_id);
 
-    // send to NodeWidget
-    void SSyncValue();
-    void SInitStatus();
-
 public:
     // Qt's
     QModelIndex parent(const QModelIndex& index) const override;

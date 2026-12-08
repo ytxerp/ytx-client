@@ -529,9 +529,7 @@ void MainWindow::on_actionPreferences_triggered()
 {
     qInfo() << Q_FUNC_INFO;
 
-    auto model { sc_->tree_model };
-
-    auto* dialog { new Preferences(sc_, model, app_config_, nullptr) };
+    auto* dialog { new Preferences(sc_, app_config_, nullptr) };
 
     utils::ManageDialog(widget_hash_, dialog);
     dialog->setModal(true);

@@ -12,13 +12,12 @@
 #include "component/signalblocker.h"
 #include "ui_preferences.h"
 
-Preferences::Preferences(SectionContext* sc, CTreeModel* model, CAppConfig& app, QWidget* parent)
+Preferences::Preferences(SectionContext* sc, CAppConfig& app, QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::Preferences)
     , app_ { app }
     , section_ { sc->section_config }
     , shared_ { sc->shared_config }
-    , model_ { model }
 {
     ui->setupUi(this);
     SignalBlocker blocker(this);
@@ -47,14 +46,6 @@ void Preferences::InitDialog(UnitModel* unit_model, Section section)
     InitCombo(ui->comboTheme, theme_list_);
 
     ui->comboDefaultUnit->setModel(unit_model);
-
-    is_enable_status_ = { IsManagementSection(section) };
-    ui->lineStatic->setEnabled(is_enable_status_);
-    ui->comboStatic->setEnabled(is_enable_status_);
-    ui->lineDynamic->setEnabled(is_enable_status_);
-    ui->comboDynamicLhs->setEnabled(is_enable_status_);
-    ui->comboDynamicRhs->setEnabled(is_enable_status_);
-    ui->comboOperation->setEnabled(is_enable_status_);
 
     if (section == Section::kPartner) {
         ui->spinQuantityDecimal->setHidden(true);
@@ -91,30 +82,9 @@ void Preferences::InitData()
     InitComboData(ui->comboDefaultUnit, shared_.default_unit);
     ui->pBtnDocumentDir->setText(shared_.document_dir);
 
-    if (is_enable_status_) {
-        path_model_ = model_->PathModel(this);
-        path_model_->AppendItem(QUuid(), QString());
-
-        ui->comboStatic->setModel(path_model_);
-        ui->comboDynamicLhs->setModel(path_model_);
-        ui->comboDynamicRhs->setModel(path_model_);
-
-        InitCombo(ui->comboOperation, operation_list_);
-
-        ui->lineStatic->setText(section_.static_label);
-        InitComboData(ui->comboStatic, section_.static_node);
-        ui->lineDynamic->setText(section_.dynamic_label);
-        InitComboData(ui->comboDynamicLhs, section_.dynamic_node_lhs);
-        InitComboData(ui->comboOperation, section_.operation);
-        InitComboData(ui->comboDynamicRhs, section_.dynamic_node_rhs);
-    }
-
     ui->spinAmountDecimal->setMaximum(numeric_const::kDecimalPlaces4);
     ui->spinRateDecimal->setMaximum(numeric_const::kDecimalPlaces8);
     ui->spinQuantityDecimal->setMaximum(numeric_const::kDecimalPlaces8);
-
-    ResizeLine(ui->lineStatic, section_.static_label);
-    ResizeLine(ui->lineDynamic, section_.dynamic_label);
 }
 
 void Preferences::InitComboData(QComboBox* combo, QUuid value)
@@ -145,9 +115,6 @@ void Preferences::InitStringList()
     separator_list_.emplaceBack(kSlash);
 
     theme_list_.emplaceBack(kSolarizedDark);
-
-    operation_list_.emplaceBack(kPlus);
-    operation_list_.emplaceBack(kMinus);
 
     date_format_list_.emplaceBack(datetime_format::kDateTime);
     date_format_list_.emplaceBack(datetime_format::kDashedDate);
@@ -193,37 +160,7 @@ void Preferences::on_comboDefaultUnit_currentIndexChanged(int index)
     shared_.default_unit = ui->comboDefaultUnit->currentData().toInt();
 }
 
-void Preferences::on_comboStatic_currentIndexChanged(int index)
-{
-    Q_UNUSED(index)
-    section_.static_node = ui->comboStatic->currentData().toUuid();
-}
-
-void Preferences::on_comboDynamicLhs_currentIndexChanged(int index)
-{
-    Q_UNUSED(index)
-    section_.dynamic_node_lhs = ui->comboDynamicLhs->currentData().toUuid();
-}
-
-void Preferences::on_comboDynamicRhs_currentIndexChanged(int index)
-{
-    Q_UNUSED(index)
-    section_.dynamic_node_rhs = ui->comboDynamicRhs->currentData().toUuid();
-}
-
 void Preferences::on_spinAmountDecimal_editingFinished() { section_.amount_decimal = ui->spinAmountDecimal->value(); }
-
-void Preferences::on_lineStatic_editingFinished()
-{
-    section_.static_label = ui->lineStatic->text();
-    ResizeLine(ui->lineStatic, section_.static_label);
-}
-
-void Preferences::on_lineDynamic_editingFinished()
-{
-    section_.dynamic_label = ui->lineDynamic->text();
-    ResizeLine(ui->lineDynamic, section_.dynamic_label);
-}
 
 void Preferences::on_spinRateDecimal_editingFinished() { section_.rate_decimal = ui->spinRateDecimal->value(); }
 
@@ -249,12 +186,6 @@ void Preferences::on_comboSeparator_currentIndexChanged(int index)
 {
     Q_UNUSED(index)
     app_.separator = ui->comboSeparator->currentText();
-}
-
-void Preferences::on_comboOperation_currentIndexChanged(int index)
-{
-    Q_UNUSED(index)
-    section_.operation = ui->comboOperation->currentText();
 }
 
 void Preferences::on_lineCompany_editingFinished()

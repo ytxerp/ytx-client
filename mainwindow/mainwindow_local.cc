@@ -80,16 +80,6 @@ void MainWindow::UpdateAppConfig(CAppConfig& app)
 void MainWindow::ReadSectionConfig(SectionConfig& config, CString& section_name)
 {
     section_settings_->beginGroup(section_name);
-    const Section section { kStringSection.value(section_name) };
-
-    if (IsManagementSection(section)) {
-        config.static_label = section_settings_->value(kStaticLabel, {}).toString();
-        config.static_node = section_settings_->value(kStaticNode, QUuid()).toUuid();
-        config.dynamic_label = section_settings_->value(kDynamicLabel, {}).toString();
-        config.dynamic_node_lhs = section_settings_->value(kDynamicNodeLhs, QUuid()).toUuid();
-        config.operation = section_settings_->value(kOperation, kPlus).toString();
-        config.dynamic_node_rhs = section_settings_->value(kDynamicNodeRhs, QUuid()).toUuid();
-    }
 
     config.date_format = section_settings_->value(kDateFormat, datetime_format::kDateTime).toString();
     config.amount_decimal = section_settings_->value(kAmountDecimal, 2).toInt();
@@ -116,17 +106,6 @@ void MainWindow::UpdateSectionConfig(CSectionConfig& section_config) const
     const Section section { sc_->section };
     const QString text { kSectionString.value(section) };
     section_settings_->beginGroup(text);
-
-    if (IsManagementSection(section)) {
-        sc_->tree_widget->RInitStatus();
-
-        section_settings_->setValue(kStaticLabel, section_config.static_label);
-        section_settings_->setValue(kStaticNode, section_config.static_node);
-        section_settings_->setValue(kDynamicLabel, section_config.dynamic_label);
-        section_settings_->setValue(kDynamicNodeLhs, section_config.dynamic_node_lhs);
-        section_settings_->setValue(kOperation, section_config.operation);
-        section_settings_->setValue(kDynamicNodeRhs, section_config.dynamic_node_rhs);
-    }
 
     section_settings_->setValue(kDateFormat, section_config.date_format);
     section_settings_->setValue(kAmountDecimal, section_config.amount_decimal);

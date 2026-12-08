@@ -25,8 +25,6 @@
 #include "component/config.h"
 #include "component/sectioncontex.h"
 #include "component/using.h"
-#include "tree/itemmodel.h"
-#include "tree/model/treemodel.h"
 
 namespace Ui {
 class Preferences;
@@ -36,7 +34,7 @@ class Preferences final : public QDialog {
     Q_OBJECT
 
 public:
-    Preferences(SectionContext* sc, CTreeModel* model, CAppConfig& app, QWidget* parent = nullptr);
+    Preferences(SectionContext* sc, CAppConfig& app, QWidget* parent = nullptr);
     ~Preferences() override;
 
 signals:
@@ -49,15 +47,9 @@ private slots:
 
     void on_comboDefaultUnit_currentIndexChanged(int index);
 
-    void on_comboOperation_currentIndexChanged(int index);
-    void on_comboStatic_currentIndexChanged(int index);
-    void on_comboDynamicLhs_currentIndexChanged(int index);
-    void on_comboDynamicRhs_currentIndexChanged(int index);
-
     void on_spinAmountDecimal_editingFinished();
     void on_spinRateDecimal_editingFinished();
-    void on_lineStatic_editingFinished();
-    void on_lineDynamic_editingFinished();
+    void on_spinQuantityDecimal_editingFinished();
 
     void on_comboTheme_currentIndexChanged(int index);
     void on_comboLanguage_currentIndexChanged(int index);
@@ -66,8 +58,6 @@ private slots:
     void on_lineCompany_editingFinished();
 
     void on_comboPrinter_currentIndexChanged(int index);
-
-    void on_spinQuantityDecimal_editingFinished();
 
     void on_chkBoxDeleteConfirm_checkStateChanged(const Qt::CheckState& arg1);
 
@@ -90,15 +80,9 @@ private:
     QStringList theme_list_ {};
     QStringList language_list_ {};
     QStringList separator_list_ {};
-    QStringList operation_list_ {};
     QStringList date_format_list_ {};
-
-    ItemModel* path_model_ {};
 
     AppConfig app_ {};
     SectionConfig section_ {};
     SharedConfig shared_ {};
-    CTreeModel* model_ {};
-
-    bool is_enable_status_ { false };
 };

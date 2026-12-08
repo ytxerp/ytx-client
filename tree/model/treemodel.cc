@@ -128,8 +128,6 @@ QSet<QUuid> TreeModel::SyncTotal(QUuid node_id, double initial_total, double fin
     auto ids { UpdateAncestorTotal(node, delta) };
     ids.insert(node_id);
 
-    emit SSyncValue();
-
     return ids;
 }
 
@@ -297,8 +295,6 @@ void TreeModel::UpdateDirectionRule(QUuid node_id, bool direction_rule, int vers
     if (node->kind == NodeKind::kLeaf) {
         emit SDirectionRule(node_id, node->direction_rule);
     }
-
-    emit SSyncValue();
 }
 
 void TreeModel::UpdateNodeStatus(QUuid node_id, int status, int version)
@@ -777,8 +773,6 @@ void TreeModel::AckNode(QUuid node_id) const
     WebSocket::Instance()->SendMessage(WsKey::kNodeFetch, message);
 }
 
-
-
 Node* TreeModel::GetNodeByIndex(const QModelIndex& index) const
 {
     if (index.isValid() && index.internalPointer())
@@ -983,8 +977,6 @@ void TreeModel::SyncTree(const QJsonObject& data)
     InitLeafData();
 
     endResetModel();
-
-    emit SInitStatus();
 }
 
 void TreeModel::BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& leaf_path, QHash<QUuid, QString>& branch_path)
@@ -1155,7 +1147,6 @@ void TreeModel::UnregisterNode(Node* node, Node* parent_node)
         SyncFilterModel(node_unit);
 
         emit SFreeWidget(section_, node_id);
-        emit SInitStatus();
     } break;
     }
 }

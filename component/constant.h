@@ -35,10 +35,6 @@ inline const QString kSlash = QStringLiteral("/");
 inline const QString kSeparator = QStringLiteral("separator");
 inline const QString kDeleteConfirm = QStringLiteral("delete_confirm");
 
-// Operator symbols
-inline const QString kMinus = QStringLiteral("-");
-inline const QString kPlus = QStringLiteral("+");
-
 // File suffixes
 inline const QString kDotSuffixINI = QStringLiteral(".ini");
 inline const QString kDotSuffixXLSX = QStringLiteral(".xlsx");

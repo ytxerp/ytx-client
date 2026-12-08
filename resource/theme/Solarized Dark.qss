@@ -77,7 +77,7 @@ QGroupBox#groupBoxView, QTableView#tableViewFilter, QTableView#tableViewSummary
     border-bottom: none;
 }
 
-QGroupBox#groupBoxUnderView, QTableView#tableViewData, QTableView#tableViewSummary
+QTableView#tableViewData, QTableView#tableViewSummary
 {
     border-top: none;
 }

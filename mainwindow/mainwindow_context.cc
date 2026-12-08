@@ -153,8 +153,6 @@ void MainWindow::InitilizeContext()
 void MainWindow::InitContextFinance()
 {
     auto& info { sc_f_.info };
-    auto& section_config { sc_f_.section_config };
-    auto& shared_config { sc_f_.shared_config };
     auto& entry_hub { sc_f_.entry_hub };
     auto& tree_model { sc_f_.tree_model };
     auto& tree_view { sc_f_.tree_view };
@@ -250,19 +248,15 @@ void MainWindow::InitContextFinance()
     WebSocket::Instance()->RegisterTreeModel(Section::kFinance, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kFinance, entry_hub);
 
-    tree_widget = new TreeWidgetF(tree_model, info, shared_config, section_config, this);
+    tree_widget = new TreeWidgetF(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_f_.tab_widget = ui->tabWidgetF;
-
-    connect(tree_model, &TreeModel::SSyncValue, tree_widget, &TreeWidget::RSyncValue, Qt::UniqueConnection);
-    connect(tree_model, &TreeModel::SInitStatus, tree_widget, &TreeWidget::RInitStatus, Qt::UniqueConnection);
 }
 
 void MainWindow::InitContextInventory()
 {
     auto& info { sc_i_.info };
-    auto& section_config { sc_i_.section_config };
     auto& entry_hub { sc_i_.entry_hub };
     auto& tree_model { sc_i_.tree_model };
     auto& tree_view { sc_i_.tree_view };
@@ -293,19 +287,15 @@ void MainWindow::InitContextInventory()
 
     MasterDataRegistry::Instance().RegisterTreeModel(Section::kInventory, tree_model);
 
-    tree_widget = new TreeWidgetIT(tree_model, section_config, this);
+    tree_widget = new TreeWidgetIT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_i_.tab_widget = ui->tabWidgetI;
-
-    connect(tree_model, &TreeModel::SSyncValue, tree_widget, &TreeWidget::RSyncValue, Qt::UniqueConnection);
-    connect(tree_model, &TreeModel::SInitStatus, tree_widget, &TreeWidget::RInitStatus, Qt::UniqueConnection);
 }
 
 void MainWindow::InitContextTask()
 {
     auto& info { sc_t_.info };
-    auto& section_config { sc_t_.section_config };
     auto& entry_hub { sc_t_.entry_hub };
     auto& tree_model { sc_t_.tree_model };
     auto& tree_view { sc_t_.tree_view };
@@ -335,13 +325,10 @@ void MainWindow::InitContextTask()
     WebSocket::Instance()->RegisterTreeModel(Section::kTask, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kTask, entry_hub);
 
-    tree_widget = new TreeWidgetIT(tree_model, section_config, this);
+    tree_widget = new TreeWidgetIT(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_t_.tab_widget = ui->tabWidgetT;
-
-    connect(tree_model, &TreeModel::SSyncValue, tree_widget, &TreeWidget::RSyncValue, Qt::UniqueConnection);
-    connect(tree_model, &TreeModel::SInitStatus, tree_widget, &TreeWidget::RInitStatus, Qt::UniqueConnection);
 }
 
 void MainWindow::InitContextPartner()
@@ -351,7 +338,6 @@ void MainWindow::InitContextPartner()
     auto& tree_model { sc_p_.tree_model };
     auto& tree_view { sc_p_.tree_view };
     auto& tree_widget { sc_p_.tree_widget };
-    auto& section_config { sc_p_.section_config };
 
     sc_p_.section = Section::kPartner;
 
@@ -376,13 +362,10 @@ void MainWindow::InitContextPartner()
 
     MasterDataRegistry::Instance().RegisterTreeModel(Section::kPartner, tree_model);
 
-    tree_widget = new TreeWidgetP(tree_model, section_config, this);
+    tree_widget = new TreeWidgetP(tree_model, this);
     tree_view = tree_widget->View();
 
     sc_p_.tab_widget = ui->tabWidgetP;
-
-    connect(tree_model, &TreeModel::SSyncValue, tree_widget, &TreeWidget::RSyncValue, Qt::UniqueConnection);
-    connect(tree_model, &TreeModel::SInitStatus, tree_widget, &TreeWidget::RInitStatus, Qt::UniqueConnection);
 }
 
 void MainWindow::InitContextSale()

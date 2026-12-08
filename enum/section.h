@@ -111,27 +111,6 @@ inline bool IsDoubleEntry(Section s) { return s == Section::kTask || s == Sectio
 inline bool IsOrderSection(Section s) { return s == Section::kSale || s == Section::kPurchase; }
 
 /**
- * @brief Whether the given section belongs to a business module.
- *
- * Business modules include:
- *  - kSale          : Sales
- *  - kPurchase      : Purchase
- *  - kReimbursement : Reimbursement
- */
-inline bool IsBusinessSection(Section s) { return s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
-
-/**
- * @brief Whether the given section belongs to a management module.
- *
- * Management modules include:
- *  - kFinance   : Finance
- *  - kTask      : Task
- *  - kInventory : Inventory
- *  - kPartner   : Partner
- */
-inline bool IsManagementSection(Section s) { return s == Section::kFinance || s == Section::kTask || s == Section::kInventory || s == Section::kPartner; }
-
-/**
  * @brief Maps Section → QString (name constants).
  *
  * Used for serialization, display text, and conversion to string form.
@@ -145,20 +124,4 @@ inline const QHash<Section, QString> kSectionString {
     { Section::kSale, kSale },
     { Section::kPurchase, kPurchase },
     { Section::kReimbursement, kReimbursement },
-};
-
-/**
- * @brief Maps QString → Section (reverse conversion).
- *
- * Used for parsing, deserialization, and loading from storage.
- * The string constants (kFinance, kSale, etc.) must be unique and stable.
- */
-inline const QHash<QString, Section> kStringSection {
-    { kFinance, Section::kFinance },
-    { kPartner, Section::kPartner },
-    { kInventory, Section::kInventory },
-    { kTask, Section::kTask },
-    { kSale, Section::kSale },
-    { kPurchase, Section::kPurchase },
-    { kReimbursement, Section::kReimbursement },
 };

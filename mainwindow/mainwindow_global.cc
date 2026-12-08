@@ -36,9 +36,6 @@ void MainWindow::RUpdateDefaultUnit(Section section, int unit)
 {
     auto* sc { GetSectionContext(section) };
     sc->shared_config.default_unit = unit;
-
-    if (section == Section::kFinance)
-        sc_->tree_widget->RInitStatus();
 }
 
 void MainWindow::RDenyDefaultUnit()
