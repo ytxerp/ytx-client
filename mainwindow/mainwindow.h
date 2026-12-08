@@ -26,7 +26,6 @@
 #include <QNetworkAccessManager>
 #include <QPointer>
 #include <QSettings>
-#include <QSystemTrayIcon>
 #include <QTableView>
 #include <QTranslator>
 
@@ -390,7 +389,6 @@ private:
 
     void EntryLocateR(Section section, QUuid entry_id, QUuid lhs_node_id);
 
-    void InitSystemTray();
     void InitStatusLabel();
     void InitHeader();
     void InitHeader(SectionInfo& f, SectionInfo& i, SectionInfo& t, SectionInfo& p, SectionInfo& sale, SectionInfo& purchase, SectionInfo& r);
@@ -428,15 +426,11 @@ private:
     QLabel* connection_label_ {};
     QLabel* login_label_ {};
 
-    QSystemTrayIcon* tray_icon_ {};
-    QMenu* tray_menu_ {};
-
     QTranslator qt_translator_ {};
     QTranslator ytx_translator_ {};
 
     AppConfig app_config_ {};
 
-    bool quitting_ { false };
     bool cleaned_up_ { false };
 
     QSharedPointer<QSettings> app_settings_ {};

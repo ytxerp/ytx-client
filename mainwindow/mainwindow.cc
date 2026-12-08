@@ -34,7 +34,6 @@ MainWindow::MainWindow(QWidget* parent)
     SignalBlocker blocker(this);
 
     IniSectionGroup();
-    InitSystemTray();
     InitStatusLabel();
 
     SetTabWidget(ui->tabWidgetF);
@@ -343,52 +342,6 @@ SectionContext* MainWindow::GetSectionContext(Section section)
     Q_UNREACHABLE();
 }
 
-void MainWindow::InitSystemTray()
-{
-    tray_icon_ = new QSystemTrayIcon(this);
-
-#if defined(Q_OS_WIN)
-    tray_icon_->setIcon(QIcon(":/logo/logo/logo.ico"));
-#elif defined(Q_OS_MACOS)
-    tray_icon_->setIcon(QIcon(":/logo/logo/logo.icns"));
-
-    connect(qApp, &QApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
-        if (state == Qt::ApplicationActive && !this->isVisible()) {
-            this->showNormal();
-            this->raise();
-            this->activateWindow();
-        }
-    });
-#else
-    tray_icon_->setIcon(QIcon(":/logo/logo/logo.png"));
-#endif
-
-    tray_icon_->setToolTip("YTX");
-
-    tray_menu_ = new QMenu(this);
-    tray_menu_->addAction(tr("Show Window"), this, [this] {
-        this->showNormal();
-        this->raise();
-        this->activateWindow();
-    });
-
-    tray_menu_->addSeparator();
-    tray_menu_->addAction(tr("Quit"), ui->actionQuit, &QAction::trigger);
-
-    tray_icon_->setContextMenu(tray_menu_);
-    tray_icon_->show();
-
-#if defined(Q_OS_WIN) || defined(Q_OS_LINUX)
-    connect(tray_icon_, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason) {
-        if (reason == QSystemTrayIcon::DoubleClick) {
-            this->showNormal();
-            this->raise();
-            this->activateWindow();
-        }
-    });
-#endif
-}
-
 void MainWindow::InitStatusLabel()
 {
     login_label_ = new QLabel(this);
@@ -400,12 +353,6 @@ void MainWindow::InitStatusLabel()
 
 void MainWindow::closeEvent(QCloseEvent* event)
 {
-    if (!quitting_ && event->spontaneous() && tray_icon_ && tray_icon_->isVisible()) {
-        hide();
-        event->ignore();
-        return;
-    }
-
     RCleanUp();
 
     QMainWindow::closeEvent(event);
@@ -593,12 +540,7 @@ void MainWindow::on_actionPreferences_triggered()
     dialog->show();
 }
 
-void MainWindow::on_actionQuit_triggered()
-{
-    quitting_ = true;
-    if (close())
-        QCoreApplication::quit();
-}
+void MainWindow::on_actionQuit_triggered() { close(); }
 
 void MainWindow::on_actionAbout_triggered()
 {
