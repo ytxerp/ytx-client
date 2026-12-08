@@ -88,7 +88,7 @@ inline constexpr std::array<Section, 3> kDoubleSectionArray = {
  * dual-node synchronization like the double-entry modules.
  *
  */
-inline bool IsSingleEntry(Section s) { return s == Section::kPartner || s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
+inline bool IsSingleSection(Section s) { return s == Section::kPartner || s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
 
 /**
  * @brief Whether the given section belongs to a double-entry module.
@@ -99,7 +99,7 @@ inline bool IsSingleEntry(Section s) { return s == Section::kPartner || s == Sec
  * removed.
  *
  */
-inline bool IsDoubleEntry(Section s) { return s == Section::kTask || s == Section::kFinance || s == Section::kInventory; }
+inline bool IsDoubleSection(Section s) { return s == Section::kTask || s == Section::kFinance || s == Section::kInventory; }
 
 /**
  * @brief Whether the given section represents an order-type module.

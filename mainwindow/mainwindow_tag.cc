@@ -268,7 +268,7 @@ void MainWindow::RTableViewCustomContextMenuRequested(const QPoint& pos)
     // manage_action->setIcon(QIcon(":/icons/settings.png"));
     connect(manage_action, &QAction::triggered, this, [this]() { on_actionTags_triggered(); });
 
-    if (IsDoubleEntry(sc_->section)) {
+    if (IsDoubleSection(sc_->section)) {
         menu->addSeparator();
         menu->addAction(ui->actionJumpEntry);
     }

@@ -217,7 +217,7 @@ void MainWindow::CreateLeafFIPT(SectionContext* sc, QUuid node_id)
 
 void MainWindow::MarkEntries(MarkOperation operation)
 {
-    if (!IsDoubleEntry(start_))
+    if (!IsDoubleSection(start_))
         return;
 
     auto* current_widget { sc_->tab_widget->currentWidget() };
