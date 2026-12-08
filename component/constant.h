@@ -91,8 +91,6 @@ inline const QString kInternalSku = QStringLiteral("internal_sku");
 inline const QString kNodeUpdate { QStringLiteral("node_update") };
 inline const QString kDefaultUnit { QStringLiteral("default_unit") };
 inline const QString kDocumentDir { QStringLiteral("document_dir") };
-inline const QString kKey { QStringLiteral("key") };
-inline const QString kValue { QStringLiteral("value") };
 
 inline const QString kSettlementItemDeselected = QStringLiteral("settlement_item_deselected");
 inline const QString kSettlementItemSelected = QStringLiteral("settlement_item_selected");
@@ -122,10 +120,8 @@ inline const QString kNode = QStringLiteral("node");
 inline const QString kNodeArray = QStringLiteral("node_array");
 inline const QString kPath = QStringLiteral("path");
 inline const QString kPathArray = QStringLiteral("path_array");
-inline const QString kMeta = QStringLiteral("meta");
 inline const QString kEntry = QStringLiteral("entry");
 inline const QString kPort = QStringLiteral("port");
-inline const QString kSourceConnection = QStringLiteral("source_connection");
 inline const QString kUser = QStringLiteral("user");
 
 inline const QString kEntryArray = QStringLiteral("entry_array");
@@ -182,7 +178,6 @@ inline const QString kSessionId = QStringLiteral("session_id");
 inline const QString kEntryId = QStringLiteral("entry_id");
 inline const QString kNodeId = QStringLiteral("node_id");
 inline const QString kParentId = QStringLiteral("parent_id");
-inline const QString kOrderId = QStringLiteral("order_id");
 inline const QString kWidgetId = QStringLiteral("widget_id");
 inline const QString kSourceNodeId = QStringLiteral("source_node_id");
 inline const QString kTargetNodeId = QStringLiteral("target_node_id");
@@ -197,8 +192,6 @@ inline const QString kRhsTotal = QStringLiteral("rhs_total");
 
 inline const QString kLhsRate = QStringLiteral("lhs_rate");
 inline const QString kRhsRate = QStringLiteral("rhs_rate");
-inline const QString kLhsNumeric = QStringLiteral("lhs_numeric");
-inline const QString kRhsNumeric = QStringLiteral("rhs_numeric");
 inline const QString kLhsDebit = QStringLiteral("lhs_debit");
 inline const QString kLhsCredit = QStringLiteral("lhs_credit");
 inline const QString kRhsDebit = QStringLiteral("rhs_debit");
@@ -208,18 +201,13 @@ inline const QString kTagArray = QStringLiteral("tag_array");
 
 inline const QString kInitial = QStringLiteral("initial");
 inline const QString kInitialDelta = QStringLiteral("initial_delta");
-inline const QString kInitialTotal = QStringLiteral("initial_total");
 
-inline const QString kFinal = QStringLiteral("final");
+inline const QString kInitialTotal = QStringLiteral("initial_total");
 inline const QString kFinalTotal = QStringLiteral("final_total");
 
 inline const QString kPartnerId = QStringLiteral("partner_id");
 inline const QString kEmployeeId = QStringLiteral("employee_id");
 inline const QString kPartnerName = QStringLiteral("partner_name");
-
-inline const QString kDiscount = QStringLiteral("discount");
-inline const QString kUnitDiscount = QStringLiteral("unit_discount");
-inline const QString kDiscountTotal = QStringLiteral("discount_total");
 
 inline const QString kPasswordRemembered = QStringLiteral("password_remembered");
 
@@ -228,14 +216,12 @@ inline const QString kStatus = QStringLiteral("status");
 inline const QString kMarkStatus = QStringLiteral("mark_status");
 inline const QString kLockStatus = QStringLiteral("lock_status");
 inline const QString kKind = QStringLiteral("kind");
-inline const QString kNote = QStringLiteral("note");
 inline const QString kRhsNode = QStringLiteral("rhs_node");
 inline const QString kLhsNode = QStringLiteral("lhs_node");
 inline const QString kRhsNodeName = QStringLiteral("rhs_node_name");
 inline const QString kLhsNodeName = QStringLiteral("lhs_node_name");
 inline const QString kState = QStringLiteral("state");
 inline const QString kUnit = QStringLiteral("unit");
-inline const QString kUnitCost = QStringLiteral("unit_cost");
 inline const QString kUnitPrice = QStringLiteral("unit_price");
 
 inline const QString kCreatedTime = QStringLiteral("created_time");
