@@ -37,7 +37,7 @@ QString path::Build(const Node* node, const QString& separator)
 
     QStringList tmp {};
 
-    while (node) {
+    while (node && node->parent) {
         tmp.prepend(node->name);
         node = node->parent;
     }
@@ -59,6 +59,8 @@ QString path::Build(const Node* node, const Node* root, const QString& separator
         tmp.prepend(node->name);
         node = node->parent;
     }
+
+    Q_ASSERT(node == root);
 
     return tmp.join(separator);
 }

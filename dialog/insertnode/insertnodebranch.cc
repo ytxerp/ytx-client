@@ -3,10 +3,11 @@
 #include "component/signalblocker.h"
 #include "ui_insertnodebranch.h"
 
-InsertNodeBranch::InsertNodeBranch(Node* node, UnitModel* unit_model, const QSet<QString>& name_set, QWidget* parent)
+InsertNodeBranch::InsertNodeBranch(Node* node, UnitModel* unit_model, CString& parent_path, const QSet<QString>& name_set, QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::InsertNodeBranch)
     , node_ { node }
+    , parent_path_ { parent_path }
     , name_set_ { name_set }
 {
     ui->setupUi(this);
@@ -25,6 +26,7 @@ void InsertNodeBranch::IniDialog(UnitModel* unit_model)
     ui->lineName->setValidator(&LineEdit::kInputValidator);
 
     ui->comboUnit->setModel(unit_model);
+    this->setWindowTitle(parent_path_);
 }
 
 void InsertNodeBranch::IniData(Node* node)
@@ -40,7 +42,7 @@ void InsertNodeBranch::IniConnect() { connect(ui->lineName, &QLineEdit::textEdit
 void InsertNodeBranch::RNameEdited(const QString& arg1)
 {
     const auto& simplified { arg1.simplified() };
-    this->setWindowTitle(simplified);
+    this->setWindowTitle(parent_path_ + simplified);
     ui->pBtnOk->setEnabled(!simplified.isEmpty() && !name_set_.contains(simplified));
 }
 

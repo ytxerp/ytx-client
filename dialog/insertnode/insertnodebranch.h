@@ -22,6 +22,7 @@
 #include <QButtonGroup>
 #include <QDialog>
 
+#include "component/using.h"
 #include "table/unitmodel.h"
 #include "tree/node.h"
 
@@ -33,7 +34,7 @@ class InsertNodeBranch final : public QDialog {
     Q_OBJECT
 
 public:
-    InsertNodeBranch(Node* node, UnitModel* unit_model, const QSet<QString>& name_set, QWidget* parent = nullptr);
+    InsertNodeBranch(Node* node, UnitModel* unit_model, CString& parent_path, const QSet<QString>& name_set, QWidget* parent = nullptr);
     ~InsertNodeBranch() override;
 
 private slots:
@@ -54,5 +55,6 @@ private:
     Ui::InsertNodeBranch* ui;
     Node* node_ {};
 
+    CString parent_path_ {};
     const QSet<QString> name_set_ {};
 };

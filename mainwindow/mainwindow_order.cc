@@ -6,6 +6,7 @@
 #include "global/userprofile.h"
 #include "mainwindow.h"
 #include "utils/mainwindowutils.h"
+#include "utils/pathutils.h"
 #include "websocket/jsongen.h"
 #include "websocket/websocket.h"
 
@@ -75,9 +76,13 @@ void MainWindow::on_actionNewBranch_triggered()
         Q_UNREACHABLE();
     }
 
+    auto parent_path { path::Build(parent_node, app_config_.separator) };
+    if (!parent_path.isEmpty())
+        parent_path += app_config_.separator;
+
     const auto children_name { ChildrenName(parent_node) };
 
-    auto* dialog { new InsertNodeBranch(node, unit_model, children_name, nullptr) };
+    auto* dialog { new InsertNodeBranch(node, unit_model, parent_path, children_name, nullptr) };
 
     utils::ManageDialog(sc_->widget_hash, dialog);
     dialog->setModal(true);
