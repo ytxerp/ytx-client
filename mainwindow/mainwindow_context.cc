@@ -66,11 +66,11 @@ void MainWindow::CreateSection(const SectionContext* sc, CString& name) const
 {
     Q_ASSERT(sc);
 
-    auto* tab_widget { sc->tab_widget.data() };
-    auto* tree_widget { sc->tree_widget.data() };
-    auto* view { sc->tree_view.data() };
-    auto* tree_model { sc->tree_model.data() };
-    auto* entry_hub { sc->entry_hub.data() };
+    auto* tab_widget { sc->tab_widget };
+    auto* tree_widget { sc->tree_widget };
+    auto* view { sc->tree_view };
+    auto* tree_model { sc->tree_model };
+    auto* entry_hub { sc->entry_hub };
 
     const Section section { sc->section };
 

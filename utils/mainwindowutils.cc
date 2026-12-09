@@ -124,8 +124,8 @@ void utils::ResetSectionContext(SectionContext& sc)
     Q_ASSERT(sc.tree_model);
 
     {
-        auto* tab_widget { sc.tab_widget.data() };
-        auto* tree_widget { sc.tree_widget.data() };
+        auto* tab_widget { sc.tab_widget };
+        auto* tree_widget { sc.tree_widget };
 
         const int count { tab_widget->count() };
         const int tree_index { tab_widget->indexOf(tree_widget) };

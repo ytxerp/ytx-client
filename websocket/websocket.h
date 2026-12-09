@@ -20,7 +20,6 @@
 #pragma once
 
 #include <QObject>
-#include <QPointer>
 #include <QSettings>
 #include <QWebSocket>
 
@@ -41,8 +40,8 @@ public:
     void SendMessage(WsKey key, const QJsonObject& value);
     void Reset();
 
-    void RegisterTreeModel(Section section, const QPointer<TreeModel>& node) { tree_model_hash_.insert(section, node); }
-    void RegisterEntryHub(Section section, const QPointer<EntryHub>& entry_hub) { entry_hub_hash_.insert(section, entry_hub); }
+    void RegisterTreeModel(Section section, TreeModel* tree_model) { tree_model_hash_.insert(section, tree_model); }
+    void RegisterEntryHub(Section section, EntryHub* entry_hub) { entry_hub_hash_.insert(section, entry_hub); }
 
     WebSocket(const WebSocket&) = delete;
     WebSocket& operator=(const WebSocket&) = delete;
@@ -270,6 +269,6 @@ private:
 
     QHash<WsKey, std::function<void(const QJsonObject&)>> handler_obj_ {};
     QHash<WsKey, std::function<void(const QJsonArray&)>> handler_arr_ {};
-    QHash<Section, QPointer<TreeModel>> tree_model_hash_ {};
-    QHash<Section, QPointer<EntryHub>> entry_hub_hash_ {};
+    QHash<Section, TreeModel*> tree_model_hash_ {};
+    QHash<Section, EntryHub*> entry_hub_hash_ {};
 };

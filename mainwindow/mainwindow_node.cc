@@ -70,7 +70,7 @@ void MainWindow::RNodeLocate(Section section, QUuid node_id)
         return;
 
     auto* sc { GetSectionContext(section) };
-    auto* tree_model { sc->tree_model.data() };
+    auto* tree_model { sc->tree_model };
 
     // Only the Sale and Purchase sections load tree nodes on demand; all other
     // sections load the full tree up front. If the node is not in the local

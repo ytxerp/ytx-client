@@ -47,7 +47,7 @@ void MainWindow::OpenNodeTabR(SectionContext* sc, NodeR* node)
     const Section section { sc->section };
     const int permissions { UserProfile::Instance().SectionPermissions(section) };
 
-    auto* tab_widget { sc->tab_widget.data() };
+    auto* tab_widget { sc->tab_widget };
     auto* tab_bar { tab_widget->tabBar() };
 
     const QUuid node_id { node->id };
@@ -93,7 +93,7 @@ void MainWindow::EntryLocateR(Section section, QUuid entry_id, QUuid lhs_node_id
         return;
     }
 
-    auto* tree_model { sc->tree_model.data() };
+    auto* tree_model { sc->tree_model };
     if (!tree_model->Contains(lhs_node_id))
         tree_model->AckNode(lhs_node_id);
 

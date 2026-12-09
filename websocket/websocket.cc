@@ -582,7 +582,7 @@ void WebSocket::PeriodClose(const QJsonObject& obj)
 
 void WebSocket::SyncPartnerEntry(const QJsonArray& arr)
 {
-    auto* entry_hub { static_cast<EntryHubP*>(entry_hub_hash_.value(Section::kPartner).data()) };
+    auto* entry_hub { static_cast<EntryHubP*>(entry_hub_hash_.value(Section::kPartner)) };
     entry_hub->SyncPartnerEntry(arr);
 }
 
@@ -811,7 +811,7 @@ void WebSocket::DeletePartnerLeaf(const QJsonObject& obj)
     const auto linked_entry_array = obj.value(kLinkedEntry).toArray();
     const auto leaf_entry { ParseLinkedEntryP(linked_entry_array) };
 
-    auto* entry_hub { static_cast<EntryHubP*>(entry_hub_hash_.value(section).data()) };
+    auto* entry_hub { static_cast<EntryHubP*>(entry_hub_hash_.value(section)) };
     auto tree_model { tree_model_hash_.value(section) };
 
     entry_hub->DeleteSingleLeaf(leaf_entry);
@@ -855,12 +855,12 @@ void WebSocket::MergeLeaf(const QJsonObject& obj)
         return;
 
     {
-        auto* entry_hub { static_cast<EntryHubI*>(entry_hub_hash_.value(section).data()) };
+        auto* entry_hub { static_cast<EntryHubI*>(entry_hub_hash_.value(section)) };
         entry_hub->ReplaceLeaf(source_node_id, target_node_id);
     }
 
     {
-        auto* entry_hub_p { static_cast<EntryHubP*>(entry_hub_hash_.value(Section::kPartner).data()) };
+        auto* entry_hub_p { static_cast<EntryHubP*>(entry_hub_hash_.value(Section::kPartner)) };
         if (partner)
             entry_hub_p->ReplaceInternalInventoryRef(source_node_id, target_node_id);
     }
@@ -1228,11 +1228,11 @@ void WebSocket::SyncOrderStatus(const QJsonObject& obj)
     const int status { obj.value(kStatus).toInt() };
     const NodeUnit unit { obj.value(kUnit).toInt() };
 
-    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section).data());
+    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section));
     Q_ASSERT(order_model != nullptr);
 
     if (unit == NodeUnit::OMonthly) {
-        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner).data()) };
+        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner)) };
         Q_ASSERT(partner_model != nullptr);
 
         const auto partner_id { QUuid(obj.value(kPartnerId).toString()) };
@@ -1326,7 +1326,7 @@ void WebSocket::InsertSettlement(const QJsonObject& obj)
     const QJsonArray selected_array = obj.value(kSettlementItemSelected).toArray();
     const auto settlement { obj.value(kSettlement).toObject() };
 
-    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section).data());
+    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section));
     Q_ASSERT(order_model != nullptr);
 
     if (session_id == session_id_) {
@@ -1345,7 +1345,7 @@ void WebSocket::InsertSettlement(const QJsonObject& obj)
     }
 
     {
-        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner).data()) };
+        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner)) };
         Q_ASSERT(partner_model != nullptr);
 
         const auto partner_id { QUuid(settlement.value(kPartnerId).toString()) };
@@ -1363,7 +1363,7 @@ void WebSocket::UpdateSettlement(const QJsonObject& obj)
     const QJsonArray selected_array = obj.value(kSettlementItemSelected).toArray();
     const auto update { obj.value(kUpdate).toObject() };
 
-    auto* base_model { tree_model_hash_.value(section).data() };
+    auto* base_model { tree_model_hash_.value(section) };
 
     auto* order_model = static_cast<TreeModelO*>(base_model);
     Q_ASSERT(order_model != nullptr);
@@ -1384,7 +1384,7 @@ void WebSocket::UpdateSettlement(const QJsonObject& obj)
     }
 
     {
-        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner).data()) };
+        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner)) };
         Q_ASSERT(partner_model != nullptr);
 
         const auto partner_id { QUuid(obj.value(kPartnerId).toString()) };
@@ -1400,7 +1400,7 @@ void WebSocket::RecallSettlement(const QJsonObject& obj)
     const auto session_id { QUuid(obj[kSessionId].toString()) };
     const QUuid settlement_id { QUuid(obj.value(kSettlementId).toString()) };
 
-    auto* base_model { tree_model_hash_.value(section).data() };
+    auto* base_model { tree_model_hash_.value(section) };
 
     auto* order_model = static_cast<TreeModelO*>(base_model);
     Q_ASSERT(order_model != nullptr);
@@ -1414,7 +1414,7 @@ void WebSocket::RecallSettlement(const QJsonObject& obj)
     }
 
     {
-        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner).data()) };
+        auto* partner_model { static_cast<TreeModelP*>(tree_model_hash_.value(Section::kPartner)) };
         Q_ASSERT(partner_model != nullptr);
 
         const auto partner_id { QUuid(obj.value(kPartnerId).toString()) };

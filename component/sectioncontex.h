@@ -31,11 +31,11 @@
 struct SectionContext {
     Section section {};
 
-    QPointer<TreeWidget> tree_widget {};
-    QPointer<EntryHub> entry_hub {};
-    QPointer<TreeModel> tree_model {};
-    QPointer<QTreeView> tree_view {};
-    QPointer<QTabWidget> tab_widget {};
+    TreeWidget* tree_widget {};
+    EntryHub* entry_hub {};
+    TreeModel* tree_model {};
+    QTreeView* tree_view {};
+    QTabWidget* tab_widget {};
 
     SectionConfig section_config {};
     SectionInfo info {};

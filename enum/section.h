@@ -111,6 +111,27 @@ inline bool IsDoubleSection(Section s) { return s == Section::kTask || s == Sect
 inline bool IsOrderSection(Section s) { return s == Section::kSale || s == Section::kPurchase; }
 
 /**
+ * @brief Whether the given section belongs to a business module.
+ *
+ * Business modules include:
+ *  - kSale          : Sales
+ *  - kPurchase      : Purchase
+ *  - kReimbursement : Reimbursement
+ */
+inline bool IsBusinessSection(Section s) { return s == Section::kSale || s == Section::kPurchase || s == Section::kReimbursement; }
+
+/**
+ * @brief Whether the given section belongs to a management module.
+ *
+ * Management modules include:
+ *  - kFinance   : Finance
+ *  - kTask      : Task
+ *  - kInventory : Inventory
+ *  - kPartner   : Partner
+ */
+inline bool IsManagementSection(Section s) { return s == Section::kFinance || s == Section::kTask || s == Section::kInventory || s == Section::kPartner; }
+
+/**
  * @brief Maps Section → QString (name constants).
  *
  * Used for serialization, display text, and conversion to string form.

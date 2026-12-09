@@ -82,7 +82,7 @@ void MainWindow::ShowLeafWidget(QUuid node_id, QUuid entry_id)
     }
 
     if (section == Section::kPartner) {
-        static_cast<EntryHubP*>(sc_p_.entry_hub.data())->PushEntry(node_id);
+        static_cast<EntryHubP*>(sc_p_.entry_hub)->PushEntry(node_id);
     } else {
         const auto message { JsonGen::TableFetch(section, node_id, entry_id) };
         WebSocket::Instance()->SendMessage(WsKey::kTableFetch, message);
@@ -351,7 +351,7 @@ void MainWindow::UpdatePartnerReference(const SectionContext* sc, const QSet<QUu
 {
     auto widget { sc->tab_widget };
     auto partner_model { sc_p_.tree_model };
-    auto* order_model { static_cast<TreeModelO*>(sc->tree_model.data()) };
+    auto* order_model { static_cast<TreeModelO*>(sc->tree_model) };
 
     if (!widget || !partner_model || !order_model) {
         return;

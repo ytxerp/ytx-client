@@ -284,7 +284,7 @@ void MainWindow::EntryLocateP(Section section, QUuid entry_id, QUuid lhs_node_id
 
     if (!sc->widget_hash.contains(lhs_node_id)) {
         CreateLeafFIPT(sc, lhs_node_id);
-        static_cast<EntryHubP*>(sc->entry_hub.data())->PushEntry(lhs_node_id);
+        static_cast<EntryHubP*>(sc->entry_hub)->PushEntry(lhs_node_id);
     }
 
     LocateLeafWidget(sc, lhs_node_id, entry_id);
