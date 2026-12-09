@@ -71,7 +71,7 @@ void MainWindow::CreateSettlementSecondary(const settlement::PrimaryRow& primary
 
 void MainWindow::RUpdatePartner(QUuid widget_id, QUuid partner_id)
 {
-    auto widget { sc_->tab_widget };
+    auto* widget { sc_->tab_widget };
     auto* tab_bar { widget->tabBar() };
     int count { widget->count() };
 

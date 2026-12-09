@@ -266,8 +266,8 @@ void MainWindow::on_actionJumpEntry_triggered()
 
 void MainWindow::RUpdateName(QUuid node_id, const QString& name, bool branch)
 {
-    auto model { sc_->tree_model };
-    auto widget { sc_->tab_widget };
+    auto* model { sc_->tree_model };
+    auto* widget { sc_->tab_widget };
 
     if (!model || !widget) {
         return;
@@ -299,8 +299,8 @@ void MainWindow::UpdateLeafNodeName(QUuid node_id, const QString& name)
 
 void MainWindow::UpdateOneTab(QUuid node_id, const QString& name)
 {
-    auto widget { sc_->tab_widget };
-    auto model { sc_->tree_model };
+    auto* widget { sc_->tab_widget };
+    auto* model { sc_->tree_model };
     auto* tab_bar { widget->tabBar() };
     const int count { widget->count() };
 
@@ -317,7 +317,7 @@ void MainWindow::UpdateOneTab(QUuid node_id, const QString& name)
 
 void MainWindow::UpdateBranchNodeName(QUuid node_id)
 {
-    auto model { sc_->tree_model };
+    auto* model { sc_->tree_model };
 
     if (auto* node = model->GetNode(node_id)) {
         const QSet<QUuid> nodes { LeafChildrenId(node) };
@@ -333,8 +333,8 @@ void MainWindow::UpdateBranchNodeName(QUuid node_id)
 
 void MainWindow::UpdateMultiTabs(const QSet<QUuid>& nodes)
 {
-    auto widget { sc_->tab_widget };
-    auto model { sc_->tree_model };
+    auto* widget { sc_->tab_widget };
+    auto* model { sc_->tree_model };
     auto* tab_bar { widget->tabBar() };
     const int count { widget->count() };
 
@@ -349,8 +349,8 @@ void MainWindow::UpdateMultiTabs(const QSet<QUuid>& nodes)
 
 void MainWindow::UpdatePartnerReference(const SectionContext* sc, const QSet<QUuid>& partner_nodes, const bool branch) const
 {
-    auto widget { sc->tab_widget };
-    auto partner_model { sc_p_.tree_model };
+    auto* widget { sc->tab_widget };
+    auto* partner_model { sc_p_.tree_model };
     auto* order_model { static_cast<TreeModelO*>(sc->tree_model) };
 
     if (!widget || !partner_model || !order_model) {

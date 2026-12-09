@@ -87,11 +87,13 @@ void MainWindow::RNodeLocate(Section section, QUuid node_id)
     if (!index.isValid())
         return;
 
-    auto widget { sc->tree_widget };
-    sc->tab_widget->setCurrentWidget(widget);
+    auto* widget { sc->tree_widget };
+    auto* view { sc->tree_view };
+    Q_ASSERT(widget && view);
 
-    widget->View()->setCurrentIndex(index);
-    widget->View()->selectionModel()->select(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
+    sc->tab_widget->setCurrentWidget(widget);
+    view->setCurrentIndex(index);
+    view->selectionModel()->select(index, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
 
     widget->window()->raise();
     widget->window()->activateWindow();
@@ -128,7 +130,7 @@ void MainWindow::EditNameFIPT()
     auto* node { static_cast<Node*>(index.internalPointer()) };
     const auto node_id { node->id };
 
-    auto model { sc_->tree_model };
+    auto* model { sc_->tree_model };
 
     auto* parent_node { node->parent };
     QString parent_path { model->Path(parent_node->id) };
@@ -160,7 +162,7 @@ void MainWindow::on_actionClearColor_triggered()
     if (!index.isValid())
         return;
 
-    auto model { sc_->tree_model };
+    auto* model { sc_->tree_model };
     const Section section { sc_->section };
 
     const int color_column { node::ColorColumn(section) };

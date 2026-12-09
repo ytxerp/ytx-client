@@ -93,7 +93,7 @@ void MainWindow::RLeafDeleteLockedDeny(Section section, QUuid node_id)
 
 void MainWindow::DeleteBranch(Node* node)
 {
-    auto tree_model { sc_->tree_model };
+    auto* tree_model { sc_->tree_model };
     Q_ASSERT(tree_model != nullptr);
 
     if (!node || !node->IsValid())

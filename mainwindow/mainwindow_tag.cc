@@ -127,7 +127,7 @@ void MainWindow::RTreeViewCustomContextMenuRequested(const QPoint& pos)
     if (!index.isValid())
         return;
 
-    auto model { sc_->tree_model };
+    auto* model { sc_->tree_model };
     const auto* node { static_cast<Node*>(index.internalPointer()) };
 
     const auto& tag_hash { sc_->tag_hash };

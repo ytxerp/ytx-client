@@ -53,8 +53,8 @@ void MainWindow::UpdateAppConfig(CAppConfig& app)
         sc_i_.tree_model->UpdateSeparator(old_separator, new_separator);
         sc_t_.tree_model->UpdateSeparator(old_separator, new_separator);
 
-        auto tab_widget { sc_->tab_widget };
-        int count { sc_->tab_widget->count() };
+        auto* tab_widget { sc_->tab_widget };
+        int count { tab_widget->count() };
 
         for (int index = 0; index != count; ++index)
             tab_widget->setTabToolTip(index, tab_widget->tabToolTip(index).replace(old_separator, new_separator));

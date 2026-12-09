@@ -19,7 +19,6 @@ void MainWindow::EditNameOR()
     if (node->kind == NodeKind::kLeaf)
         return;
 
-    auto model { sc_->tree_model };
     const Section section { sc_->section };
 
     auto* dialog { new EditNodeNameO(node->name, nullptr) };
@@ -47,12 +46,10 @@ void MainWindow::on_actionNewBranch_triggered()
     auto parent_index { current_index.parent() };
     parent_index = parent_index.isValid() ? parent_index : QModelIndex();
 
-    auto tree_model { sc_->tree_model };
+    auto* tree_model { sc_->tree_model };
     auto unit_model { sc_->info.unit_model };
 
     auto* parent_node { tree_model->GetNodeByIndex(parent_index) };
-
-    const QUuid parent_id { parent_node->id };
 
     auto* node { NodePool::Instance().Allocate(section) };
 
@@ -78,13 +75,9 @@ void MainWindow::on_actionNewBranch_triggered()
         Q_UNREACHABLE();
     }
 
-    auto parent_path { tree_model->Path(parent_id) };
-    if (!parent_path.isEmpty())
-        parent_path += app_config_.separator;
-
     const auto children_name { ChildrenName(parent_node) };
 
-    auto* dialog { new InsertNodeBranch(node, unit_model, parent_path, children_name, nullptr) };
+    auto* dialog { new InsertNodeBranch(node, unit_model, children_name, nullptr) };
 
     utils::ManageDialog(sc_->widget_hash, dialog);
     dialog->setModal(true);
@@ -260,7 +253,7 @@ void MainWindow::OpenNodeTabO(SectionContext* sc, NodeO* node)
 
 void MainWindow::RSyncPartner(QUuid node_id, QUuid partner_id)
 {
-    auto widget { sc_->tab_widget };
+    auto* widget { sc_->tab_widget };
     auto* tab_bar { widget->tabBar() };
     const int count { widget->count() };
 
