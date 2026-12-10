@@ -55,8 +55,6 @@ void TreeModelBusiness::AckNode(QUuid node_id) const
 
 void TreeModelBusiness::SyncTree(const QJsonObject& data)
 {
-    FlushTimers();
-
     QHash<QUuid, Node*> new_hash {};
 
     BuildTreeData(data, new_hash);

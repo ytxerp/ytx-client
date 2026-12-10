@@ -95,12 +95,8 @@ public:
     void UpdateNode(QUuid node_id, const QJsonObject& update, int version);
 
     // Ytx's
-    double InitialTotal(QUuid node_id) const { return Value(node_id, &Node::initial_total); }
-    double FinalTotal(QUuid node_id) const { return Value(node_id, &Node::final_total); }
     NodeUnit Unit(QUuid node_id) const { return Value(node_id, &Node::unit); }
-    bool Rule(QUuid node_id) const { return Value(node_id, &Node::direction_rule); }
     QString Name(QUuid node_id) const { return Value(node_id, &Node::name); }
-    QString Color(QUuid node_id) const { return Value(node_id, &Node::color); }
 
     void FlushTimers();
     void RestoreSyncState(QUuid node_id);

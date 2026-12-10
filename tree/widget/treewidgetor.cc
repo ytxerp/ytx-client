@@ -69,6 +69,8 @@ void TreeWidgetOR::on_pushButtonFetch_clicked()
 
     ui->pushButtonFetch->setEnabled(false);
 
+    model_->FlushTimers();
+
     qDebug() << Q_FUNC_INFO << "DateRange:" << range_.ToString();
 
     const auto query_range { range_.ToQueryRange() };
