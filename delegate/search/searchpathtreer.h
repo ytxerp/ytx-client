@@ -20,7 +20,7 @@
 #pragma once
 
 #include "delegate/styleditemdelegate.h"
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 
 class SearchPathTreeR final : public StyledItemDelegate {
 public:
@@ -32,5 +32,5 @@ private:
     QString GetPath(const QModelIndex& index) const;
 
 private:
-    CTreeModel* model_ {};
+    const TreeModelManagement* model_ {};
 };

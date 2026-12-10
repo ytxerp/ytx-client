@@ -84,23 +84,23 @@ void MainWindow::CreateSection(const SectionContext* sc, CString& name) const
 
     switch (section) {
     case Section::kFinance:
-        TreeConnectF(view, tree_model, entry_hub);
+        TreeConnectF(view, static_cast<TreeModelManagement*>(tree_model), entry_hub);
         break;
     case Section::kTask:
-        TreeConnectT(view, tree_model, entry_hub);
+        TreeConnectT(view, static_cast<TreeModelManagement*>(tree_model), entry_hub);
         break;
     case Section::kPartner:
-        TreeConnectP(view, tree_model, entry_hub);
+        TreeConnectP(view, static_cast<TreeModelManagement*>(tree_model), entry_hub);
         break;
     case Section::kInventory:
-        TreeConnectI(view, tree_model, entry_hub);
+        TreeConnectI(view, static_cast<TreeModelManagement*>(tree_model), entry_hub);
         break;
     case Section::kSale:
     case Section::kPurchase:
-        TreeConnectO(view, tree_model, entry_hub, section);
+        TreeConnectO(view, static_cast<TreeModelBusiness*>(tree_model), entry_hub, section);
         break;
     case Section::kReimbursement:
-        TreeConnectR(view, tree_model, entry_hub);
+        TreeConnectR(view, static_cast<TreeModelBusiness*>(tree_model), entry_hub);
         break;
     }
 }
@@ -393,7 +393,7 @@ void MainWindow::InitContextSale()
     info.unit_model->Rebuild(info.unit_map);
 
     entry_hub = new EntryHubO(Section::kSale, this);
-    tree_model = new TreeModelO(Section::kSale, info.node_header, app_config_.separator, this);
+    tree_model = new TreeModelO(Section::kSale, info.node_header, this);
 
     WebSocket::Instance()->RegisterTreeModel(Section::kSale, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kSale, entry_hub);
@@ -432,7 +432,7 @@ void MainWindow::InitContextPurchase()
     info.unit_model->Rebuild(info.unit_map);
 
     entry_hub = new EntryHubO(Section::kPurchase, this);
-    tree_model = new TreeModelO(Section::kPurchase, info.node_header, app_config_.separator, this);
+    tree_model = new TreeModelO(Section::kPurchase, info.node_header, this);
 
     WebSocket::Instance()->RegisterTreeModel(Section::kPurchase, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kPurchase, entry_hub);
@@ -463,7 +463,7 @@ void MainWindow::InitContextReimbursement()
     info.status_map.insert(std::to_underlying(ReimbursementStatus::kApproved), tr("Approved"));
 
     entry_hub = new EntryHubR(Section::kReimbursement, this);
-    tree_model = new TreeModelR(Section::kReimbursement, info.node_header, app_config_.separator, this);
+    tree_model = new TreeModelR(Section::kReimbursement, info.node_header, this);
 
     WebSocket::Instance()->RegisterTreeModel(Section::kReimbursement, tree_model);
     WebSocket::Instance()->RegisterEntryHub(Section::kReimbursement, entry_hub);

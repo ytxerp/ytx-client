@@ -14,7 +14,7 @@ IncomeStatementDialog::IncomeStatementDialog(CTreeModel* tree_model, QUuid widge
     , ui(new Ui::IncomeStatementDialog)
     , range_ { DefaultRange() }
     , widget_id_ { widget_id }
-    , tree_model_ { tree_model }
+    , tree_model_ { static_cast<const TreeModelManagement*>(tree_model) }
 {
     ui->setupUi(this);
     SignalBlocker blocker(this);

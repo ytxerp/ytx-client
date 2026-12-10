@@ -5,9 +5,8 @@
 #include "utils/nodeutils.h"
 
 TreeModelT::TreeModelT(Section section, const QStringList& header, CString& separator, QObject* parent)
-    : TreeModel(section, header, separator, parent)
+    : TreeModelManagement(section, header, separator, parent)
 {
-    leaf_model_ = new ItemModel(this);
 }
 
 QVariant TreeModelT::data(const QModelIndex& index, int role) const

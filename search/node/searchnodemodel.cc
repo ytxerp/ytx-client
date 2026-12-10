@@ -2,6 +2,7 @@
 
 #include <QJsonArray>
 
+#include "tree/model/treemodelmanagement.h"
 #include "utils/tagutils.h"
 
 namespace search {
@@ -44,13 +45,14 @@ void NodeModel::Search(QUuid /*widget_id*/, const QString& text)
     if (!trimmed.isEmpty()) {
         // Parse search input into text and tag set
         const auto query { tag::ParseSearchQuery(trimmed, tag_hash_) };
+        auto* tree_model { static_cast<const TreeModelManagement*>(tree_model_) };
 
         if (!query.tags.isEmpty()) {
             // Tag search has higher priority
-            tree_model_->SearchTag(results, query.tags);
+            tree_model->SearchTag(results, query.tags);
         } else if (!query.text.isEmpty()) {
             // Search by description text if no tags
-            tree_model_->SearchName(results, query.text);
+            tree_model->SearchName(results, query.text);
         }
     }
 

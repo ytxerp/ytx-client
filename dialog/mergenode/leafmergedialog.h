@@ -22,7 +22,7 @@
 
 #include <QDialog>
 
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 
 namespace Ui {
 class LeafMergeDialog;
@@ -50,7 +50,7 @@ private:
 private:
     Ui::LeafMergeDialog* ui;
 
-    TreeModel* tree_model_ {};
+    TreeModelManagement* tree_model_ {};
 };
 
 #endif // LEAFMERGEDIALOG_H

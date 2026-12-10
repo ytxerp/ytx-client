@@ -3,9 +3,9 @@
 #include "utils/nodeutils.h"
 
 TreeModelP::TreeModelP(Section section, const QStringList& header, CString& separator, QObject* parent)
-    : TreeModel(section, header, separator, parent)
+    : TreeModelManagement(section, header, separator, parent)
 {
-    leaf_model_ = new ItemModel(this);
+    InitUnitFilters({ NodeUnit::PCustomer, NodeUnit::PVendor, NodeUnit::PEmployee });
 }
 
 void TreeModelP::UpdateAmount(QUuid node_id, double initial_delta)
@@ -32,31 +32,10 @@ void TreeModelP::UpdateAmount(QUuid node_id, double initial_delta)
     EmitColumnChanged(std::to_underlying(NodeEnumP::kInitialTotal), ids);
 }
 
-QSet<QUuid>* TreeModelP::UnitSet(NodeUnit unit)
-{
-    switch (unit) {
-    case NodeUnit::PCustomer:
-        return &cset_;
-    case NodeUnit::PVendor:
-        return &vset_;
-    case NodeUnit::PEmployee:
-        return &eset_;
-    default:
-        return nullptr;
-    }
-}
-
-void TreeModelP::ClearUnitSet()
-{
-    cset_.clear();
-    vset_.clear();
-    eset_.clear();
-}
-
 void TreeModelP::InitUnitSet()
 {
     // Empty employee is a valid state for orders.
-    eset_.insert(QUuid());
+    unit_filter_groups_[NodeUnit::PEmployee].insert(QUuid());
     leaf_model_->AppendItem(QUuid(), QString());
 }
 

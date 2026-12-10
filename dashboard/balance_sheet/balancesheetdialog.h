@@ -25,7 +25,7 @@
 #include <QUuid>
 
 #include "balancesheetmodel.h"
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 #include "utils/daterange.h"
 
 namespace Ui {
@@ -66,7 +66,7 @@ private:
     const QUuid widget_id_ {};
 
     balance_sheet::Model* model_ {};
-    CTreeModel* tree_model_ {};
+    const TreeModelManagement* tree_model_ {};
 
     QTimer* cooldown_timer_ { nullptr };
 };

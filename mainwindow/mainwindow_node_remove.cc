@@ -2,6 +2,7 @@
 #include "dialog/deletenode/leafdeletedialog.h"
 #include "mainwindow.h"
 #include "utils/mainwindowutils.h"
+#include "utils/pathutils.h"
 #include "websocket/jsongen.h"
 #include "websocket/websocket.h"
 
@@ -66,11 +67,12 @@ void MainWindow::RDenyLeafDelete(const QJsonObject& obj)
     auto* sc { GetSectionContext(section) };
     auto model { sc->tree_model };
     auto* node { model->GetNode(node_id) };
+    const QString path { path::Build(node, app_config_.separator) };
 
     if (!node || !node->IsValid())
         return;
 
-    auto* dialog { new LeafDeleteDialog(sc->section, model->Path(node_id), obj, node, nullptr) };
+    auto* dialog { new LeafDeleteDialog(sc->section, path, obj, node, nullptr) };
 
     utils::ManageDialog(sc_->widget_hash, dialog);
     dialog->setModal(true);
@@ -99,8 +101,10 @@ void MainWindow::DeleteBranch(Node* node)
     if (!node || !node->IsValid())
         return;
 
+    const QString path { path::Build(node, app_config_.separator) };
+
     auto* dlg = utils::CreateMessage(QMessageBox::Question, tr("Confirm Delete"),
-        tr("The branch \"%1\" will be permanently deleted. Its direct children will be promoted to the same level.").arg(tree_model->Path(node->id)), true,
+        tr("The branch \"%1\" will be permanently deleted. Its direct children will be promoted to the same level.").arg(path), true,
         QMessageBox::Yes | QMessageBox::Cancel, this);
 
     dlg->setDefaultButton(QMessageBox::Cancel);

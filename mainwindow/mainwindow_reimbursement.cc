@@ -93,7 +93,7 @@ void MainWindow::EntryLocateR(Section section, QUuid entry_id, QUuid lhs_node_id
         return;
     }
 
-    auto* tree_model { sc->tree_model };
+    auto* tree_model { static_cast<TreeModelBusiness*>(sc->tree_model) };
     if (!tree_model->Contains(lhs_node_id))
         tree_model->AckNode(lhs_node_id);
 

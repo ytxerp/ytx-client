@@ -12,7 +12,8 @@ void MainWindow::on_actionSettlementView_triggered()
     Q_ASSERT(IsOrderSection(section));
 
     DoubleNoneZeroR* amount_dlg { new DoubleNoneZeroR(sc_->section_config.amount_decimal, string_const::kEightDigits, this) };
-    auto* widget { new SettlementViewWidget(section, widget_id, sc_p_.tree_model->LeafPath(), amount_dlg, this) };
+    auto* tree_model_p { static_cast<TreeModelManagement*>(sc_p_.tree_model) };
+    auto* widget { new SettlementViewWidget(section, widget_id, tree_model_p->LeafPath(), amount_dlg, this) };
 
     {
         const int tab_index { sc_->tab_widget->addTab(widget, tr("Settlement View")) };

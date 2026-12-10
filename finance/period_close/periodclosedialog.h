@@ -22,7 +22,7 @@
 #include <QDialog>
 
 #include "periodclosemodel.h"
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 
 namespace Ui {
 class PeriodCloseDialog;
@@ -50,7 +50,7 @@ private:
     Ui::PeriodCloseDialog* ui;
     const Section section_;
 
-    CTreeModel* tree_model_ {};
+    const TreeModelManagement* tree_model_ {};
     period_close::Model* table_model_ {};
 
     QUuid summary_node_id_ {};

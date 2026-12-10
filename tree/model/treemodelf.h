@@ -19,9 +19,9 @@
 
 #pragma once
 
-#include "tree/model/treemodel.h"
+#include "treemodelmanagement.h"
 
-class TreeModelF final : public TreeModel {
+class TreeModelF final : public TreeModelManagement {
     Q_OBJECT
 
 public:

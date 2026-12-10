@@ -1,11 +1,9 @@
 #include "treemodelr.h"
 
-#include "global/nodepool.h"
 #include "utils/nodeutils.h"
-#include "utils/pathutils.h"
 
-TreeModelR::TreeModelR(Section section, const QStringList& header, CString& separator, QObject* parent)
-    : TreeModel(section, header, separator, parent)
+TreeModelR::TreeModelR(Section section, const QStringList& header, QObject* parent)
+    : TreeModelBusiness(section, header, parent)
 {
 }
 
@@ -210,48 +208,6 @@ bool TreeModelR::moveRows(const QModelIndex& sourceParent, int sourceRow, int co
     return true;
 }
 
-void TreeModelR::SyncTree(const QJsonObject& data)
-{
-    QHash<QUuid, Node*> new_hash {};
-
-    BuildTreeData(data, new_hash);
-
-    beginResetModel();
-
-    ClearTree();
-
-    node_hash_ = std::move(new_hash);
-
-    path::AttachRootNodes(node_hash_, root_);
-    node::SortSubtree(root_, [](const Node* lhs, const Node* rhs) { return utils::CompareString(lhs->name, rhs->name, Qt::AscendingOrder); });
-
-    endResetModel();
-}
-
-void TreeModelR::UpdateName(QUuid node_id, const QString& name, int version)
-{
-    const auto index { GetIndex(node_id) };
-    if (!index.isValid())
-        return;
-
-    auto* node { static_cast<Node*>(index.internalPointer()) };
-    if (!node)
-        return;
-
-    if (node->kind != NodeKind::kBranch)
-        return;
-
-    node->name = name;
-    node->version = version;
-
-    UpdateSubtreePath(node);
-
-    const int column { std::to_underlying(NodeEnumO::kName) };
-    const int row { index.row() };
-
-    EmitDataChanged(row, row, column, column, index.parent());
-}
-
 void TreeModelR::SyncStatus(QUuid node_id, int status, int version)
 {
     const auto index { GetIndex(node_id) };
@@ -286,26 +242,6 @@ void TreeModelR::SyncStatus(QUuid node_id, int status, int version)
     EmitNumericChanged(ids);
 }
 
-void TreeModelR::UnregisterNode(Node* node, Node* parent_node)
-{
-    const auto node_id { node->id };
-    auto* d_node { DerivedPtr<NodeR>(node) };
-    const NodeKind kind { d_node->kind };
-
-    switch (kind) {
-    case NodeKind::kBranch:
-        for (auto* child : std::as_const(node->children)) {
-            child->parent = parent_node;
-            parent_node->children.emplace_back(child);
-        }
-
-        break;
-    case NodeKind::kLeaf:
-        emit SFreeWidget(section_, node_id);
-        break;
-    }
-}
-
 void TreeModelR::InitTreeData(const QHash<QUuid, Node*>& node_hash)
 {
     for (auto* node : node_hash) {
@@ -326,13 +262,6 @@ void TreeModelR::InitTreeData(const QHash<QUuid, Node*>& node_hash)
         }
         }
     }
-}
-
-void TreeModelR::ClearTree()
-{
-    NodePool::Instance().Recycle(node_hash_, section_);
-
-    root_->children.clear();
 }
 
 QSet<QUuid> TreeModelR::UpdateAncestorTotal(Node* node, const node::Delta& delta) const

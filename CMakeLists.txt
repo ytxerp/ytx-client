@@ -282,8 +282,10 @@ set(HEADERS
     tree/includesetfiltermodel.h
     tree/itemmodel.h
     tree/model/treemodel.h
+    tree/model/treemodelbusiness.h
     tree/model/treemodelf.h
     tree/model/treemodeli.h
+    tree/model/treemodelmanagement.h
     tree/model/treemodelo.h
     tree/model/treemodelp.h
     tree/model/treemodelr.h
@@ -498,8 +500,10 @@ set(SOURCES
     tag/tagmodel.cc
     tree/itemmodel.cc
     tree/model/treemodel.cc
+    tree/model/treemodelbusiness.cc
     tree/model/treemodelf.cc
     tree/model/treemodeli.cc
+    tree/model/treemodelmanagement.cc
     tree/model/treemodelo.cc
     tree/model/treemodelp.cc
     tree/model/treemodelr.cc

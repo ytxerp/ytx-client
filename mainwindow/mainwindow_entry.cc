@@ -132,7 +132,7 @@ void MainWindow::CreateLeafFIPT(SectionContext* sc, QUuid node_id)
 {
     Q_ASSERT(sc);
 
-    auto tree_model { sc->tree_model };
+    auto* tree_model { static_cast<TreeModelManagement*>(sc->tree_model) };
     const auto& info = sc->info;
     const auto& section_config = sc->section_config;
 

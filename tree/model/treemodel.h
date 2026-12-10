@@ -21,15 +21,11 @@
 
 #include <QAbstractItemModel>
 #include <QMimeData>
-#include <QSortFilterProxyModel>
 #include <QTimer>
 
 #include "component/constant.h"
 #include "enum/section.h"
-#include "tree/includesetfiltermodel.h"
-#include "tree/itemmodel.h"
 #include "tree/node.h"
-#include "utils/delta.h"
 #include "utils/templateutils.h"
 
 using utils::DerivedPtr;
@@ -41,14 +37,10 @@ public:
     ~TreeModel() override;
 
 protected:
-    explicit TreeModel(Section section, const QStringList& header, CString& separator, QObject* parent = nullptr);
+    explicit TreeModel(Section section, const QStringList& header, QObject* parent = nullptr);
 
 signals:
-    // send to LeafSStation
-    void SDirectionRule(QUuid node_id, bool value);
-
     // send to Mainwindow
-    void SUpdateName(QUuid node_id, const QString& name, bool branch);
     void SFreeWidget(Section section, QUuid node_id);
 
 public:
@@ -58,7 +50,6 @@ public:
     int rowCount(const QModelIndex& parent = QModelIndex()) const override;
     QMimeData* mimeData(const QModelIndexList& indexes) const override;
     bool dropMimeData(const QMimeData* data, Qt::DropAction action, int row, int column, const QModelIndex& parent) override;
-    bool moveRows(const QModelIndex& sourceParent, int sourceRow, int count, const QModelIndex& destinationParent, int destinationChild) override;
 
     Qt::DropActions supportedDropActions() const override { return Qt::CopyAction | Qt::MoveAction; }
     QStringList mimeTypes() const override { return QStringList { kYTX }; }
@@ -91,20 +82,17 @@ public:
     }
 
     // WebSocket's
-    virtual void SyncTree(const QJsonObject& data);
-    void SyncNode(QUuid ancestor, const QJsonObject& data);
+    virtual void SyncTree(const QJsonObject& data) = 0;
+    virtual void UpdateName(QUuid node_id, const QString& name, int version) = 0;
+    virtual void SyncStatus(QUuid node_id, int status, int version) = 0;
+    virtual void Reset() = 0;
 
-    void SyncTotalArray(const QJsonArray& total_array);
+    void SyncNode(QUuid ancestor, const QJsonObject& data);
     void UpdateVersion(QUuid node_id, int version);
 
-    void MergeNode(QUuid source_id, QUuid target_id);
     void MoveNode(QUuid ancestor, QUuid descendant);
-    void UpdateDirectionRule(QUuid node_id, bool direction_rule, int version);
     void DeleteNode(QUuid node_id);
     void UpdateNode(QUuid node_id, const QJsonObject& update, int version);
-
-    virtual void UpdateName(QUuid node_id, const QString& name, int version);
-    virtual void SyncStatus(QUuid node_id, int status, int version);
 
     // Ytx's
     double InitialTotal(QUuid node_id) const { return Value(node_id, &Node::initial_total); }
@@ -113,20 +101,7 @@ public:
     bool Rule(QUuid node_id) const { return Value(node_id, &Node::direction_rule); }
     QString Name(QUuid node_id) const { return Value(node_id, &Node::name); }
     QString Color(QUuid node_id) const { return Value(node_id, &Node::color); }
-    QString Path(QUuid node_id) const;
 
-    inline ItemModel* LeafModel() const { return leaf_model_; }
-    inline const QHash<QUuid, QString>& LeafPath() const { return leaf_path_; }
-
-    ItemModel* PathModel(QWidget* parent) const;
-
-    void UpdateSeparator(CString& old_separator, CString& new_separator);
-
-    void AckNode(QUuid node_id) const;
-    void SearchName(QList<Node*>& node_list, CString& name) const;
-    void SearchTag(QList<Node*>& node_list, const QSet<QString>& tag_set) const;
-
-    void Reset();
     void FlushTimers();
     void RestoreSyncState(QUuid node_id);
 
@@ -143,15 +118,6 @@ public:
     QModelIndex GetIndex(QUuid node_id) const;
     Node* GetNodeByIndex(const QModelIndex& index) const;
 
-    QSortFilterProxyModel* ExcludeId(QUuid node_id, QObject* parent) const;
-    QSortFilterProxyModel* IncludeUnit(NodeUnit unit);
-
-    void SyncFilterModels()
-    {
-        for (auto* model : std::as_const(unit_filter_models_))
-            model->Refresh();
-    }
-
 protected:
     void RestartTimer(QUuid id);
 
@@ -159,29 +125,8 @@ protected:
     void EmitColumnChanged(int column, const QSet<QUuid>& ids);
     void EmitDataChanged(int start_row, int end_row, int start_column, int end_column, const QModelIndex& parent);
 
-    void RequestDirectionRule(Node* node, bool value);
-    void RequestStatus(Node* node, int value);
-
-    void BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash, QHash<QUuid, QString>& leaf_path, QHash<QUuid, QString>& branch_path);
-    void BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash);
-
-    virtual void ClearTree();
-    virtual void RegisterNode(Node* node);
-    virtual void UnregisterNode(Node* node, Node* parent_node);
-    virtual void UpdateSubtreePath(const Node* node);
-
-    virtual void InitTreeData(const QHash<QUuid, Node*>& node_hash) { Q_UNUSED(node_hash) }
-
-    virtual QSet<QUuid> UpdateAncestorTotal(Node* node, const node::Delta& delta) const;
-    virtual void InitAncestorTotal(Node* node, const node::Delta& delta) const;
-
-    virtual QSet<QUuid>* UnitSet(NodeUnit unit)
-    {
-        Q_UNUSED(unit)
-        return nullptr;
-    }
-    virtual void ClearUnitSet() { }
-    virtual void InitUnitSet() { }
+    virtual void UnregisterNode(Node* node, Node* parent_node) = 0;
+    virtual void RegisterNode(Node* node) { Q_UNUSED(node) }
 
     template <typename Field, typename T> const Field& Value(QUuid node_id, Field T::* member) const
     {
@@ -203,51 +148,16 @@ protected:
 
 private:
     void InitRoot();
-    void InitLeafData();
     void FlushTimer(QUuid id);
-
-    QSet<QUuid> ExtractLeafIds(const Node* node) const;
-    void SyncLeafModel(const QSet<QUuid>& leaf_ids) const;
-
-    QSet<QUuid> SyncTotal(QUuid node_id, double initial_total, double final_total);
-
-    void UnitSetRemove(QUuid node_id, NodeUnit unit)
-    {
-        if (auto* set = UnitSet(unit)) {
-            set->remove(node_id);
-        }
-    }
-
-    void UnitSetInsert(QUuid node_id, NodeUnit unit)
-    {
-        if (auto* set = UnitSet(unit)) {
-            set->insert(node_id);
-        }
-    }
-
-    void SyncFilterModel(NodeUnit unit)
-    {
-        if (auto* model = unit_filter_models_.value(unit))
-            model->Refresh();
-    }
 
 protected:
     Node* root_ {};
     NodeHash node_hash_ {};
 
-    QHash<QUuid, QString> leaf_path_ {};
-    QHash<QUuid, QString> branch_path_ {};
-
-    ItemModel* leaf_model_ {};
-
     const Section section_ {};
     const QStringList header_ {};
 
-    // Reference to the separator in app_config
-    const QString& separator_;
-
     QHash<QUuid, PendingNodeUpdate> pending_updates_ {};
-    QHash<NodeUnit, IncludeSetFilterModel*> unit_filter_models_ {};
 };
 
 using CTreeModel = const TreeModel;

@@ -17,7 +17,7 @@ void MainWindow::InsertNodeFIPT(SectionContext* sc, const QModelIndex& parent_in
 
     Q_ASSERT_X(section != Section::kSale && section != Section::kPurchase, Q_FUNC_INFO, "InsertNodeFIPT must not be used in Sale or Purchase section");
 
-    auto tree_model { sc->tree_model };
+    auto* tree_model { static_cast<TreeModelManagement*>(sc->tree_model) };
     auto unit_model { sc->info.unit_model };
     auto* parent_node { sc->tree_model->GetNodeByIndex(parent_index) };
 
@@ -72,13 +72,13 @@ void MainWindow::RNodeLocate(Section section, QUuid node_id)
     auto* sc { GetSectionContext(section) };
     auto* tree_model { sc->tree_model };
 
-    // Only the Sale and Purchase sections load tree nodes on demand; all other
-    // sections load the full tree up front. If the node is not in the local
+    // Only the Sale, Purchase and Reimbursement sections load tree nodes on demand;
+    // all other sections load the full tree up front. If the node is not in the local
     // tree yet, request it from the server (AckNode) and return. The locate
     // request is dropped for this call.
     if (!tree_model->Contains(node_id)) {
-        if (section == Section::kSale || section == Section::kPurchase)
-            tree_model->AckNode(node_id);
+        if (IsBusinessSection(section))
+            static_cast<TreeModelBusiness*>(tree_model)->AckNode(node_id);
 
         return;
     }
@@ -118,10 +118,10 @@ void MainWindow::RMessage(QMessageBox::Icon icon, const QString& message)
 
 void MainWindow::EditNameFIPT()
 {
-    const Section section { sc_->section };
+    Q_ASSERT_X(sc_ && sc_->tree_widget && sc_->tree_view && sc_->tree_model, Q_FUNC_INFO, "SectionContext is not fully initialized");
 
-    Q_ASSERT_X(section != Section::kSale && section != Section::kPurchase, Q_FUNC_INFO, "EditNameFIPT must not be used in Sale or Purchase section");
-    Q_ASSERT_X(sc_ && sc_->tree_widget && sc_->tree_model, Q_FUNC_INFO, "SectionContext is not fully initialized");
+    const Section section { sc_->section };
+    Q_ASSERT_X(IsManagementSection(section), Q_FUNC_INFO, "EditNameFIPT must not be used outside Management sections");
 
     const auto index { sc_->tree_view->currentIndex() };
     if (!index.isValid())
@@ -130,7 +130,7 @@ void MainWindow::EditNameFIPT()
     auto* node { static_cast<Node*>(index.internalPointer()) };
     const auto node_id { node->id };
 
-    auto* model { sc_->tree_model };
+    auto* model { static_cast<TreeModelManagement*>(sc_->tree_model) };
 
     auto* parent_node { node->parent };
     QString parent_path { model->Path(parent_node->id) };

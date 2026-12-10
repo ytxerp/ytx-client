@@ -3,27 +3,9 @@
 #include "utils/nodeutils.h"
 
 TreeModelI::TreeModelI(Section section, const QStringList& header, CString& separator, QObject* parent)
-    : TreeModel(section, header, separator, parent)
+    : TreeModelManagement(section, header, separator, parent)
 {
-    leaf_model_ = new ItemModel(this);
-}
-
-QSet<QUuid>* TreeModelI::UnitSet(NodeUnit unit)
-{
-    switch (unit) {
-    case NodeUnit::IPosition:
-        return &pos_set_;
-    case NodeUnit::IItem:
-        return &itm_set_;
-    default:
-        return nullptr;
-    }
-}
-
-void TreeModelI::ClearUnitSet()
-{
-    pos_set_.clear();
-    itm_set_.clear();
+    InitUnitFilters({ NodeUnit::IPosition, NodeUnit::IItem });
 }
 
 void TreeModelI::sort(int column, Qt::SortOrder order)
@@ -207,4 +189,28 @@ Qt::ItemFlags TreeModelI::flags(const QModelIndex& index) const
     }
 
     return flags;
+}
+
+void TreeModelI::MergeNode(QUuid source_id, QUuid target_id)
+{
+    auto* source { GetNode(source_id) };
+    auto* target { GetNode(target_id) };
+
+    if (!source || !target)
+        return;
+
+    const node::Delta delta {
+        .initial = source->initial_total,
+        .final = source->final_total,
+    };
+
+    target->initial_total += delta.initial;
+    target->final_total += delta.final;
+
+    auto ids { UpdateAncestorTotal(target, delta) };
+    ids.insert(target_id);
+
+    EmitNumericChanged(ids);
+
+    DeleteNode(source_id);
 }

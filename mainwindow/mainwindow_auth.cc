@@ -8,6 +8,7 @@
 #include "global/tablesstation.h"
 #include "global/userprofile.h"
 #include "mainwindow.h"
+#include "tree/model/treemodelmanagement.h"
 #include "ui_mainwindow.h"
 #include "utils/mainwindowutils.h"
 #include "websocket/websocket.h"
@@ -156,8 +157,8 @@ void MainWindow::RFinishTreeSync()
 {
     qDebug() << Q_FUNC_INFO;
 
-    sc_p_.tree_model->SyncFilterModels();
-    sc_i_.tree_model->SyncFilterModels();
+    static_cast<TreeModelManagement*>(sc_p_.tree_model)->SyncFilterModels();
+    static_cast<TreeModelManagement*>(sc_i_.tree_model)->SyncFilterModels();
 
     tabWidget_currentChanged();
 }

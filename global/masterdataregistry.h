@@ -19,8 +19,6 @@
 
 #pragma once
 
-#include <QPointer>
-
 #include "enum/section.h"
 #include "tree/model/treemodel.h"
 #include "tree/model/treemodeli.h"
@@ -33,7 +31,7 @@ public:
         return instance;
     }
 
-    void RegisterTreeModel(Section section, const QPointer<TreeModel>& node) { tree_model_hash_.insert(section, node); }
+    void RegisterTreeModel(Section section, TreeModel* node) { tree_model_hash_.insert(section, node); }
 
     QString InventoryName(QUuid id) const
     {
@@ -45,7 +43,7 @@ public:
 
     QString InventoryPath(QUuid id) const
     {
-        if (auto model = tree_model_hash_.value(Section::kInventory))
+        if (auto* model = static_cast<TreeModelI*>(tree_model_hash_.value(Section::kInventory)))
             return model->Path(id);
 
         return {};
@@ -53,7 +51,7 @@ public:
 
     double InventoryUnitPrice(QUuid id) const
     {
-        if (auto* model = static_cast<TreeModelI*>(tree_model_hash_.value(Section::kInventory).data()))
+        if (auto* model = static_cast<TreeModelI*>(tree_model_hash_.value(Section::kInventory)))
             return model->UnitPrice(id);
 
         return {};
@@ -85,5 +83,5 @@ private:
     ~MasterDataRegistry() = default;
 
 private:
-    QHash<Section, QPointer<TreeModel>> tree_model_hash_ {};
+    QHash<Section, TreeModel*> tree_model_hash_ {};
 };

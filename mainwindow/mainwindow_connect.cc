@@ -2,12 +2,12 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
-void MainWindow::TreeConnectF(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub) const
+void MainWindow::TreeConnectF(QTreeView* tree_view, TreeModelManagement* tree_model, const EntryHub* entry_hub) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
     connect(tree_model, &TreeModel::SFreeWidget, this, &MainWindow::RFreeWidget, Qt::UniqueConnection);
 
     connect(entry_hub, &EntryHub::SDeleteEntryHash, TableSStation::Instance(), &TableSStation::RDeleteEntryHash, Qt::UniqueConnection);
@@ -20,19 +20,19 @@ void MainWindow::TreeConnectF(QTreeView* tree_view, TreeModel* tree_model, const
     connect(entry_hub, &EntryHub::SRefreshField, TableSStation::Instance(), &TableSStation::RRefreshField, Qt::UniqueConnection);
     connect(entry_hub, &EntryHub::SUpdateBalance, TableSStation::Instance(), &TableSStation::RUpdateBalance, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
 
     connect(ui->tabWidgetF, &QTabWidget::currentChanged, this, &MainWindow::tabWidget_currentChanged, Qt::UniqueConnection);
     connect(ui->tabWidgetF, &QTabWidget::tabBarDoubleClicked, this, &MainWindow::tabWidget_tabBarDoubleClicked, Qt::UniqueConnection);
     connect(ui->tabWidgetF, &QTabWidget::tabCloseRequested, this, &MainWindow::tabWidget_tabCloseRequestedFIPT, Qt::UniqueConnection);
 }
 
-void MainWindow::TreeConnectI(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub) const
+void MainWindow::TreeConnectI(QTreeView* tree_view, TreeModelManagement* tree_model, const EntryHub* entry_hub) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
     connect(tree_model, &TreeModel::SFreeWidget, this, &MainWindow::RFreeWidget, Qt::UniqueConnection);
 
     connect(entry_hub, &EntryHub::SDeleteEntryHash, TableSStation::Instance(), &TableSStation::RDeleteEntryHash, Qt::UniqueConnection);
@@ -45,19 +45,19 @@ void MainWindow::TreeConnectI(QTreeView* tree_view, TreeModel* tree_model, const
     connect(entry_hub, &EntryHub::SRefreshField, TableSStation::Instance(), &TableSStation::RRefreshField, Qt::UniqueConnection);
     connect(entry_hub, &EntryHub::SUpdateBalance, TableSStation::Instance(), &TableSStation::RUpdateBalance, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
 
     connect(ui->tabWidgetI, &QTabWidget::currentChanged, this, &MainWindow::tabWidget_currentChanged, Qt::UniqueConnection);
     connect(ui->tabWidgetI, &QTabWidget::tabBarDoubleClicked, this, &MainWindow::tabWidget_tabBarDoubleClicked, Qt::UniqueConnection);
     connect(ui->tabWidgetI, &QTabWidget::tabCloseRequested, this, &MainWindow::tabWidget_tabCloseRequestedFIPT, Qt::UniqueConnection);
 }
 
-void MainWindow::TreeConnectT(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub) const
+void MainWindow::TreeConnectT(QTreeView* tree_view, TreeModelManagement* tree_model, const EntryHub* entry_hub) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
     connect(tree_model, &TreeModel::SFreeWidget, this, &MainWindow::RFreeWidget, Qt::UniqueConnection);
 
     connect(entry_hub, &EntryHub::SDeleteEntryHash, TableSStation::Instance(), &TableSStation::RDeleteEntryHash, Qt::UniqueConnection);
@@ -70,14 +70,14 @@ void MainWindow::TreeConnectT(QTreeView* tree_view, TreeModel* tree_model, const
     connect(entry_hub, &EntryHub::SRefreshField, TableSStation::Instance(), &TableSStation::RRefreshField, Qt::UniqueConnection);
     connect(entry_hub, &EntryHub::SUpdateBalance, TableSStation::Instance(), &TableSStation::RUpdateBalance, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SDirectionRule, TableSStation::Instance(), &TableSStation::RDirectionRule, Qt::UniqueConnection);
 
     connect(ui->tabWidgetT, &QTabWidget::currentChanged, this, &MainWindow::tabWidget_currentChanged, Qt::UniqueConnection);
     connect(ui->tabWidgetT, &QTabWidget::tabBarDoubleClicked, this, &MainWindow::tabWidget_tabBarDoubleClicked, Qt::UniqueConnection);
     connect(ui->tabWidgetT, &QTabWidget::tabCloseRequested, this, &MainWindow::tabWidget_tabCloseRequestedFIPT, Qt::UniqueConnection);
 }
 
-void MainWindow::TreeConnectP(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub) const
+void MainWindow::TreeConnectP(QTreeView* tree_view, TreeModelManagement* tree_model, const EntryHub* entry_hub) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
@@ -87,7 +87,7 @@ void MainWindow::TreeConnectP(QTreeView* tree_view, TreeModel* tree_model, const
     connect(entry_hub, &EntryHub::SDetachEntry, TableSStation::Instance(), &TableSStation::RDetachEntry, Qt::UniqueConnection);
     connect(entry_hub, &EntryHub::SRefreshField, TableSStation::Instance(), &TableSStation::RRefreshField, Qt::UniqueConnection);
 
-    connect(tree_model, &TreeModel::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
+    connect(tree_model, &TreeModelManagement::SUpdateName, this, &MainWindow::RUpdateName, Qt::UniqueConnection);
     connect(tree_model, &TreeModel::SFreeWidget, this, &MainWindow::RFreeWidget, Qt::UniqueConnection);
 
     connect(ui->tabWidgetP, &QTabWidget::currentChanged, this, &MainWindow::tabWidget_currentChanged, Qt::UniqueConnection);
@@ -95,7 +95,7 @@ void MainWindow::TreeConnectP(QTreeView* tree_view, TreeModel* tree_model, const
     connect(ui->tabWidgetP, &QTabWidget::tabCloseRequested, this, &MainWindow::tabWidget_tabCloseRequestedFIPT, Qt::UniqueConnection);
 }
 
-void MainWindow::TreeConnectO(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub, Section section) const
+void MainWindow::TreeConnectO(QTreeView* tree_view, TreeModelBusiness* tree_model, const EntryHub* entry_hub, Section section) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
@@ -109,7 +109,7 @@ void MainWindow::TreeConnectO(QTreeView* tree_view, TreeModel* tree_model, const
     connect(tab_widget, &QTabWidget::tabCloseRequested, this, &MainWindow::tabWidget_tabCloseRequestedO, Qt::UniqueConnection);
 }
 
-void MainWindow::TreeConnectR(QTreeView* tree_view, TreeModel* tree_model, const EntryHub* entry_hub) const
+void MainWindow::TreeConnectR(QTreeView* tree_view, TreeModelBusiness* tree_model, const EntryHub* entry_hub) const
 {
     connect(tree_view, &QTreeView::doubleClicked, this, &MainWindow::RTreeViewDoubleClicked, Qt::UniqueConnection);
     connect(tree_view, &QTreeView::customContextMenuRequested, this, &MainWindow::RTreeViewCustomContextMenuRequested, Qt::UniqueConnection);
@@ -123,8 +123,7 @@ void MainWindow::TreeConnectR(QTreeView* tree_view, TreeModel* tree_model, const
 
 void MainWindow::TableConnectF(TableModelDouble* table_model) const
 {
-    auto tree_model { sc_f_.tree_model };
-    auto entry_hub { sc_f_.entry_hub };
+    auto* entry_hub { sc_f_.entry_hub };
 
     connect(table_model, &TableModel::STransferEntry, entry_hub, &EntryHub::RTransferEntry);
 
@@ -136,8 +135,7 @@ void MainWindow::TableConnectF(TableModelDouble* table_model) const
 
 void MainWindow::TableConnectI(TableModelDouble* table_model) const
 {
-    auto tree_model { sc_i_.tree_model };
-    auto entry_hub { sc_i_.entry_hub };
+    auto* entry_hub { sc_i_.entry_hub };
 
     connect(table_model, &TableModel::STransferEntry, entry_hub, &EntryHub::RTransferEntry);
 
@@ -149,8 +147,7 @@ void MainWindow::TableConnectI(TableModelDouble* table_model) const
 
 void MainWindow::TableConnectT(TableModelDouble* table_model) const
 {
-    auto tree_model { sc_t_.tree_model };
-    auto entry_hub { sc_t_.entry_hub };
+    auto* entry_hub { sc_t_.entry_hub };
 
     connect(table_model, &TableModel::STransferEntry, entry_hub, &EntryHub::RTransferEntry);
 

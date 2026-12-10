@@ -20,7 +20,7 @@
 #pragma once
 
 #include "delegate/styleditemdelegate.h"
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 
 class NodePathR : public StyledItemDelegate {
 public:
@@ -29,5 +29,5 @@ public:
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override;
 
 private:
-    CTreeModel* tree_model_ {};
+    const TreeModelManagement* tree_model_ {};
 };

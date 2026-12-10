@@ -1,14 +1,10 @@
 #include "treemodelo.h"
 
-#include <QJsonArray>
-
 #include "global/masterdataregistry.h"
-#include "global/nodepool.h"
 #include "utils/nodeutils.h"
-#include "utils/pathutils.h"
 
-TreeModelO::TreeModelO(Section section, const QStringList& header, CString& separator, QObject* parent)
-    : TreeModel(section, header, separator, parent)
+TreeModelO::TreeModelO(Section section, const QStringList& header, QObject* parent)
+    : TreeModelBusiness(section, header, parent)
 {
 }
 
@@ -44,28 +40,6 @@ void TreeModelO::SyncStatus(QUuid node_id, int status, int version)
     const auto ids { UpdateAncestorTotal(node, delta) };
 
     EmitNumericChanged(ids);
-}
-
-void TreeModelO::UpdateName(QUuid node_id, const QString& name, int version)
-{
-    const auto index { GetIndex(node_id) };
-    if (!index.isValid())
-        return;
-
-    auto* node { static_cast<Node*>(index.internalPointer()) };
-    if (!node)
-        return;
-
-    if (node->kind != NodeKind::kBranch)
-        return;
-
-    node->name = name;
-    node->version = version;
-
-    const int column { std::to_underlying(NodeEnumO::kName) };
-    const int row { index.row() };
-
-    EmitDataChanged(row, row, column, column, index.parent());
 }
 
 void TreeModelO::InsertSettlement(const QSet<QUuid>& settled_set, QUuid settlement_id)
@@ -105,26 +79,6 @@ void TreeModelO::RecallSettlement(QUuid settlement_id)
 
         d_node->settlement_id = QUuid();
         d_node->version += 1;
-    }
-}
-
-void TreeModelO::UnregisterNode(Node* node, Node* parent_node)
-{
-    const auto node_id { node->id };
-    auto* d_node { DerivedPtr<NodeO>(node) };
-    const NodeKind kind { d_node->kind };
-
-    switch (kind) {
-    case NodeKind::kBranch:
-        for (auto* child : std::as_const(node->children)) {
-            child->parent = parent_node;
-            parent_node->children.emplace_back(child);
-        }
-
-        break;
-    case NodeKind::kLeaf:
-        emit SFreeWidget(section_, node_id);
-        break;
     }
 }
 
@@ -446,29 +400,4 @@ bool TreeModelO::moveRows(const QModelIndex& sourceParent, int sourceRow, int co
     EmitNumericChanged(ids_destination.unite(ids_source));
 
     return true;
-}
-
-void TreeModelO::SyncTree(const QJsonObject& data)
-{
-    QHash<QUuid, Node*> new_hash {};
-
-    BuildTreeData(data, new_hash);
-
-    beginResetModel();
-
-    ClearTree();
-
-    node_hash_ = std::move(new_hash);
-
-    path::AttachRootNodes(node_hash_, root_);
-    node::SortSubtree(root_, [](const Node* lhs, const Node* rhs) { return utils::CompareString(lhs->name, rhs->name, Qt::AscendingOrder); });
-
-    endResetModel();
-}
-
-void TreeModelO::ClearTree()
-{
-    NodePool::Instance().Recycle(node_hash_, section_);
-
-    root_->children.clear();
 }

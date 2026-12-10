@@ -19,9 +19,9 @@
 
 #pragma once
 
-#include "tree/model/treemodel.h"
+#include "treemodelmanagement.h"
 
-class TreeModelI final : public TreeModel {
+class TreeModelI final : public TreeModelManagement {
     Q_OBJECT
 
 public:
@@ -35,12 +35,5 @@ public:
     Qt::ItemFlags flags(const QModelIndex& index) const override;
 
     double UnitPrice(QUuid node_id) const { return Value(node_id, &NodeI::unit_price); }
-
-protected:
-    QSet<QUuid>* UnitSet(NodeUnit unit) override;
-    void ClearUnitSet() override;
-
-private:
-    QSet<QUuid> pos_set_ {}; // Set of all nodes that are position-unit
-    QSet<QUuid> itm_set_ {}; // Set of all nodes that are item-unit
+    void MergeNode(QUuid source_id, QUuid target_id);
 };

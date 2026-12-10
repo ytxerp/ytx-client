@@ -9,6 +9,7 @@
 #include "entryhub/entryhubi.h"
 #include "entryhub/entryhubp.h"
 #include "global/userprofile.h"
+#include "tree/model/treemodeli.h"
 #include "tree/model/treemodelo.h"
 #include "tree/model/treemodelp.h"
 #include "utils/mainwindowutils.h"
@@ -575,7 +576,7 @@ void WebSocket::PeriodClose(const QJsonObject& obj)
     }
 
     {
-        auto tree_model { tree_model_hash_.value(section) };
+        auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
         tree_model->SyncTotalArray(total_array);
     }
 }
@@ -795,8 +796,8 @@ void WebSocket::DeleteLeaf(const QJsonObject& obj)
 
     const auto leaf_entry { ParseLinkedEntry(linked_entry_obj) };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     entry_hub->DeleteDoubleLeaf(leaf_entry);
     tree_model->SyncTotalArray(total_array);
@@ -865,7 +866,7 @@ void WebSocket::MergeLeaf(const QJsonObject& obj)
             entry_hub_p->ReplaceInternalInventoryRef(source_node_id, target_node_id);
     }
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelI*>(tree_model_hash_.value(section)) };
     tree_model->MergeNode(source_node_id, target_node_id);
 }
 
@@ -877,7 +878,7 @@ void WebSocket::UpdateEntry(const QJsonObject& obj)
     const QJsonObject update { obj.value(kUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(!entry_id.isNull());
@@ -901,8 +902,8 @@ void WebSocket::UpdateEntryLinkedNode(const QJsonObject& obj)
     const InputSide input_side { obj.value(kInputSide).toInt() };
     const QJsonObject update { obj.value(kUpdate).toObject() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     const QJsonObject lhs_total { obj.value(kLhsTotal).toObject() };
     const QJsonObject rhs_total { obj.value(kRhsTotal).toObject() };
@@ -931,8 +932,8 @@ void WebSocket::UpdateEntryRate(const QJsonObject& obj)
     const InputSide input_side { obj.value(kInputSide).toInt() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(tree_model);
@@ -957,8 +958,8 @@ void WebSocket::UpdateEntryNumeric(const QJsonObject& obj)
     const QJsonObject update { obj.value(kUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(tree_model);
@@ -1046,8 +1047,8 @@ void WebSocket::InsertEntry(const QJsonObject& obj)
 
     const QJsonObject entry { obj.value(kEntry).toObject() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(tree_model);
@@ -1099,8 +1100,8 @@ void WebSocket::DeleteEntry(const QJsonObject& obj)
     const Section section { obj.value(kSection).toInt() };
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(tree_model);
@@ -1133,7 +1134,7 @@ void WebSocket::UpdateNodeDirectionRule(const QJsonObject& obj)
     const bool direction_rule { obj.value(kDirectionRule).toBool() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_hash_.value(section)) };
     Q_ASSERT(tree_model);
 
     tree_model->UpdateDirectionRule(node_id, direction_rule, version);

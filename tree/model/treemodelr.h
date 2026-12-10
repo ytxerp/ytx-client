@@ -19,38 +19,28 @@
 
 #pragma once
 
-#include <QAbstractItemModel>
-#include <QJsonObject>
+#include "treemodelbusiness.h"
+#include "utils/delta.h"
 
-#include "tree/model/treemodel.h"
-
-class TreeModelR final : public TreeModel {
+class TreeModelR final : public TreeModelBusiness {
     Q_OBJECT
 
 public:
-    explicit TreeModelR(Section section, const QStringList& header, CString& separator, QObject* parent = nullptr);
+    explicit TreeModelR(Section section, const QStringList& header, QObject* parent = nullptr);
     ~TreeModelR() override = default;
 
 public:
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) override;
-
     void sort(int column, Qt::SortOrder order) override;
     Qt::ItemFlags flags(const QModelIndex& index) const override;
     bool moveRows(const QModelIndex& sourceParent, int sourceRow, int count, const QModelIndex& destinationParent, int destinationChild) override;
 
-    void SyncTree(const QJsonObject& data) override;
-    void UpdateName(QUuid node_id, const QString& name, int version) override;
     void SyncStatus(QUuid node_id, int status, int version) override;
 
 protected:
-    void RegisterNode(Node* node) override { Q_UNUSED(node) }
-    void UnregisterNode(Node* node, Node* parent_node) override;
-    void UpdateSubtreePath(const Node* node) override { Q_UNUSED(node) }
-
     void InitTreeData(const QHash<QUuid, Node*>& node_hash) override;
-    void ClearTree() override;
 
-    QSet<QUuid> UpdateAncestorTotal(Node* node, const node::Delta& delta) const override;
-    void InitAncestorTotal(Node* node, const node::Delta& delta) const override;
+    QSet<QUuid> UpdateAncestorTotal(Node* node, const node::Delta& delta) const;
+    void InitAncestorTotal(Node* node, const node::Delta& delta) const;
 };

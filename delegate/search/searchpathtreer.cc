@@ -2,7 +2,7 @@
 
 SearchPathTreeR::SearchPathTreeR(CTreeModel* model, QObject* parent)
     : StyledItemDelegate { parent }
-    , model_ { model }
+    , model_ { static_cast<const TreeModelManagement*>(model) }
 {
 }
 

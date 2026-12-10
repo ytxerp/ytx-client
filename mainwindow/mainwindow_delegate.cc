@@ -215,7 +215,7 @@ void MainWindow::TreeDelegateO(QTreeView* tree_view, CSectionInfo& info, CSectio
     tree_view->setItemDelegateForColumn(std::to_underlying(NodeEnumO::kColor), color);
 }
 
-void MainWindow::TableDelegateF(QTableView* table_view, TreeModel* tree_model, CSectionConfig& config, QUuid node_id) const
+void MainWindow::TableDelegateF(QTableView* table_view, TreeModelManagement* tree_model, CSectionConfig& config, QUuid node_id) const
 {
     auto* issued_time { new IssuedTime(config.date_format, true, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kIssuedTime), issued_time);
@@ -257,7 +257,7 @@ void MainWindow::TableDelegateF(QTableView* table_view, TreeModel* tree_model, C
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumF::kLockStatus), lock_status);
 }
 
-void MainWindow::TableDelegateI(QTableView* table_view, TreeModel* tree_model, CSectionConfig& config, QUuid node_id) const
+void MainWindow::TableDelegateI(QTableView* table_view, TreeModelManagement* tree_model, CSectionConfig& config, QUuid node_id) const
 {
     auto* issued_time { new IssuedTime(config.date_format, false, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kIssuedTime), issued_time);
@@ -296,7 +296,7 @@ void MainWindow::TableDelegateI(QTableView* table_view, TreeModel* tree_model, C
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kLockStatus), lock_status);
 }
 
-void MainWindow::TableDelegateT(QTableView* table_view, TreeModel* tree_model, CSectionConfig& config, QUuid node_id) const
+void MainWindow::TableDelegateT(QTableView* table_view, TreeModelManagement* tree_model, CSectionConfig& config, QUuid node_id) const
 {
     auto* issued_time { new IssuedTime(config.date_format, false, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnum::kIssuedTime), issued_time);
@@ -355,7 +355,7 @@ void MainWindow::TableDelegateP(QTableView* table_view, CSectionConfig& config) 
         QEvent::MouseButtonRelease, std::to_underlying(MarkStatus::kUnmarked), std::to_underlying(MarkStatus::kMarked), table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kMarkStatus), status);
 
-    auto tree_model_i { sc_i_.tree_model };
+    auto* tree_model_i { static_cast<TreeModelManagement*>(sc_i_.tree_model) };
     auto* itm_filter_model { tree_model_i->IncludeUnit(NodeUnit::IItem) };
     auto* internal_sku { new FilterUnit(tree_model_i->LeafPath(), itm_filter_model, table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(EntryEnumP::kRhsNode), internal_sku);
@@ -366,7 +366,7 @@ void MainWindow::TableDelegateP(QTableView* table_view, CSectionConfig& config) 
 
 void MainWindow::TableDelegateO(QTableView* table_view, CSectionConfig& config, Section section) const
 {
-    auto tree_model_i { sc_i_.tree_model };
+    auto* tree_model_i { static_cast<TreeModelManagement*>(sc_i_.tree_model) };
     auto* itm_filter_model { tree_model_i->IncludeUnit(NodeUnit::IItem) };
 
     auto* issued_time { new IssuedTimeR(datetime_format::kTime, table_view) };
@@ -573,7 +573,8 @@ void MainWindow::DelegatePeriodClose(QTableView* table_view) const
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kLhsRate), rate);
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kRhsRate), rate);
 
-    auto* path { new SearchPathTableR(sc_f_.tree_model->LeafPath(), table_view) };
+    auto* tree_model_f { static_cast<TreeModelManagement*>(sc_f_.tree_model) };
+    auto* path { new SearchPathTableR(tree_model_f->LeafPath(), table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kLhsNode), path);
     table_view->setItemDelegateForColumn(std::to_underlying(FullEntryEnumF::kRhsNode), path);
 
@@ -592,7 +593,8 @@ void MainWindow::DelegatePeriodClose(QTableView* table_view) const
 
 void MainWindow::DelegateInventoryHeat(QTableView* table_view) const
 {
-    auto* path { new SearchPathTableR(sc_i_.tree_model->LeafPath(), table_view) };
+    auto* tree_model_i { static_cast<TreeModelManagement*>(sc_i_.tree_model) };
+    auto* path { new SearchPathTableR(tree_model_i->LeafPath(), table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(inventory_heat::RowField::kInventoryNode), path);
 
     auto* quantity { new DoubleR(sc_i_.section_config.quantity_decimal, string_const::kEightDigits, table_view) };
@@ -604,7 +606,8 @@ void MainWindow::DelegateInventoryHeat(QTableView* table_view) const
 
 void MainWindow::DelegatePartnerHeat(QTableView* table_view) const
 {
-    auto* path { new SearchPathTableR(sc_p_.tree_model->LeafPath(), table_view) };
+    auto* tree_model_p { static_cast<TreeModelManagement*>(sc_p_.tree_model) };
+    auto* path { new SearchPathTableR(tree_model_p->LeafPath(), table_view) };
     table_view->setItemDelegateForColumn(std::to_underlying(partner_heat::RowField::kPartnerNode), path);
 
     auto* quantity { new DoubleR(sc_p_.section_config.quantity_decimal, string_const::kEightDigits, table_view) };
@@ -671,7 +674,8 @@ void MainWindow::DelegateCashFlowStatementCarrier(QTreeView* view) const
     auto* direction_rule { new BoolStringR(info.rule_map, view) };
     view->setItemDelegateForColumn(std::to_underlying(cash_flow::RowField::kDirectionRule), direction_rule);
 
-    auto* name { new CashFlowNameR(sc_f_.tree_model->LeafPath(), view) };
+    auto* tree_model_f { static_cast<TreeModelManagement*>(sc_f_.tree_model) };
+    auto* name { new CashFlowNameR(tree_model_f->LeafPath(), view) };
     view->setItemDelegateForColumn(std::to_underlying(cash_flow::RowField::kName), name);
 }
 

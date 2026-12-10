@@ -10,7 +10,7 @@
 LeafMergeDialog::LeafMergeDialog(TreeModel* tree_model, QWidget* parent)
     : QDialog(parent)
     , ui(new Ui::LeafMergeDialog)
-    , tree_model_ { tree_model }
+    , tree_model_ { static_cast<TreeModelManagement*>(tree_model) }
 {
     ui->setupUi(this);
     SignalBlocker blocker(this);

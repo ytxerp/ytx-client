@@ -48,10 +48,10 @@ void MainWindow::UpdateAppConfig(CAppConfig& app)
     Q_ASSERT(!old_separator.isEmpty());
 
     if (old_separator != new_separator) {
-        sc_f_.tree_model->UpdateSeparator(old_separator, new_separator);
-        sc_p_.tree_model->UpdateSeparator(old_separator, new_separator);
-        sc_i_.tree_model->UpdateSeparator(old_separator, new_separator);
-        sc_t_.tree_model->UpdateSeparator(old_separator, new_separator);
+        static_cast<TreeModelManagement*>(sc_f_.tree_model)->UpdateSeparator(old_separator, new_separator);
+        static_cast<TreeModelManagement*>(sc_p_.tree_model)->UpdateSeparator(old_separator, new_separator);
+        static_cast<TreeModelManagement*>(sc_i_.tree_model)->UpdateSeparator(old_separator, new_separator);
+        static_cast<TreeModelManagement*>(sc_t_.tree_model)->UpdateSeparator(old_separator, new_separator);
 
         auto* tab_widget { sc_->tab_widget };
         int count { tab_widget->count() };

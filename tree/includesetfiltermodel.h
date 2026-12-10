@@ -24,7 +24,7 @@
 
 class IncludeSetFilterModel final : public QSortFilterProxyModel {
 public:
-    explicit IncludeSetFilterModel(const QSet<QUuid>* set, QObject* parent = nullptr)
+    explicit IncludeSetFilterModel(const QSet<QUuid>& set, QObject* parent = nullptr)
         : QSortFilterProxyModel { parent }
         , set_ { set }
     {
@@ -42,9 +42,9 @@ protected:
         const QModelIndex index { sourceModel()->index(source_row, 0, source_parent) };
         const QUuid id { index.data(Qt::UserRole).toUuid() };
 
-        return set_->contains(id);
+        return set_.contains(id);
     }
 
 private:
-    const QSet<QUuid>* set_ {};
+    const QSet<QUuid>& set_;
 };

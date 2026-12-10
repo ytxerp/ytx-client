@@ -23,7 +23,7 @@
 #include <QTreeView>
 
 #include "incomestatementmodel.h"
-#include "tree/model/treemodel.h"
+#include "tree/model/treemodelmanagement.h"
 #include "utils/daterange.h"
 
 namespace Ui {
@@ -63,7 +63,7 @@ private:
     const QUuid widget_id_ {};
 
     income_statement::Model* model_ {};
-    CTreeModel* tree_model_ {};
+    const TreeModelManagement* tree_model_ {};
 
     QTimer* cooldown_timer_ { nullptr };
 };

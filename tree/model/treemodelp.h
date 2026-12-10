@@ -19,9 +19,9 @@
 
 #pragma once
 
-#include "tree/model/treemodel.h"
+#include "treemodelmanagement.h"
 
-class TreeModelP final : public TreeModel {
+class TreeModelP final : public TreeModelManagement {
     Q_OBJECT
 
 public:
@@ -37,15 +37,8 @@ public:
     void UpdateAmount(QUuid node_id, double initial_delta);
 
 protected:
-    QSet<QUuid>* UnitSet(NodeUnit unit) override;
-    void ClearUnitSet() override;
     void InitUnitSet() override;
 
     QSet<QUuid> UpdateAncestorTotal(Node* node, const node::Delta& delta) const override;
     void InitAncestorTotal(Node* node, const node::Delta& delta) const override;
-
-private:
-    QSet<QUuid> cset_ {}; // Set of all nodes that are customer unit
-    QSet<QUuid> vset_ {}; // Set of all nodes that are vendor unit
-    QSet<QUuid> eset_ {}; // Set of all nodes that are employee unit
 };

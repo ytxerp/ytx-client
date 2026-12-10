@@ -111,7 +111,10 @@ void SearchDialog::InitDelegate()
     tree_path_ = new SearchPathTreeR(tree_model_, this);
     check_ = new StatusR(std::to_underlying(MarkStatus::kMarked), this);
     color_ = new ColorR(this);
-    table_path_ = new SearchPathTableR(tree_model_->LeafPath(), this);
+
+    auto* tree_model { static_cast<const TreeModelManagement*>(tree_model_) };
+    table_path_ = new SearchPathTableR(tree_model->LeafPath(), this);
+
     issued_time_ = new IssuedTimeR(config_.date_format, this);
     document_ = new DocumentR(this);
     tag_ = new TagDelegate(tag_icon_hash_, this);

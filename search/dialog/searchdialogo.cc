@@ -29,7 +29,8 @@ void SearchDialogO::TreeViewDelegate(QTableView* view)
     view->setItemDelegateForColumn(std::to_underlying(NodeEnumO::kDocument), document_);
     view->setItemDelegateForColumn(std::to_underlying(NodeEnumO::kStatus), check_);
 
-    auto* partner_name { new SearchPathTableR(partner_->LeafPath(), view) };
+    auto* tree_model { static_cast<const TreeModelManagement*>(partner_) };
+    auto* partner_name { new SearchPathTableR(tree_model->LeafPath(), view) };
     view->setItemDelegateForColumn(std::to_underlying(NodeEnumO::kEmployeeId), partner_name);
 }
 
@@ -43,6 +44,7 @@ void SearchDialogO::TableViewDelegate(QTableView* view)
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumO::kDocument), document_);
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumO::kIssuedTime), issued_time_);
 
-    auto* item_name { new SearchPathTableR(inventory_->LeafPath(), view) };
+    auto* tree_model { static_cast<const TreeModelManagement*>(inventory_) };
+    auto* item_name { new SearchPathTableR(tree_model->LeafPath(), view) };
     view->setItemDelegateForColumn(std::to_underlying(EntryEnumO::kRhsNode), item_name);
 }

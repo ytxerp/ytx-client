@@ -2,6 +2,7 @@
 
 #include "component/constantwebsocket.h"
 #include "component/signalblocker.h"
+#include "tree/model/treemodelmanagement.h"
 #include "ui_settlementsecondarywidget.h"
 #include "utils/mainwindowutils.h"
 #include "websocket/jsongen.h"
@@ -44,7 +45,8 @@ void SettlementSecondaryWidget::RSyncAmount(double amount)
 
 void SettlementSecondaryWidget::InitWidget()
 {
-    auto* pmodel { tree_model_p_->IncludeUnit(section_ == Section::kSale ? NodeUnit::PCustomer : NodeUnit::PVendor) };
+    auto* tree_model { static_cast<TreeModelManagement*>(tree_model_p_) };
+    auto* pmodel { tree_model->IncludeUnit(section_ == Section::kSale ? NodeUnit::PCustomer : NodeUnit::PVendor) };
     ui->comboPartner->setModel(pmodel);
     ui->comboPartner->setCurrentIndex(-1);
 

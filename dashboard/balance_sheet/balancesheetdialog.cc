@@ -15,7 +15,7 @@ BalanceSheetDialog::BalanceSheetDialog(CTreeModel* tree_model, QUuid widget_id, 
     , ui(new Ui::BalanceSheetDialog)
     , range_ { DefaultRange() }
     , widget_id_ { widget_id }
-    , tree_model_ { tree_model }
+    , tree_model_ { static_cast<const TreeModelManagement*>(tree_model) }
 {
     ui->setupUi(this);
     SignalBlocker blocker(this);

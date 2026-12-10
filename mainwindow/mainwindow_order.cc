@@ -219,7 +219,7 @@ void MainWindow::OpenNodeTabO(SectionContext* sc, NodeO* node)
     auto* table_model { new TableModelO(table_model_arg, this) };
 
     // Prepare dependencies
-    auto tree_model_p { sc_p_.tree_model };
+    auto* tree_model_p { static_cast<TreeModelManagement*>(sc_p_.tree_model) };
 
     auto* pmodel { tree_model_p->IncludeUnit(section == Section::kSale ? NodeUnit::PCustomer : NodeUnit::PVendor) };
     auto* emodel { tree_model_p->IncludeUnit(NodeUnit::PEmployee) };
@@ -284,7 +284,7 @@ void MainWindow::EntryLocateO(Section section, QUuid entry_id, QUuid lhs_node_id
         return;
     }
 
-    auto* tree_model { sc->tree_model };
+    auto* tree_model { static_cast<TreeModelBusiness*>(sc->tree_model) };
     if (!tree_model->Contains(lhs_node_id))
         tree_model->AckNode(lhs_node_id);
 

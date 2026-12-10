@@ -14,7 +14,7 @@ PeriodCloseDialog::PeriodCloseDialog(CTreeModel* tree_model, const QStringList& 
     : QDialog(parent)
     , ui(new Ui::PeriodCloseDialog)
     , section_ { Section::kFinance }
-    , tree_model_ { tree_model }
+    , tree_model_ { static_cast<const TreeModelManagement*>(tree_model) }
 {
     ui->setupUi(this);
     SignalBlocker blocker(this);
