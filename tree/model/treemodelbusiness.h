@@ -38,7 +38,8 @@ public:
     void Reset() override;
 
     // Ytx's
-    void AckNode(QUuid node_id) const;
+    bool Contains(QUuid node_id) const { return node_hash_.contains(node_id); }
+    bool EnsureNode(QUuid node_id) const;
 
 protected:
     void BuildTreeData(const QJsonObject& data, QHash<QUuid, Node*>& node_hash);

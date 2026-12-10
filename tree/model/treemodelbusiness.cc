@@ -44,13 +44,15 @@ void TreeModelBusiness::Reset()
     endResetModel();
 }
 
-void TreeModelBusiness::AckNode(QUuid node_id) const
+bool TreeModelBusiness::EnsureNode(QUuid node_id) const
 {
     if (node_hash_.contains(node_id))
-        return;
+        return true;
 
     const auto message { JsonGen::NodeFetch(section_, node_id) };
     WebSocket::Instance()->SendMessage(WsKey::kNodeFetch, message);
+
+    return false;
 }
 
 void TreeModelBusiness::SyncTree(const QJsonObject& data)

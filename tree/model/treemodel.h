@@ -101,7 +101,6 @@ public:
     void FlushTimers();
     void RestoreSyncState(QUuid node_id);
 
-    inline bool Contains(QUuid node_id) const { return node_hash_.contains(node_id); }
     inline Node* GetNode(QUuid node_id) const
     {
         auto* node { node_hash_.value(node_id, nullptr) };

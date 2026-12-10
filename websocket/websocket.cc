@@ -442,7 +442,7 @@ void WebSocket::OnPermissionDenyNode(const QJsonObject& obj)
     const Section section { obj.value(kSection).toInt() };
     const QUuid node_id { obj.value(kId).toString() };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     Q_ASSERT(tree_model != nullptr);
 
     tree_model->RestoreSyncState(node_id);
@@ -474,7 +474,7 @@ void WebSocket::InsertNode(const QJsonObject& obj)
     const auto descendant { QUuid(path_obj.value(kDescendant).toString()) };
     const auto ancestor { QUuid(path_obj.value(kAncestor).toString()) };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
 
     tree_model->SyncNode(ancestor, node_obj);
 
@@ -495,7 +495,7 @@ void WebSocket::UpdateNode(const QJsonObject& obj)
     const QJsonObject update { obj.value(kUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     Q_ASSERT(tree_model != nullptr);
 
     if (session_id == session_id_) {
@@ -523,7 +523,7 @@ void WebSocket::MoveNode(const QJsonObject& obj)
         return;
     }
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
 
     if (session_id != session_id_)
         tree_model->MoveNode(ancestor, descendant);
@@ -534,7 +534,7 @@ void WebSocket::SyncTree(const QJsonObject& obj)
     Q_ASSERT(obj.contains(kSection));
 
     const Section section { obj.value(kSection).toInt() };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     tree_model->SyncTree(obj);
 }
 
@@ -570,7 +570,7 @@ void WebSocket::PeriodClose(const QJsonObject& obj)
     const QUuid summary_node_id { obj.value(kSummaryNodeId).toString() };
 
     {
-        auto entry_hub { entry_hub_hash_.value(section) };
+        auto* entry_hub { entry_hub_hash_.value(section) };
         entry_hub->FetchTable(summary_node_id, entry_array);
         entry_hub->PeriodClose(entry_array);
     }
@@ -592,7 +592,7 @@ void WebSocket::FetchTree(const QJsonObject& obj)
     Q_ASSERT(obj.contains(kSection));
 
     const Section section { obj.value(kSection).toInt() };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     tree_model->SyncTree(obj);
 }
 
@@ -608,7 +608,7 @@ void WebSocket::FetchTable(const QJsonObject& obj)
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
     const QJsonArray array = obj.value(kEntryArray).toArray();
 
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
     entry_hub->FetchTable(node_id, array);
 
     if (!entry_id.isNull())
@@ -628,7 +628,7 @@ void WebSocket::FetchNode(const QJsonObject& obj)
     const QJsonObject leaf_obj { obj.value(kNode).toObject() };
     const QUuid ancestor { QUuid(obj.value(kAncestor).toString()) };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     tree_model->SyncNode(ancestor, leaf_obj);
 
     emit SNodeLocate(section, node_id);
@@ -813,7 +813,7 @@ void WebSocket::DeletePartnerLeaf(const QJsonObject& obj)
     const auto leaf_entry { ParseLinkedEntryP(linked_entry_array) };
 
     auto* entry_hub { static_cast<EntryHubP*>(entry_hub_hash_.value(section)) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
 
     entry_hub->DeleteSingleLeaf(leaf_entry);
     tree_model->DeleteNode(node_id);
@@ -824,7 +824,7 @@ void WebSocket::CommitDeleteNode(const QJsonObject& obj)
     const Section section { obj.value(kSection).toInt() };
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     tree_model->DeleteNode(node_id);
 }
 
@@ -976,7 +976,7 @@ void WebSocket::UpdateEntryNumeric(const QJsonObject& obj)
 void WebSocket::UpdateEntryLocked(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
     const int version { obj.value(kVersion).toInt() };
     const bool is_locked { obj.value(kLockStatus).toBool() };
@@ -989,7 +989,7 @@ void WebSocket::UpdateEntryLocked(const QJsonObject& obj)
 void WebSocket::OnPermissionDenyEntry(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
 
     Q_ASSERT(entry_hub);
@@ -1001,7 +1001,7 @@ void WebSocket::OnPermissionDenyEntry(const QJsonObject& obj)
 void WebSocket::OnEntriesLock(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
     const LockOperation operation { obj.value(kOperation).toInt() };
 
@@ -1076,8 +1076,8 @@ void WebSocket::InsertPartnerEntry(const QJsonObject& obj)
 
     const QJsonObject entry { obj.value(kEntry).toObject() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
 
     Q_ASSERT(entry_hub);
     Q_ASSERT(tree_model);
@@ -1120,7 +1120,7 @@ void WebSocket::DeletePartnerEntry(const QJsonObject& obj)
     const Section section { obj.value(kSection).toInt() };
     const auto entry_id { QUuid(obj.value(kEntryId).toString()) };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
 
     Q_ASSERT(entry_hub);
 
@@ -1147,7 +1147,7 @@ void WebSocket::UpdateNodeStatus(const QJsonObject& obj)
     const int status { obj.value(kStatus).toInt() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     Q_ASSERT(tree_model);
 
     tree_model->SyncStatus(node_id, status, version);
@@ -1160,7 +1160,7 @@ void WebSocket::UpdateNodeName(const QJsonObject& obj)
     const auto name { obj.value(kName).toString() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto tree_model { tree_model_hash_.value(section) };
+    auto* tree_model { tree_model_hash_.value(section) };
     Q_ASSERT(tree_model);
 
     tree_model->UpdateName(node_id, name, version);
@@ -1184,7 +1184,7 @@ void WebSocket::UpdateOrder(const QJsonObject& obj)
     const auto node_update { obj.value(kNodeUpdate).toObject() };
     const int version { obj.value(kVersion).toInt() };
 
-    auto model { tree_model_hash_.value(section) };
+    auto* model = static_cast<TreeModelO*>(tree_model_hash_.value(section));
     Q_ASSERT(model != nullptr);
 
     if (!model->Contains(node_id))
@@ -1208,7 +1208,7 @@ void WebSocket::InsertOrder(const QJsonObject& obj)
     const auto ancestor { QUuid(path_obj.value(kAncestor).toString()) };
     const auto node_id { QUuid(node_obj.value(kId).toString()) };
 
-    auto model { tree_model_hash_.value(section) };
+    auto* model { tree_model_hash_.value(section) };
     Q_ASSERT(model != nullptr);
 
     model->SyncNode(ancestor, node_obj);
@@ -1264,7 +1264,7 @@ void WebSocket::InsertReimbursement(const QJsonObject& obj)
     const auto node_id { QUuid(node_obj.value(kId).toString()) };
     const int version { node_obj.value(kVersion).toInt() };
 
-    auto model { tree_model_hash_.value(section) };
+    auto* model { tree_model_hash_.value(section) };
     Q_ASSERT(model != nullptr);
 
     model->SyncNode(ancestor, node_obj);
@@ -1283,7 +1283,7 @@ void WebSocket::UpdateReimbursement(const QJsonObject& obj)
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
     const int version { obj.value(kVersion).toInt() };
 
-    auto model { tree_model_hash_.value(section) };
+    auto* model { tree_model_hash_.value(section) };
     Q_ASSERT(model != nullptr);
 
     model->UpdateNode(node_id, node_update, version);
@@ -1301,7 +1301,7 @@ void WebSocket::SyncReimbursementStatus(const QJsonObject& obj)
     const int version { obj.value(kVersion).toInt() };
     const int status { obj.value(kStatus).toInt() };
 
-    auto model { tree_model_hash_.value(section) };
+    auto* model { tree_model_hash_.value(section) };
     Q_ASSERT(model != nullptr);
 
     model->SyncStatus(node_id, status, version);
@@ -1364,9 +1364,7 @@ void WebSocket::UpdateSettlement(const QJsonObject& obj)
     const QJsonArray selected_array = obj.value(kSettlementItemSelected).toArray();
     const auto update { obj.value(kUpdate).toObject() };
 
-    auto* base_model { tree_model_hash_.value(section) };
-
-    auto* order_model = static_cast<TreeModelO*>(base_model);
+    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section));
     Q_ASSERT(order_model != nullptr);
 
     if (session_id == session_id_) {
@@ -1401,9 +1399,7 @@ void WebSocket::RecallSettlement(const QJsonObject& obj)
     const auto session_id { QUuid(obj[kSessionId].toString()) };
     const QUuid settlement_id { QUuid(obj.value(kSettlementId).toString()) };
 
-    auto* base_model { tree_model_hash_.value(section) };
-
-    auto* order_model = static_cast<TreeModelO*>(base_model);
+    auto* order_model = static_cast<TreeModelO*>(tree_model_hash_.value(section));
     Q_ASSERT(order_model != nullptr);
 
     if (session_id == session_id_) {
@@ -1442,7 +1438,7 @@ void WebSocket::MarkEntries(const QJsonObject& obj)
     const auto node_id { QUuid(obj.value(kNodeId).toString()) };
     const MarkOperation operation { obj.value(kOperation).toInt() };
 
-    auto entry_hub { entry_hub_hash_.value(section) };
+    auto* entry_hub { entry_hub_hash_.value(section) };
 
     if (session_id != session_id_) {
         entry_hub->MarkEntries(node_id, operation);

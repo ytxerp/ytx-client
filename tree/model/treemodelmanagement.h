@@ -57,11 +57,11 @@ public:
     void SyncTotalArray(const QJsonArray& total_array);
     void UpdateDirectionRule(QUuid node_id, bool direction_rule, int version);
 
-    inline ItemModel* LeafModel() const { return leaf_model_; }
+    ItemModel* LeafModel() const { return leaf_model_; }
     ItemModel* PathModel(QWidget* parent) const;
 
     QString Path(QUuid node_id) const;
-    inline const QHash<QUuid, QString>& LeafPath() const { return leaf_path_; }
+    const QHash<QUuid, QString>& LeafPath() const { return leaf_path_; }
 
     void UpdateSeparator(CString& old_separator, CString& new_separator);
 
@@ -90,6 +90,8 @@ protected:
     void InitUnitFilters(const QList<NodeUnit>& units)
     {
         Q_ASSERT(unit_filter_models_.isEmpty());
+        Q_ASSERT(unit_filter_groups_.isEmpty());
+
         for (auto unit : units)
             unit_filter_groups_[unit];
     }

@@ -285,8 +285,7 @@ void MainWindow::EntryLocateO(Section section, QUuid entry_id, QUuid lhs_node_id
     }
 
     auto* tree_model { static_cast<TreeModelBusiness*>(sc->tree_model) };
-    if (!tree_model->Contains(lhs_node_id))
-        tree_model->AckNode(lhs_node_id);
+    tree_model->EnsureNode(lhs_node_id);
 
     CreateLeafO(sc, lhs_node_id);
 

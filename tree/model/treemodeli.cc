@@ -5,7 +5,7 @@
 TreeModelI::TreeModelI(Section section, const QStringList& header, CString& separator, QObject* parent)
     : TreeModelManagement(section, header, separator, parent)
 {
-    InitUnitFilters({ NodeUnit::IPosition, NodeUnit::IItem });
+    InitUnitFilters({ NodeUnit::IItem });
 }
 
 void TreeModelI::sort(int column, Qt::SortOrder order)

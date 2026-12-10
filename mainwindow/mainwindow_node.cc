@@ -72,15 +72,12 @@ void MainWindow::RNodeLocate(Section section, QUuid node_id)
     auto* sc { GetSectionContext(section) };
     auto* tree_model { sc->tree_model };
 
-    // Only the Sale, Purchase and Reimbursement sections load tree nodes on demand;
-    // all other sections load the full tree up front. If the node is not in the local
-    // tree yet, request it from the server (AckNode) and return. The locate
-    // request is dropped for this call.
-    if (!tree_model->Contains(node_id)) {
-        if (IsBusinessSection(section))
-            static_cast<TreeModelBusiness*>(tree_model)->AckNode(node_id);
-
-        return;
+    // Only business sections (Sale, Purchase, Reimbursement) load tree nodes on demand.
+    // If the node is not in the local tree yet, request it from the server and drop this locate.
+    if (IsBusinessSection(section)) {
+        auto* business { static_cast<TreeModelBusiness*>(tree_model) };
+        if (!business->EnsureNode(node_id))
+            return;
     }
 
     auto index { tree_model->GetIndex(node_id) };
