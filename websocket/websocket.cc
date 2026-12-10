@@ -1149,7 +1149,7 @@ void WebSocket::UpdateNodeStatus(const QJsonObject& obj)
     auto tree_model { tree_model_hash_.value(section) };
     Q_ASSERT(tree_model);
 
-    tree_model->UpdateNodeStatus(node_id, status, version);
+    tree_model->SyncStatus(node_id, status, version);
 }
 
 void WebSocket::UpdateNodeName(const QJsonObject& obj)

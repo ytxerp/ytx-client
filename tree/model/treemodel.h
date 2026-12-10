@@ -104,13 +104,7 @@ public:
     void UpdateNode(QUuid node_id, const QJsonObject& update, int version);
 
     virtual void UpdateName(QUuid node_id, const QString& name, int version);
-    virtual void UpdateNodeStatus(QUuid node_id, int status, int version);
-    virtual void SyncStatus(QUuid node_id, int status, int version)
-    {
-        Q_UNUSED(node_id)
-        Q_UNUSED(status)
-        Q_UNUSED(version)
-    }
+    virtual void SyncStatus(QUuid node_id, int status, int version);
 
     // Ytx's
     double InitialTotal(QUuid node_id) const { return Value(node_id, &Node::initial_total); }
