@@ -21,10 +21,8 @@
 
 #include <QSortFilterProxyModel>
 
-#include "enum/section.h"
 #include "tree/includesetfiltermodel.h"
 #include "tree/itemmodel.h"
-#include "tree/node.h"
 #include "treemodel.h"
 #include "utils/delta.h"
 

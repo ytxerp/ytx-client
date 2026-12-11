@@ -19,7 +19,6 @@
 
 #pragma once
 
-#include "tree/node.h"
 #include "treemodel.h"
 
 class TreeModelBusiness : public TreeModel {
