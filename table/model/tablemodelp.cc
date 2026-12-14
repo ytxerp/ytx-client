@@ -108,25 +108,10 @@ bool TableModelP::removeRows(int row, int /*count*/, const QModelIndex& /*parent
 
 void TableModelP::MarkEntries(MarkOperation operation)
 {
-    if (entry_list_.isEmpty())
-        return;
+    TableModelSingle::MarkEntries(operation);
 
     const QJsonObject message { JsonGen::MarkEntries(section_, node_id_, std::to_underlying(operation)) };
     WebSocket::Instance()->SendMessage(WsKey::kEntriesMark, message);
-
-    for (auto* entry : std::as_const(entry_list_)) {
-        switch (operation) {
-        case MarkOperation::kMark:
-            entry->mark_status = std::to_underlying(MarkStatus::kMarked);
-            break;
-        case MarkOperation::kUnmark:
-            entry->mark_status = std::to_underlying(MarkStatus::kUnmarked);
-            break;
-        }
-    }
-
-    const int column { entry::MarkStatusColumn(section_) };
-    EmitDataChanged(0, rowCount() - 1, column, column);
 }
 
 bool TableModelP::UpdateInternalSku(Entry* entry, QUuid value, int row)
