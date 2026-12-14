@@ -215,24 +215,38 @@ void MainWindow::CreateLeafFIPT(SectionContext* sc, QUuid node_id)
     TableSStation::Instance()->RegisterModel(node_id, table_model);
 }
 
-void MainWindow::MarkEntries(MarkOperation operation)
+void MainWindow::DispatchMarkEntries(MarkOperation operation)
 {
-    if (!IsDoubleSection(start_))
+    QWidget* current = sc_->tab_widget->currentWidget();
+    if (!current)
         return;
 
+    if (IsTableWidget(current)) {
+        MarkEntries(operation);
+        return;
+    }
+
+    if (IsStatementTertiaryWidget(current)) {
+        StatementMarkEntries(operation);
+        return;
+    }
+}
+
+void MainWindow::MarkEntries(MarkOperation operation)
+{
     auto* current_widget { sc_->tab_widget->currentWidget() };
 
     Q_ASSERT(qobject_cast<TableWidget*>(current_widget));
     auto* leaf_widget { static_cast<TableWidget*>(current_widget) };
 
-    Q_ASSERT(qobject_cast<TableModelDouble*>(leaf_widget->Model()));
-    auto* table_model { static_cast<TableModelDouble*>(leaf_widget->Model()) };
+    Q_ASSERT(qobject_cast<TableModel*>(leaf_widget->Model()));
+    auto* table_model { static_cast<TableModel*>(leaf_widget->Model()) };
     table_model->MarkEntries(operation);
 }
 
-void MainWindow::on_actionMarkAll_triggered() { MarkEntries(MarkOperation::kMark); }
+void MainWindow::on_actionMarkAll_triggered() { DispatchMarkEntries(MarkOperation::kMark); }
 
-void MainWindow::on_actionMarkNone_triggered() { MarkEntries(MarkOperation::kUnmark); }
+void MainWindow::on_actionMarkNone_triggered() { DispatchMarkEntries(MarkOperation::kUnmark); }
 
 void MainWindow::LockEntries(LockOperation operation)
 {

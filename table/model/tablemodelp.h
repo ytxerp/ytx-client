@@ -42,6 +42,8 @@ public:
     bool insertRows(int row, int /*count*/, const QModelIndex& parent) override;
     bool removeRows(int row, int count = 1, const QModelIndex& parent = QModelIndex()) override;
 
+    void MarkEntries(MarkOperation operation) override;
+
 protected:
     bool UpdateInternalSku(Entry* entry, QUuid value, int row) override;
 

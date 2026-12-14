@@ -73,7 +73,7 @@ public:
     QModelIndex GetIndex(QUuid entry_id) const override;
     Entry* GetEntry(const QModelIndex& index) const override { return shadow_list_.at(index.row())->entry; }
 
-    void MarkEntries(MarkOperation operation);
+    void MarkEntries(MarkOperation operation) override;
     void LockEntries(LockOperation operation);
 
 protected:

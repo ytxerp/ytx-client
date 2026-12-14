@@ -45,6 +45,7 @@ public:
 
     Entry* GetEntry(const QModelIndex& index) const override { return entry_list_.at(index.row()); }
     QModelIndex GetIndex(QUuid entry_id) const override;
+    void MarkEntries(MarkOperation operation) override;
 
 protected:
     virtual bool UpdateInternalSku(Entry* entry, QUuid value, int row)

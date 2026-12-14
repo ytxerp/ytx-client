@@ -33,6 +33,7 @@
 #include <QAbstractItemModel>
 
 #include "component/arg/tablemodelarg.h"
+#include "enum/entryenum.h"
 #include "table/entry.h"
 #include "utils/templateutils.h"
 
@@ -77,6 +78,7 @@ public:
 
     virtual QModelIndex GetIndex(QUuid entry_id) const = 0;
     virtual Entry* GetEntry(const QModelIndex& index) const = 0;
+    virtual void MarkEntries(MarkOperation operation) = 0;
 
     void FlushTimers();
 

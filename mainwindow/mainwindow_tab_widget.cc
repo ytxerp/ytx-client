@@ -121,8 +121,8 @@ void MainWindow::tabWidget_currentChanged()
     ui->actionRename->setEnabled(is_tree);
     ui->actionClearColor->setEnabled(is_tree);
 
-    ui->actionMarkAll->setEnabled(is_double_section || is_statement_tertiary);
-    ui->actionMarkNone->setEnabled(is_double_section || is_statement_tertiary);
+    ui->actionMarkAll->setEnabled(is_table || is_statement_tertiary);
+    ui->actionMarkNone->setEnabled(is_table || is_statement_tertiary);
 
     ui->actionLockAll->setEnabled(is_double_section);
     ui->actionUnlockAll->setEnabled(is_double_section);

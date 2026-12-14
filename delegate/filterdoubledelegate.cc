@@ -45,11 +45,6 @@ void FilterDoubleDelegate::setModelData(QWidget* editor, QAbstractItemModel* mod
     model->setData(index, text.isEmpty() ? QVariant {} : QVariant { text }, Qt::EditRole);
 }
 
-void FilterDoubleDelegate::updateEditorGeometry(QWidget* editor, const QStyleOptionViewItem& option, const QModelIndex&) const
-{
-    editor->setGeometry(option.rect);
-}
-
 void FilterDoubleDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const
 {
     const auto text { index.data(Qt::DisplayRole).toString() };

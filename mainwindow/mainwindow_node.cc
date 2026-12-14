@@ -108,11 +108,6 @@ void MainWindow::RNodeSelect(Section section, QUuid node_id)
     sc->tree_view->setCurrentIndex(index);
 }
 
-void MainWindow::RMessage(QMessageBox::Icon icon, const QString& message)
-{
-    utils::ShowMessage(icon, tr("Constraint Violation"), message, time_const::kAutoCloseMs, QMessageBox::NoButton, this);
-}
-
 void MainWindow::EditNameFIPT()
 {
     Q_ASSERT_X(sc_ && sc_->tree_widget && sc_->tree_view && sc_->tree_model, Q_FUNC_INFO, "SectionContext is not fully initialized");

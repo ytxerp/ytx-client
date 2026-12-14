@@ -139,12 +139,9 @@ private slots:
     void RSyncPartner(QUuid node_id, QUuid partner_id);
     void RUpdatePartner(QUuid widget_id, QUuid partner_id);
     void RUpdateName(QUuid node_id, const QString& name, bool branch);
-    void RMessage(QMessageBox::Icon icon, const QString& message);
 
     void RAccountName(const QString& name);
     void RAccountUsername(const QJsonObject& obj);
-
-    void RStatementMarkEntries(MarkOperation operation);
 
     void RDenyConnection();
     void RAllowConnection();
@@ -364,7 +361,9 @@ private:
 
     void WriteConfig();
 
+    void DispatchMarkEntries(MarkOperation operation);
     void MarkEntries(MarkOperation operation);
+    void StatementMarkEntries(MarkOperation operation);
     void LockEntries(LockOperation operation);
 
     // Locate an entry in its node tab. If the tab is already open, focus it and

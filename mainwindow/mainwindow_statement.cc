@@ -184,7 +184,7 @@ void MainWindow::RShowTertiaryStatement(QUuid partner_id, utils::DateRange range
     RegisterWidget(sc_, widget, widget_id, WidgetRole::kStatement);
 }
 
-void MainWindow::RStatementMarkEntries(MarkOperation operation)
+void MainWindow::StatementMarkEntries(MarkOperation operation)
 {
     auto* current_widget { sc_->tab_widget->currentWidget() };
 
