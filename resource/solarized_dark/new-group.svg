@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 12.7 12.7">
+  <!-- 左上正方形 -->
+  <rect x="1.5" y="1.5" width="6.2" height="6.2" fill="none" stroke="#2BB3EB" stroke-width="0.8"/>
+  <!-- 右下正方形 -->
+  <rect x="5.0" y="5.0" width="6.2" height="6.2" fill="none" stroke="#2BB3EB" stroke-width="0.8"/>
+</svg>

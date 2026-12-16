@@ -11,47 +11,48 @@
         <file>logo/logo.ico</file>
     </qresource>
     <qresource prefix="/solarized_dark">
-        <file>solarized_dark/about.png</file>
-        <file>solarized_dark/append.png</file>
-        <file>solarized_dark/branch-open.png</file>
-        <file>solarized_dark/close-hover.png</file>
-        <file>solarized_dark/close.png</file>
-        <file>solarized_dark/insert.png</file>
         <file>solarized_dark/jump.png</file>
-        <file>solarized_dark/search.png</file>
         <file>solarized_dark/settings.png</file>
-        <file>solarized_dark/branch-close.png</file>
-        <file>solarized_dark/down.png</file>
-        <file>solarized_dark/left.png</file>
-        <file>solarized_dark/right.png</file>
-        <file>solarized_dark/up.png</file>
         <file>solarized_dark/handle-h.png</file>
         <file>solarized_dark/handle-2.png</file>
         <file>solarized_dark/mark-all.png</file>
         <file>solarized_dark/mark-none.png</file>
         <file>solarized_dark/edit.png</file>
-        <file>solarized_dark/remove.png</file>
         <file>solarized_dark/append_trans.png</file>
         <file>solarized_dark/settle.png</file>
         <file>solarized_dark/statement.png</file>
-        <file>solarized_dark/reset_color.png</file>
-        <file>solarized_dark/new-group.png</file>
-        <file>solarized_dark/mark-toggle.png</file>
-        <file>solarized_dark/view_checked.png</file>
-        <file>solarized_dark/checkbox_checked.png</file>
-        <file>solarized_dark/checkbox_unchecked.png</file>
-        <file>solarized_dark/radio_checked.png</file>
-        <file>solarized_dark/radio_unchecked.png</file>
-        <file>solarized_dark/eye_closed.png</file>
-        <file>solarized_dark/eye_open.png</file>
         <file>solarized_dark/update.png</file>
-        <file>solarized_dark/quit.png</file>
         <file>solarized_dark/tag.png</file>
         <file>solarized_dark/handle-v.png</file>
         <file>solarized_dark/settlement_view.png</file>
         <file>solarized_dark/order_overview.png</file>
         <file>solarized_dark/lock.png</file>
         <file>solarized_dark/unlock.png</file>
+        <file>solarized_dark/about.svg</file>
+        <file>solarized_dark/branch-close.svg</file>
+        <file>solarized_dark/branch-open.svg</file>
+        <file>solarized_dark/checkbox_checked.svg</file>
+        <file>solarized_dark/checkbox_unchecked.svg</file>
+        <file>solarized_dark/close-hover.svg</file>
+        <file>solarized_dark/close.svg</file>
+        <file>solarized_dark/down.svg</file>
+        <file>solarized_dark/eye_closed.svg</file>
+        <file>solarized_dark/eye_open.svg</file>
+        <file>solarized_dark/left.svg</file>
+        <file>solarized_dark/new-group.svg</file>
+        <file>solarized_dark/quit.svg</file>
+        <file>solarized_dark/radio_checked.svg</file>
+        <file>solarized_dark/radio_unchecked.svg</file>
+        <file>solarized_dark/remove.svg</file>
+        <file>solarized_dark/reset_color.svg</file>
+        <file>solarized_dark/right.svg</file>
+        <file>solarized_dark/search.svg</file>
+        <file>solarized_dark/up.svg</file>
+        <file>solarized_dark/view_checked.svg</file>
+        <file>solarized_dark/append.svg</file>
+        <file>solarized_dark/insert.svg</file>
+        <file>solarized_dark/branch-close-selected.svg</file>
+        <file>solarized_dark/branch-open-selected.svg</file>
     </qresource>
     <qresource prefix="/policies">
         <file>policies/privacy_policy.html</file>

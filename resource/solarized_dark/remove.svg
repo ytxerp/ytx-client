@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 12.7 12.7">
+  <g fill="none" stroke="#2BB3EB" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 桶盖 -->
+    <path d="M 2.5,3.5 H 10.2"/>
+    <!-- 提手 -->
+    <path d="M 4.8,3.5 V 2.2 H 7.9 V 3.5"/>
+    <!-- 桶身 -->
+    <path d="M 3.2,3.5 L 3.8,10.5 H 8.9 L 9.5,3.5"/>
+    <!-- 内部竖线 -->
+    <path d="M 5.2,5 V 8.9 M 7.5,5 V 8.9"/>
+  </g>
+</svg>

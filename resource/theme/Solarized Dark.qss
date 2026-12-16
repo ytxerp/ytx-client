@@ -162,35 +162,19 @@ QToolTip {
 
 /* ==================== Arrows ==================== */
 *::down-arrow {
-    image: url(:/solarized_dark/solarized_dark/down.png);
+    image: url(:/solarized_dark/solarized_dark/down.svg);
 }
 
 *::up-arrow {
-    image: url(:/solarized_dark/solarized_dark/up.png);
+    image: url(:/solarized_dark/solarized_dark/up.svg);
 }
 
 *::left-arrow {
-    image: url(:/solarized_dark/solarized_dark/left.png);
+    image: url(:/solarized_dark/solarized_dark/left.svg);
 }
 
 *::right-arrow {
-    image: url(:/solarized_dark/solarized_dark/right.png);
-}
-
-*::down-arrow:disabled {
-    image: url(:/solarized_dark/solarized_dark/down-disabled.png);
-}
-
-*::up-arrow:disabled {
-    image: url(:/solarized_dark/solarized_dark/up-disabled.png);
-}
-
-*::left-arrow:disabled {
-    image: url(:/solarized_dark/solarized_dark/left-disabled.png);
-}
-
-*::right-arrow:disabled {
-    image: url(:/solarized_dark/solarized_dark/right-disabled.png);
+    image: url(:/solarized_dark/solarized_dark/right.svg);
 }
 
 /* ==================== Menu Bar ==================== */
@@ -227,11 +211,11 @@ QCheckBox::indicator {
 }
 
 QDialog QCheckBox::indicator:unchecked {
-    image: url(:/solarized_dark/solarized_dark/checkbox_unchecked.png);
+    image: url(:/solarized_dark/solarized_dark/checkbox_unchecked.svg);
 }
 
 QDialog QCheckBox::indicator:checked {
-    image: url(:/solarized_dark/solarized_dark/checkbox_checked.png);
+    image: url(:/solarized_dark/solarized_dark/checkbox_checked.svg);
 }
 
 QAbstractItemView::indicator:unchecked {
@@ -239,7 +223,7 @@ QAbstractItemView::indicator:unchecked {
 }
 
 QAbstractItemView::indicator:checked {
-    image: url(:/solarized_dark/solarized_dark/view_checked.png);
+    image: url(:/solarized_dark/solarized_dark/view_checked.svg);
 }
 
 /* ==================== Radio Buttons ==================== */
@@ -249,11 +233,11 @@ QRadioButton::indicator {
 }
 
 QRadioButton::indicator:unchecked {
-    image: url(:/solarized_dark/solarized_dark/radio_unchecked.png);
+    image: url(:/solarized_dark/solarized_dark/radio_unchecked.svg);
 }
 
 QRadioButton::indicator:checked {
-    image: url(:/solarized_dark/solarized_dark/radio_checked.png);
+    image: url(:/solarized_dark/solarized_dark/radio_checked.svg);
 }
 
 QGroupBox#groupBoxSection QRadioButton::indicator {
@@ -267,13 +251,22 @@ QWidget#TableWidgetO QRadioButton {
 
 /* ==================== Tree View Branches ==================== */
 QTreeView::branch:closed:has-children {
-    image: url(:/solarized_dark/solarized_dark/branch-close.png);
+    image: url(:/solarized_dark/solarized_dark/branch-close.svg);
     padding: 4px;
 }
 
 QTreeView::branch:open:has-children {
-    image: url(:/solarized_dark/solarized_dark/branch-open.png);
+    image: url(:/solarized_dark/solarized_dark/branch-open.svg);
     padding: 4px;
+}
+
+/* Selected Branches */
+QTreeView::branch:closed:has-children:selected {
+    image: url(:/solarized_dark/solarized_dark/branch-close-selected.svg);
+}
+
+QTreeView::branch:open:has-children:selected {
+    image: url(:/solarized_dark/solarized_dark/branch-open-selected.svg);
 }
 
 /* ==================== Toolbar ==================== */
@@ -340,7 +333,7 @@ QTabBar::close-button {
 }
 
 QTabBar::close-button:hover {
-    image: url(:/solarized_dark/solarized_dark/close-hover.png);
+    image: url(:/solarized_dark/solarized_dark/close-hover.svg);
     width: 4px;
     height: 4px;
     margin: 2px 4px 2px 2px;
@@ -575,13 +568,13 @@ QTableView QComboBox::drop-down {
 QComboBox::down-arrow {
     width: 12px;
     height: 12px;
-    image: url(:/solarized_dark/solarized_dark/down.png);
+    image: url(:/solarized_dark/solarized_dark/down.svg);
 }
 
 QComboBox::down-arrow:on {
     width: 12px;
     height: 12px;
-    image: url(:/solarized_dark/solarized_dark/up.png);
+    image: url(:/solarized_dark/solarized_dark/up.svg);
 }
 
 /* ==================== QDateTimeEdit ==================== */
@@ -593,7 +586,7 @@ QDateTimeEdit::drop-down {
 QDateTimeEdit::down-arrow {
     width: 12px;
     height: 12px;
-    image: url(:/solarized_dark/solarized_dark/down.png);
+    image: url(:/solarized_dark/solarized_dark/down.svg);
 }
 
 /* ==================== List/Combo Popup ==================== */
@@ -630,7 +623,7 @@ QStatusBar::item {
 /* ==================== Dock Widget ==================== */
 QDockWidget {
     border: 1px solid #657B83;
-    titlebar-close-icon: url(:/solarized_dark/solarized_dark/close-hover.png);
+    titlebar-close-icon: url(:/solarized_dark/solarized_dark/close-hover.svg);
 }
 
 QDockWidget::title {
@@ -653,12 +646,12 @@ QDockWidget::float-button:hover {
 
 /* Prev / next month arrows */
 QCalendarWidget QToolButton#qt_calendar_prevmonth {
-    qproperty-icon: url(:/solarized_dark/solarized_dark/left.png);
+    qproperty-icon: url(:/solarized_dark/solarized_dark/left.svg);
     qproperty-iconSize: 12px 12px;
 }
 
 QCalendarWidget QToolButton#qt_calendar_nextmonth {
-    qproperty-icon: url(:/solarized_dark/solarized_dark/right.png);
+    qproperty-icon: url(:/solarized_dark/solarized_dark/right.svg);
     qproperty-iconSize: 12px 12px;
 }
 

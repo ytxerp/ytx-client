@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" version="1.1" viewBox="0 0 12.7 12.7">
+  <!-- &#24038;&#19978;&#27491;&#26041;&#24418; -->
+  <rect x=".54026" y=".52532" width="6.6146" height="5.2917" fill="#2bb3eb" stroke="#2bb3eb" stroke-width="0"/>
+  <g fill="#7acff2">
+    <!-- &#21491;&#19979;&#27491;&#26041;&#24418; -->
+    <rect transform="scale(-1,1)" x="-12.16" y="6.8664" width="6.6146" height="5.2917" stroke="#2bb3eb" stroke-width="0"/>
+    <rect x=".52917" y="8.9796" width="2.3707" height="1.0583" stroke-width="0"/>
+    <path transform="matrix(1.1415 0 0 .9838 .25838 .95681)" d="m3.2675 8.7127-1.1459 1.3427 0.014941-2.6894c0.55753 0.70082 0.54101 0.61824 1.1309 1.3467z"/>
+  </g>
+</svg>

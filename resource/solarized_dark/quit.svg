@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 12.7 12.7">
+  <g fill="none" stroke="#2BB3EB" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 门框 -->
+    <path d="M 6.5,1.5 H 10.5 V 11.2 H 6.5"/>
+    <!-- 向外箭头 -->
+    <path d="M 1.5,6.35 H 8"/>
+    <path d="M 5.5,3.9 L 8,6.35 L 5.5,8.8"/>
+  </g>
+</svg>

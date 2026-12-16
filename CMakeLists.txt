@@ -27,6 +27,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     PrintSupport
     WebSockets
     LinguistTools
+    Svg
 )
 
 qt_standard_project_setup(REQUIRES 6.12)
@@ -720,6 +721,7 @@ target_link_libraries(
         Qt6::Concurrent
         Qt6::PrintSupport
         Qt6::WebSockets
+        Qt6::Svg
         YXlsx::YXlsx
         OpenSSL::SSL
         OpenSSL::Crypto

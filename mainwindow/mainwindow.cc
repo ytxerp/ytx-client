@@ -419,23 +419,23 @@ void MainWindow::SetUniqueConnection() const
 
 void MainWindow::SetIcon() const
 {
-    ui->actionInsertNode->setIcon(QIcon(":/solarized_dark/solarized_dark/insert.png"));
+    ui->actionInsertNode->setIcon(QIcon(":/solarized_dark/solarized_dark/insert.svg"));
     ui->actionRename->setIcon(QIcon(":/solarized_dark/solarized_dark/edit.png"));
-    ui->actionDelete->setIcon(QIcon(":/solarized_dark/solarized_dark/remove.png"));
-    ui->actionAbout->setIcon(QIcon(":/solarized_dark/solarized_dark/about.png"));
+    ui->actionDelete->setIcon(QIcon(":/solarized_dark/solarized_dark/remove.svg"));
+    ui->actionAbout->setIcon(QIcon(":/solarized_dark/solarized_dark/about.svg"));
     ui->actionCheckUpdates->setIcon(QIcon(":/solarized_dark/solarized_dark/update.png"));
-    ui->actionAppendNode->setIcon(QIcon(":/solarized_dark/solarized_dark/append.png"));
+    ui->actionAppendNode->setIcon(QIcon(":/solarized_dark/solarized_dark/append.svg"));
     ui->actionJumpEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/jump.png"));
     ui->actionPreferences->setIcon(QIcon(":/solarized_dark/solarized_dark/settings.png"));
-    ui->actionSearch->setIcon(QIcon(":/solarized_dark/solarized_dark/search.png"));
+    ui->actionSearch->setIcon(QIcon(":/solarized_dark/solarized_dark/search.svg"));
     ui->actionMarkAll->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-all.png"));
     ui->actionMarkNone->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-none.png"));
     ui->actionAppendEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/append_trans.png"));
     ui->actionStatement->setIcon(QIcon(":/solarized_dark/solarized_dark/statement.png"));
     ui->actionSettlement->setIcon(QIcon(":/solarized_dark/solarized_dark/settle.png"));
-    ui->actionClearColor->setIcon(QIcon(":/solarized_dark/solarized_dark/reset_color.png"));
-    ui->actionNewBranch->setIcon(QIcon(":/solarized_dark/solarized_dark/new-group.png"));
-    ui->actionQuit->setIcon(QIcon(":/solarized_dark/solarized_dark/quit.png"));
+    ui->actionClearColor->setIcon(QIcon(":/solarized_dark/solarized_dark/reset_color.svg"));
+    ui->actionNewBranch->setIcon(QIcon(":/solarized_dark/solarized_dark/new-group.svg"));
+    ui->actionQuit->setIcon(QIcon(":/solarized_dark/solarized_dark/quit.svg"));
     ui->actionTags->setIcon(QIcon(":/solarized_dark/solarized_dark/tag.png"));
     ui->actionSettlementView->setIcon(QIcon(":/solarized_dark/solarized_dark/settlement_view.png"));
     ui->actionOrderOverview->setIcon(QIcon(":/solarized_dark/solarized_dark/order_overview.png"));
