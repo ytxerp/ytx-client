@@ -420,27 +420,27 @@ void MainWindow::SetUniqueConnection() const
 void MainWindow::SetIcon() const
 {
     ui->actionInsertNode->setIcon(QIcon(":/solarized_dark/solarized_dark/insert.svg"));
-    ui->actionRename->setIcon(QIcon(":/solarized_dark/solarized_dark/edit.png"));
+    ui->actionRename->setIcon(QIcon(":/solarized_dark/solarized_dark/edit.svg"));
     ui->actionDelete->setIcon(QIcon(":/solarized_dark/solarized_dark/remove.svg"));
     ui->actionAbout->setIcon(QIcon(":/solarized_dark/solarized_dark/about.svg"));
-    ui->actionCheckUpdates->setIcon(QIcon(":/solarized_dark/solarized_dark/update.png"));
+    ui->actionCheckUpdates->setIcon(QIcon(":/solarized_dark/solarized_dark/update.svg"));
     ui->actionAppendNode->setIcon(QIcon(":/solarized_dark/solarized_dark/append.svg"));
-    ui->actionJumpEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/jump.png"));
-    ui->actionPreferences->setIcon(QIcon(":/solarized_dark/solarized_dark/settings.png"));
+    ui->actionJumpEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/jump.svg"));
+    ui->actionPreferences->setIcon(QIcon(":/solarized_dark/solarized_dark/settings.svg"));
     ui->actionSearch->setIcon(QIcon(":/solarized_dark/solarized_dark/search.svg"));
-    ui->actionMarkAll->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-all.png"));
-    ui->actionMarkNone->setIcon(QIcon(":/solarized_dark/solarized_dark/mark-none.png"));
-    ui->actionAppendEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/append_trans.png"));
-    ui->actionStatement->setIcon(QIcon(":/solarized_dark/solarized_dark/statement.png"));
-    ui->actionSettlement->setIcon(QIcon(":/solarized_dark/solarized_dark/settle.png"));
+    ui->actionMarkAll->setIcon(QIcon(":/solarized_dark/solarized_dark/mark_all.svg"));
+    ui->actionMarkNone->setIcon(QIcon(":/solarized_dark/solarized_dark/mark_none.svg"));
+    ui->actionAppendEntry->setIcon(QIcon(":/solarized_dark/solarized_dark/append_trans.svg"));
+    ui->actionStatement->setIcon(QIcon(":/solarized_dark/solarized_dark/statement.svg"));
+    ui->actionSettlement->setIcon(QIcon(":/solarized_dark/solarized_dark/settle.svg"));
     ui->actionClearColor->setIcon(QIcon(":/solarized_dark/solarized_dark/reset_color.svg"));
-    ui->actionNewBranch->setIcon(QIcon(":/solarized_dark/solarized_dark/new-group.svg"));
+    ui->actionNewBranch->setIcon(QIcon(":/solarized_dark/solarized_dark/new_group.svg"));
     ui->actionQuit->setIcon(QIcon(":/solarized_dark/solarized_dark/quit.svg"));
-    ui->actionTags->setIcon(QIcon(":/solarized_dark/solarized_dark/tag.png"));
-    ui->actionSettlementView->setIcon(QIcon(":/solarized_dark/solarized_dark/settlement_view.png"));
-    ui->actionOrderOverview->setIcon(QIcon(":/solarized_dark/solarized_dark/order_overview.png"));
-    ui->actionLockAll->setIcon(QIcon(":/solarized_dark/solarized_dark/lock.png"));
-    ui->actionUnlockAll->setIcon(QIcon(":/solarized_dark/solarized_dark/unlock.png"));
+    ui->actionTags->setIcon(QIcon(":/solarized_dark/solarized_dark/tag.svg"));
+    ui->actionSettlementView->setIcon(QIcon(":/solarized_dark/solarized_dark/settlement_view.svg"));
+    ui->actionOrderOverview->setIcon(QIcon(":/solarized_dark/solarized_dark/order_overview.svg"));
+    ui->actionLockAll->setIcon(QIcon(":/solarized_dark/solarized_dark/lock.svg"));
+    ui->actionUnlockAll->setIcon(QIcon(":/solarized_dark/solarized_dark/unlock.svg"));
 }
 
 void MainWindow::on_actionInsertNode_triggered()

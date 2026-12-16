@@ -251,22 +251,22 @@ QWidget#TableWidgetO QRadioButton {
 
 /* ==================== Tree View Branches ==================== */
 QTreeView::branch:closed:has-children {
-    image: url(:/solarized_dark/solarized_dark/branch-close.svg);
+    image: url(:/solarized_dark/solarized_dark/branch_close.svg);
     padding: 4px;
 }
 
 QTreeView::branch:open:has-children {
-    image: url(:/solarized_dark/solarized_dark/branch-open.svg);
+    image: url(:/solarized_dark/solarized_dark/branch_open.svg);
     padding: 4px;
 }
 
 /* Selected Branches */
 QTreeView::branch:closed:has-children:selected {
-    image: url(:/solarized_dark/solarized_dark/branch-close-selected.svg);
+    image: url(:/solarized_dark/solarized_dark/branch_close_selected.svg);
 }
 
 QTreeView::branch:open:has-children:selected {
-    image: url(:/solarized_dark/solarized_dark/branch-open-selected.svg);
+    image: url(:/solarized_dark/solarized_dark/branch_open_selected.svg);
 }
 
 /* ==================== Toolbar ==================== */
@@ -292,7 +292,7 @@ QToolBar::handle {
     width: 16px;
     height: 16px;
     margin: 8px;
-    image: url(:/solarized_dark/solarized_dark/handle-2.png);
+    image: url(:/solarized_dark/solarized_dark/handle.svg);
 }
 
 /* ==================== QLineEdit ==================== */
@@ -333,7 +333,7 @@ QTabBar::close-button {
 }
 
 QTabBar::close-button:hover {
-    image: url(:/solarized_dark/solarized_dark/close-hover.svg);
+    image: url(:/solarized_dark/solarized_dark/close_hover.svg);
     width: 4px;
     height: 4px;
     margin: 2px 4px 2px 2px;
@@ -488,16 +488,16 @@ QTreeView::corner {
 /* ==================== Splitter ==================== */
 /* Horizontal splitter handle (vertical line between left/right panels) */
 QSplitter::handle:horizontal {
-    image: url(:/solarized_dark/solarized_dark/handle-h.png);
+    image: url(:/solarized_dark/solarized_dark/handle_h.svg);
     margin: 2px;
-    width: 8px;
+    width: 16px;
 }
 
 /* Vertical splitter handle (horizontal line between top/bottom panels) */
 QSplitter::handle:vertical {
-    image: url(:/solarized_dark/solarized_dark/handle-v.png);
+    image: url(:/solarized_dark/solarized_dark/handle_v.svg);
     margin: 2px;
-    height: 8px;
+    height: 16px;
 }
 
 QSplitter::handle:hover {

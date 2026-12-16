@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="48" height="48" version="1.1" viewBox="0 0 12.7 12.7" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
+ <g fill="none" stroke="#2bb3eb" stroke-linecap="round" stroke-linejoin="round" stroke-width=".52917">
+  <path d="m1.5103 2.6796 0.72698 0.60788 1.3463-1.2833"/>
+  <path d="m1.5103 6.1192 0.72698 0.60788 1.3463-1.2833"/>
+  <path d="m1.4886 9.4856 0.72698 0.60788 1.3463-1.2833"/>
+ </g>
+ <g fill="#2bb3eb">
+  <rect transform="scale(1,-1)" x="5.2917" y="-2.9104" width="6.0854" height=".52917" ry="0"/>
+  <rect transform="scale(1,-1)" x="5.2917" y="-6.35" width="6.0854" height=".52917" ry="0"/>
+  <rect transform="scale(1,-1)" x="5.2917" y="-9.7896" width="6.0854" height=".52917" ry="0"/>
+ </g>
+</svg>

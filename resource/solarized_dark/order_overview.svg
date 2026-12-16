@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    width="48"
+    height="48"
+    version="1.1"
+    viewBox="0 0 12.7 12.7"
+    xmlns="http://www.w3.org/2000/svg">
+
+    <g fill="none" stroke="#2bb3eb">
+
+        <!-- Document outline -->
+        <path
+            d="m6.05 11.377h-3a1 0.90578 0 0 1-1-0.90578v-8.2426a1 0.90578 0 0 1 1-0.90578h6.6a1 0.90578 0 0 1 1 0.90578v2.7173"
+            stroke-width=".52917"
+            stroke-linejoin="round"/>
+
+        <!-- Text lines -->
+        <g stroke-width=".52917" stroke-linecap="round">
+            <path d="m3.4396 2.9104h3.0789"/>
+            <path d="m3.4424 4.7625h1.5601"/>
+            <path d="m3.4396 6.35h2.3812"/>
+        </g>
+
+        <!-- Search circle -->
+        <circle
+            cx="8.4667"
+            cy="8.4667"
+            r="1.8521"
+            stroke-width=".52917"/>
+
+        <!-- Search handle -->
+        <path
+            d="m9.8333 9.8333 1.5 1.5"
+            stroke-width=".52917"
+            stroke-linecap="round"/>
+
+    </g>
+</svg>

@@ -227,15 +227,15 @@ void AuthDialog::CreateAction(QLineEdit* line_edit)
     action->setCheckable(true);
     line_edit->addAction(action, QLineEdit::TrailingPosition);
 
-    action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_closed.png"));
+    action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_closed.svg"));
 
     connect(action, &QAction::toggled, this, [line_edit, action](bool checked) {
         if (checked) {
             line_edit->setEchoMode(QLineEdit::Normal);
-            action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_open.png"));
+            action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_open.svg"));
         } else {
             line_edit->setEchoMode(QLineEdit::Password);
-            action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_closed.png"));
+            action->setIcon(QIcon(":/solarized_dark/solarized_dark/eye_closed.svg"));
         }
     });
 }
