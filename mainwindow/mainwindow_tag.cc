@@ -165,7 +165,8 @@ void MainWindow::RTreeViewCustomContextMenuRequested(const QPoint& pos)
     }
 
     auto* manage_action = tag_menu->addAction(tr("Manage..."));
-    // manage_action->setIcon(QIcon(":/icons/settings.png"));
+    manage_action->setIcon(QIcon(":/solarized_dark/solarized_dark/tag_manager.svg"));
+
     connect(manage_action, &QAction::triggered, this, [this]() { on_actionTags_triggered(); });
 
     menu->addSeparator();
@@ -237,6 +238,7 @@ void MainWindow::RTableViewCustomContextMenuRequested(const QPoint& pos)
 
     auto* menu = new QMenu(this);
     auto* tag_menu = menu->addMenu(tr("Tags"));
+    tag_menu->setIcon(ui->actionTags->icon());
 
     if (!tag_hash.isEmpty()) {
         QList<tag::Row> list = tag_hash.values();
@@ -265,7 +267,8 @@ void MainWindow::RTableViewCustomContextMenuRequested(const QPoint& pos)
     }
 
     auto* manage_action { tag_menu->addAction(tr("Manage...")) };
-    // manage_action->setIcon(QIcon(":/icons/settings.png"));
+    manage_action->setIcon(QIcon(":/solarized_dark/solarized_dark/tag_manager.svg"));
+
     connect(manage_action, &QAction::triggered, this, [this]() { on_actionTags_triggered(); });
 
     if (IsDoubleSection(sc_->section)) {

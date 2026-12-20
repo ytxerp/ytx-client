@@ -54,7 +54,8 @@
      stroke="#2bb3eb"
      stroke-width="0.7"
      stroke-linejoin="round"
-     id="path1" />
+     id="path1"
+     style="stroke-width:0.79375;stroke-dasharray:none" />
   <!-- Document hole -->
   <circle
      cx="6.3499999"
@@ -63,5 +64,6 @@
      fill="none"
      stroke="#2bb3eb"
      stroke-width="0.7"
-     id="circle1" />
+     id="circle1"
+     style="stroke-width:0.79375;stroke-dasharray:none" />
 </svg>

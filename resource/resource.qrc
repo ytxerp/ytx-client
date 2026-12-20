@@ -53,6 +53,7 @@
         <file>solarized_dark/settle.svg</file>
         <file>solarized_dark/lock.svg</file>
         <file>solarized_dark/unlock.svg</file>
+        <file>solarized_dark/tag_manager.svg</file>
     </qresource>
     <qresource prefix="/policies">
         <file>policies/privacy_policy.html</file>
