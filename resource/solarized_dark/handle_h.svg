@@ -35,24 +35,24 @@
      transform="matrix(1.9153785,0,0,-1.9153785,-0.24470219,25.665197)"
      fill="#fdf6e3"
      id="g3"
-     style="stroke-width:0.52209">
+     style="stroke-width:0.52209;fill:#93a1a1;fill-opacity:1">
     <circle
        cx="6.7582998"
        cy="2.8"
        r="1.0583"
        id="circle1"
-       style="stroke-width:0.52209" />
+       style="stroke-width:0.52209;fill:#93a1a1;fill-opacity:1" />
     <circle
        cx="6.7582998"
        cy="6.7687998"
        r="1.0583"
        id="circle2"
-       style="stroke-width:0.52209" />
+       style="stroke-width:0.52209;fill:#93a1a1;fill-opacity:1" />
     <circle
        cx="6.7582998"
        cy="10.738"
        r="1.0583"
        id="circle3"
-       style="stroke-width:0.52209" />
+       style="stroke-width:0.52209;fill:#93a1a1;fill-opacity:1" />
   </g>
 </svg>
