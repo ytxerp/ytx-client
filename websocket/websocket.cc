@@ -1072,14 +1072,10 @@ void WebSocket::InsertPartnerEntry(const QJsonObject& obj)
 {
     const Section section { obj.value(kSection).toInt() };
     const auto session_id { QUuid(obj[kSessionId].toString()) };
-
     const QJsonObject entry { obj.value(kEntry).toObject() };
 
     auto* entry_hub { entry_hub_hash_.value(section) };
-    auto* tree_model { tree_model_hash_.value(section) };
-
     Q_ASSERT(entry_hub);
-    Q_ASSERT(tree_model);
 
     if (session_id == session_id_) {
         const QUuid id { entry.value(kId).toString() };
