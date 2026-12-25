@@ -2009,13 +2009,13 @@ Would you like to download it now?</source>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_tag.cc" line="138"/>
-        <location filename="../../mainwindow/mainwindow_tag.cc" line="239"/>
+        <location filename="../../mainwindow/mainwindow_tag.cc" line="240"/>
         <source>Tags</source>
         <translation>标签</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_tag.cc" line="167"/>
-        <location filename="../../mainwindow/mainwindow_tag.cc" line="267"/>
+        <location filename="../../mainwindow/mainwindow_tag.cc" line="269"/>
         <source>Manage...</source>
         <translation>管理...</translation>
     </message>
@@ -2262,9 +2262,8 @@ Would you like to download it now?</source>
         <translation>帐单明细</translation>
     </message>
     <message>
-        <location filename="../../mainwindow/mainwindow_node.cc" line="113"/>
         <source>Constraint Violation</source>
-        <translation>操作无效</translation>
+        <translation type="vanished">操作无效</translation>
     </message>
     <message>
         <location filename="../../mainwindow/mainwindow_entry.cc" line="56"/>
