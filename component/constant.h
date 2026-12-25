@@ -118,6 +118,7 @@ inline const QString kPath = QStringLiteral("path");
 inline const QString kPathArray = QStringLiteral("path_array");
 inline const QString kEntry = QStringLiteral("entry");
 inline const QString kPort = QStringLiteral("port");
+inline const QString kScheme = QStringLiteral("scheme");
 inline const QString kUser = QStringLiteral("user");
 
 inline const QString kEntryArray = QStringLiteral("entry_array");

@@ -50,33 +50,32 @@ void WebSocket::ReadConfig(const QSharedPointer<QSettings>& local_settings)
     local_settings->beginGroup(kServer);
     const QString host { local_settings->value(kHost, "ytxerp.cc").toString() };
     const QString port { local_settings->value(kPort, "443").toString() };
+    const QString scheme { local_settings->value(kScheme, "wss").toString() };
     local_settings->endGroup();
 
-    QString scheme {};
-
-    if (host == "127.0.0.1" || host == "localhost") {
-        scheme = "ws";
-    } else {
-        scheme = "wss";
+    if (scheme != "ws" && scheme != "wss") {
+        qCritical() << Q_FUNC_INFO << "Invalid scheme" << scheme;
+        return;
     }
 
     const QString url_str { QString("%1://%2:%3").arg(scheme, host, port) };
 
     server_url_ = QUrl(url_str);
     if (!server_url_.isValid()) {
-        qCritical() << "[WS]" << "Invalid URL" << url_str;
+        qCritical() << Q_FUNC_INFO << "Invalid URL" << url_str;
+        server_url_.clear();
     }
 }
 
 void WebSocket::Connect()
 {
     if (!server_url_.isValid()) {
-        qCritical() << "[WS]" << "Invalid URL, stopping connection.";
+        qCritical() << Q_FUNC_INFO << "Invalid URL, stopping connection.";
         return;
     }
 
     if (socket_.state() == QAbstractSocket::ConnectedState || socket_.state() == QAbstractSocket::ConnectingState) {
-        qInfo() << "[WS]" << "Already connected or in the process of connecting.";
+        qInfo() << Q_FUNC_INFO << "Already connected or in the process of connecting.";
         return;
     }
 
@@ -85,7 +84,7 @@ void WebSocket::Connect()
     qDebug() << QSslSocket::sslLibraryVersionString();
     qDebug() << QSslSocket::activeBackend();
 
-    qInfo() << "[WS]" << "Connecting to server...";
+    qInfo() << Q_FUNC_INFO << "Connecting to server...";
     socket_.open(server_url_);
 }
 
@@ -100,14 +99,14 @@ void WebSocket::RDisconnected()
     StopTimer();
 
     if (session_id_.isNull()) {
-        qInfo() << "[WS]" << "Session ID is empty — disconnected before login.";
+        qInfo() << Q_FUNC_INFO << "Session ID is empty — disconnected before login.";
         return;
     }
 
     session_id_ = QUuid();
 
     if (manual_disconnect_) {
-        qInfo() << "[WS]" << "Auto-reconnecting to server after logout.";
+        qInfo() << Q_FUNC_INFO << "Auto-reconnecting to server after logout.";
         Connect();
     } else {
         emit SRemoteHostClosed();
@@ -129,37 +128,37 @@ void WebSocket::RErrorOccurred(QAbstractSocket::SocketError error)
     switch (error) {
     case QAbstractSocket::ConnectionRefusedError:
         emit SConnectionDeny();
-        qWarning() << "[WS]" << "Connection refused! (The peer refused or timed out)";
+        qWarning() << Q_FUNC_INFO << "Connection refused! (The peer refused or timed out)";
         break;
     case QAbstractSocket::RemoteHostClosedError:
-        qWarning() << "[WS]" << "Remote host closed connection!";
+        qWarning() << Q_FUNC_INFO << "Remote host closed connection!";
         break;
     case QAbstractSocket::HostNotFoundError:
-        qWarning() << "[WS]" << "Host not found! (Invalid address or DNS failure)";
+        qWarning() << Q_FUNC_INFO << "Host not found! (Invalid address or DNS failure)";
         break;
     case QAbstractSocket::SocketAccessError:
-        qWarning() << "[WS]" << "Socket access error! (Permission denied)";
+        qWarning() << Q_FUNC_INFO << "Socket access error! (Permission denied)";
         break;
     case QAbstractSocket::SocketResourceError:
-        qWarning() << "[WS]" << "Socket resource error! (Too many open sockets)";
+        qWarning() << Q_FUNC_INFO << "Socket resource error! (Too many open sockets)";
         break;
     case QAbstractSocket::SocketTimeoutError:
-        qWarning() << "[WS]" << "Socket timeout error!";
+        qWarning() << Q_FUNC_INFO << "Socket timeout error!";
         break;
     case QAbstractSocket::DatagramTooLargeError:
-        qWarning() << "[WS]" << "Datagram too large! (Exceeded system limit)";
+        qWarning() << Q_FUNC_INFO << "Datagram too large! (Exceeded system limit)";
         break;
     case QAbstractSocket::NetworkError:
-        qWarning() << "[WS]" << "Network error! (Cable unplugged or lost connection)";
+        qWarning() << Q_FUNC_INFO << "Network error! (Cable unplugged or lost connection)";
         break;
     case QAbstractSocket::AddressInUseError:
-        qWarning() << "[WS]" << "Address already in use! (Port conflict)";
+        qWarning() << Q_FUNC_INFO << "Address already in use! (Port conflict)";
         break;
     case QAbstractSocket::SocketAddressNotAvailableError:
-        qWarning() << "[WS]" << "Socket address not available! (Address does not belong to host)";
+        qWarning() << Q_FUNC_INFO << "Socket address not available! (Address does not belong to host)";
         break;
     default:
-        qWarning() << "[WS]" << "Unknown socket error:" << error;
+        qWarning() << Q_FUNC_INFO << "Unknown socket error:" << error;
         break;
     }
 }
